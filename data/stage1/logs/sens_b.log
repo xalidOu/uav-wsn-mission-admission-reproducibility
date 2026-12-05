@@ -1,0 +1,62 @@
+[sensitivity] sweeping K_uav
+    [infeasible] enhanced seed=0: no feasible solution after 200 generations
+  K_uav=2 enhanced seed=0 feasible=False
+    [infeasible] enhanced seed=1: no feasible solution after 200 generations
+  K_uav=2 enhanced seed=1 feasible=False
+    [infeasible] enhanced seed=2: no feasible solution after 200 generations
+  K_uav=2 enhanced seed=2 feasible=False
+    [infeasible] enhanced seed=3: no feasible solution after 200 generations
+  K_uav=2 enhanced seed=3 feasible=False
+    [infeasible] enhanced seed=4: no feasible solution after 200 generations
+  K_uav=2 enhanced seed=4 feasible=False
+    [infeasible] no_dqn seed=0: no feasible solution after 200 generations
+  K_uav=2 no_dqn seed=0 feasible=False
+    [infeasible] no_dqn seed=1: no feasible solution after 200 generations
+  K_uav=2 no_dqn seed=1 feasible=False
+    [infeasible] no_dqn seed=2: no feasible solution after 200 generations
+  K_uav=2 no_dqn seed=2 feasible=False
+    [infeasible] no_dqn seed=3: no feasible solution after 200 generations
+  K_uav=2 no_dqn seed=3 feasible=False
+    [infeasible] no_dqn seed=4: no feasible solution after 200 generations
+  K_uav=2 no_dqn seed=4 feasible=False
+  K_uav=3 enhanced seed=0 feasible=True
+  K_uav=3 enhanced seed=1 feasible=True
+  K_uav=3 enhanced seed=2 feasible=True
+  K_uav=3 enhanced seed=3 feasible=True
+  K_uav=3 enhanced seed=4 feasible=True
+  K_uav=3 no_dqn seed=0 feasible=True
+  K_uav=3 no_dqn seed=1 feasible=True
+  K_uav=3 no_dqn seed=2 feasible=True
+  K_uav=3 no_dqn seed=3 feasible=True
+  K_uav=3 no_dqn seed=4 feasible=True
+  K_uav=4 enhanced seed=0 feasible=True
+  K_uav=4 enhanced seed=1 feasible=True
+  K_uav=4 enhanced seed=2 feasible=True
+  K_uav=4 enhanced seed=3 feasible=True
+  K_uav=4 enhanced seed=4 feasible=True
+  K_uav=4 no_dqn seed=0 feasible=True
+  K_uav=4 no_dqn seed=1 feasible=True
+  K_uav=4 no_dqn seed=2 feasible=True
+  K_uav=4 no_dqn seed=3 feasible=True
+  K_uav=4 no_dqn seed=4 feasible=True
+  K_uav=6 enhanced seed=0 feasible=True
+  K_uav=6 enhanced seed=1 feasible=True
+  K_uav=6 enhanced seed=2 feasible=True
+  K_uav=6 enhanced seed=3 feasible=True
+  K_uav=6 enhanced seed=4 feasible=True
+  K_uav=6 no_dqn seed=0 feasible=True
+  K_uav=6 no_dqn seed=1 feasible=True
+  K_uav=6 no_dqn seed=2 feasible=True
+  K_uav=6 no_dqn seed=3 feasible=True
+  K_uav=6 no_dqn seed=4 feasible=True
+  K_uav=8 enhanced seed=0 feasible=True
+  K_uav=8 enhanced seed=1 feasible=True
+  K_uav=8 enhanced seed=2 feasible=True
+  K_uav=8 enhanced seed=3 feasible=True
+  K_uav=8 enhanced seed=4 feasible=True
+  K_uav=8 no_dqn seed=0 feasible=True
+  K_uav=8 no_dqn seed=1 feasible=True
+  K_uav=8 no_dqn seed=2 feasible=True
+  K_uav=8 no_dqn seed=3 feasible=True
+  K_uav=8 no_dqn seed=4 feasible=True
+  saved results_final/fig_sensitivity_K_uav.png

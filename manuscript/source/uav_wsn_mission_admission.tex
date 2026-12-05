@@ -1,0 +1,2410 @@
+%% elsarticle class. Every results table is \input from a file generated
+%% from the data (07_build/tables/, 2026_11_15_revision_Q1/tableaux_*);
+%% Tables 1, 2, C.14 (03_donnees/table_hyperparams.tex) and D.15
+%% (comparison with the literature, Appendix D) are written by hand.
+\documentclass[review,3p,times]{elsarticle}
+
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{textcomp}          % \texttimes on TeX Live <= 2019 (built in later)
+\usepackage{siunitx}
+\DeclareSIUnit{\dBm}{dBm}
+% siunitx v2 (TeX Live <= 2020) has no binary units unless asked; declaring
+% them explicitly works with v2 and v3 alike.
+\DeclareSIUnit{\bit}{bit}
+\DeclareSIUnit{\byte}{B}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Mission planning and local report admission for
+post-earthquake UAV\textendash WSN systems under intermittent connectivity}}
+
+\journal{Ad Hoc Networks}
+
+% Footer of page 1, in place of the class default.
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{\footnotesize\itshape
+    Manuscript prepared for \@journal\hfill\today}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Mission planning and local report admission for post-earthquake
+UAV--WSN systems under intermittent connectivity}
+
+\author[a]{Khalid Oubaha\corref{cor1}}
+\ead{khalid.oubaha@uit.ac.ma}
+\author[a]{Jalal Laassiri}
+\author[b]{Abdeslam Jakimi}
+\author[c]{Rachid Saadane}
+
+\cortext[cor1]{Corresponding author.}
+
+\address[a]{Computer Science Research Laboratory, Faculty of Sciences,
+Ibn Tofail University, Kenitra 14000, Morocco}
+\address[b]{GL-ISI Team, Faculty of Sciences and Techniques Errachidia,
+UMI-Meknes, Errachidia 52000, Morocco}
+\address[c]{SIRC-LAGES, Hassania School of Public Works Casablanca,
+Casablanca 20260, Morocco}
+
+\begin{abstract}
+After an earthquake, UAVs collect reports from surviving sensors; at each
+rendezvous point a drone splits its time between collecting and
+authenticating them. Over a \SI{10}{\kilo\metre} \texttimes\
+\SI{10}{\kilo\metre} district, four drones have a route to their base at
+\SI{36}{\percent} of the sampled instants, and about \num{20} of the \num{24}
+working rendezvous points are served without one. We model both as consumers
+of this presence budget, with admission gated by authentication already
+spent. Stage~1 adds trust parameters as decision variables, geography-aware
+operators and a local admission policy: over \num{50} matched scenarios,
+NSGA-III hypervolume rises from $0.051$ to $0.250$, and the share of genuine
+reports accepted on held-out attacks from \SI{10.1}{\percent} to
+\SI{54.6}{\percent}. Stage~2 charges authentication to this budget, follows
+every report to the base and requires seven critical reports in ten on time.
+No admissible plan was found on the three scenarios at the two optimisation
+budgets tested. In this model, \SI{70}{\percent} of the expected legitimate
+reports are never collected, three quarters of them from sensors assigned to
+destroyed or unreachable relays. Replaying five policies on eight fixed plans
+separates plan from policy: allowing admission while disconnected, all else
+equal, raises the share of critical reports delivered on time by
+\num{16.6}~percentage points on average over the eight plans, whereas across
+these plans the learned policy shows no consistent advantage in critical
+service over the rule-based policies. On five Stage-2 plans replayed in
+OMNeT++/INET, the air-to-air connectivity model matches packet delivery at
+\SI{99.4}{\percent} of probed instants.
+\end{abstract}
+
+\begin{keyword}
+FANET \sep UAV-assisted data collection \sep multi-objective optimisation
+\sep spoofing detection \sep post-disaster networks \sep deep reinforcement
+learning
+\end{keyword}
+
+\end{frontmatter}
+
+%% ===================================================================
+\section{Introduction}
+\label{sec:intro}
+
+A major earthquake destroys terrestrial communications and the sensing
+infrastructure on the same timescale as it destroys the built environment.
+Surviving wireless sensor nodes keep measuring gas concentration,
+structural strain and thermal signatures over collapsed buildings, but they
+have no path to any operations centre, and the first seventy-two hours in
+which those measurements matter most are exactly the hours in which the
+ground network is least likely to be repaired. Unmanned aerial vehicles are
+the credible substitute: a fleet flies to a set of rendezvous points, acts as
+a mobile sink, and returns the payload~\cite{nguyen2021uavwsn,
+shah2003datamule}.
+
+The difficulty is that the fleet is itself a network, and a sparse one.
+Flying ad hoc networks are dynamic, frequently partitioned, and their
+topology is a consequence of the mission rather than an input to
+it~\cite{bekmezci2013fanet,oubbati2019fanetrouting}. Our measurements make
+this concrete. Over a \SI{10}{\kilo\metre} \texttimes\ \SI{10}{\kilo\metre}
+district, the drones of a four-drone fleet with a \SI{3.15}{\kilo\metre}
+air-to-air range have a multi-hop route back to their base at only
+\SI{36}{\percent} of the sampled instants, and about \num{20} of the \num{24}
+operational rendezvous points are visited while the collecting drone is out
+of contact. Degradation is not an
+occasional excursion here; it is the normal operating condition. The
+environment is also hostile: position spoofing has been demonstrated against
+airborne vehicles~\cite{kerns2014gpsspoof}, and jamming reduces the
+achievable rate on precisely the links the mission depends
+on~\cite{pirayesh2022jamming,tsao2022uavsec}.
+
+%% ------------------------------------------------------------------
+\subsection{The coupling this paper is about}
+\label{sec:intro-coupling}
+
+A vehicle that lands on a rendezvous point has a finite amount of time
+there. Within that time it can grant transmission slots to the attached
+sensors, and it can spend authentication rounds on the evidence those
+sensors provide. Both draw on the same quantity. A round spent verifying an
+originator is a slot not granted to a report, and the collection stops at the
+first report that no longer fits.
+
+Admission is a third activity, and it behaves differently: it has no time
+cost of its own. What it depends on is the authentication credit already
+spent, and on whether the serving vehicle had a path to the base at the
+instant of decision. A report captured while the vehicle was disconnected is
+admitted only if at least one authentication round was spent on it. This
+paper models and measures the coupling between the three activities: two of
+them compete for time, and the third is gated by what that time bought.
+
+%% ------------------------------------------------------------------
+\subsection{What the literature leaves open}
+\label{sec:intro-gap}
+
+Two mature bodies of work meet here. Multi-objective evolutionary algorithms
+are the standard tool for UAV mission planning, because response time,
+energy, coverage and cost genuinely
+conflict~\cite{deb2014nsga3,hooshyar2023uavpath}. Deep reinforcement learning
+is the standard tool for the tactical layer, including multi-UAV path
+planning for wireless data
+harvesting~\cite{bayerlein2021harvest,bai2023rluav}. Section~\ref{sec:related}
+reviews both, work by work, together with the work on time-constrained
+collection, intermittent connectivity and the verification of collected
+data. The works closest to our setting each assume away a condition that our
+scenario imposes. Time windows and intermittent connectivity are planned for
+without an adversary~\cite{khoufi2021pdptw}; jamming is countered without
+questioning who sent the data~\cite{wang2023resilient,yang2026jamming}; and
+verification is carried out by a data centre, by peers or by relays rather
+than by the collecting drone while it is
+disconnected~\cite{huang2021uute,ye2005sef,zhu2007iha}.
+
+%% ------------------------------------------------------------------
+\subsection{Two questions, two evaluation stages}
+\label{sec:intro-stages}
+
+The model raises two questions that call for different experiments.
+
+The first is a planning question. If the detection threshold and the
+authentication budget of each rendezvous point become decision variables,
+and the evolutionary operators respect the geography of the district, does
+the planner find better and more often feasible missions? Answering it needs
+a campaign: many matched scenarios, ten algorithm variants and paired
+statistics. Stage~1 provides it, on a model variant in which
+authentication costs money, energy and delay but no presence time. A Stage-1
+optimisation takes about three minutes, so fifty scenarios per variant are
+affordable.
+
+The second is a diagnostic question. Once authentication draws on the
+presence budget, as the full model requires, where is the service lost, and
+does a loss come from the mission plan or from the policy the drone applies
+locally? Stage~2 answers it on the full model, which simulates every
+report on the global clock. An optimisation then takes three to four hours,
+so Stage~2 covers three scenarios and fifteen plans; it compares policies by
+replaying each of them on the same fixed plans rather than through
+statistics over scenarios. The two stages use different model variants
+(Section~\ref{sec:design-stages}), and their figures are never compared with
+each other.
+
+%% ------------------------------------------------------------------
+\subsection{Contributions}
+\label{sec:intro-contrib}
+
+\begin{enumerate}
+
+\item A mission model in which collection and authentication draw on
+one presence budget, and admission is gated by the credit that budget
+bought (Section~\ref{sec:model}). Admission has no time cost of its own: it
+is decided on authentication already paid for, and on whether the drone has
+a path to its base at that instant.
+
+\item A constrained five-objective formulation that carries trust as
+decision variables (Stage~1). Detection thresholds and authentication
+budgets are genes, so the Pareto front exposes a detection-versus-yield
+trade-off. Over \num{50} matched scenarios, the method raises hypervolume
+from $0.051$ for vanilla NSGA-III to $0.250$ and the admissible-run rate from
+$0.80$ to $0.94$; removing the topology-aware crossover, the trust genes or
+the local policy layer each brings hypervolume back to about $0.085$, and
+the same components carried by NSGA-II give an equivalent hypervolume.
+
+\item A decomposition of the security objective that exposes how its
+aggregation hides ground-truth leakage. Scored on held-out attacks, the
+composite score loses only \num{2.5} points against its in-sample value,
+but its detection component still loses \num{13.1}: the per-draw minimum
+masks the residual rather than removing it. Accuracy is affected too, by
+\num{11.4} points for the full method, so Stage-1 accuracy and security are
+reported both in sample and on held-out attacks.
+
+\item A fixed-plan replay design that separates the plan from the
+policy (Stage~2). Replaying five local policies on the same plans shows
+that the gap between a learned policy and hand-written rules follows which
+policy produced the plan, so comparing each policy on its own plan cannot
+attribute the gap to the policy. At fixed plan, the learned policy is
+strictly better on two plans out of eight, worse on two and tied on four;
+withdrawing the right to admit while disconnected, all other decisions being
+identical, lowers critical service by \num{0.17} on average.
+
+\end{enumerate}
+
+\paragraph{Scope of the claims} We claim no new optimisation algorithm, no
+new learning method and no new statistical procedure. The evidence is from
+simulation: a single scenario generator and district geometry, a synthetic
+model of the evidence used to detect spoofing, and an air-to-air
+connectivity model that we check against a packet-level simulator. Three
+measurement conventions for hypervolume are stated in
+Section~\ref{sec:design-stage1}, because applying them differently changes
+the ranking of methods.
+
+%% ------------------------------------------------------------------
+\subsection{Organisation}
+Section~\ref{sec:related} reviews the relevant literatures.
+Section~\ref{sec:model} gives the system model and the problem formulation,
+including the packet-level check of the connectivity model.
+Section~\ref{sec:optim} describes the optimiser and the local policies.
+Section~\ref{sec:design} states the experimental design of both stages.
+Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion}
+discusses their scope and limitations, and Section~\ref{sec:conclusion}
+concludes.
+
+%% ===================================================================
+\section{Related work}
+\label{sec:related}
+
+Our setting touches five bodies of work: UAV-assisted collection under time
+constraints, operation under intermittent connectivity, multi-objective
+mission planning, the security of collected data, and learned local
+decisions. We review the works closest to ours in each, then state what we
+take from them and what we do not claim.
+
+%% ------------------------------------------------------------------
+\subsection{UAV-assisted collection under time constraints}
+
+UAV-assisted data collection is the standard response to a terrestrial
+network that no longer reaches its operations
+centre~\cite{lopezvillegas2026emergency,nguyen2021uavwsn}. The data-mule
+architecture of Shah et al.~\cite{shah2003datamule} established the
+three-tier framing of sensors, mobile mules and access points. With mules
+that move as random walks, it models and simulates the data success rate,
+the latency and the buffer sizes required; the mules' movement is not
+planned, and no optimisation problem is solved. Xing et
+al.~\cite{xing2008rendezvous} let a subset of nodes act as rendezvous points
+that buffer data until a mobile element arrives, and choose these points to
+balance network energy saving against data-collection delay in applications
+with temporal constraints.
+
+More recent work makes time an explicit constraint or objective. Samir et
+al.~\cite{samir2020deadline} give each IoT device its own upload deadline and
+jointly optimise the trajectory of one UAV and the radio resource allocation
+to maximise the number of devices served, with a branch, reduce and bound
+algorithm for small instances and successive convex approximation for larger
+ones. Liu et al.~\cite{liu2018aoi} measure freshness instead: one UAV visits
+every sensor once and returns to the data centre, the age of each reading is
+set by upload and flight times, and minimising the maximum or the average
+age reduces to a shortest Hamiltonian path, found by dynamic programming or a
+genetic algorithm. Khoufi et al.~\cite{khoufi2021pdptw} treat UAVs as data
+mules between sites that are connected only intermittently, and formulate a
+pickup-and-delivery problem with time windows, limited storage and en-route
+recharging; NSGA-II minimises the total distance travelled, the schedule
+duration and the number of UAVs. In Liu et al.\ and Khoufi et al., the time
+a vehicle spends at a site is spent moving data, and no adversary is
+modelled. In the full formulation of this paper, the one evaluated in
+Stage~2, the deadline applies to each report on the global clock and the time
+at a rendezvous point is shared between collection slots and authentication
+rounds; the Stage-1 variant charges authentication in money, energy and delay
+but not in presence time (Section~\ref{sec:design-stages}).
+
+%% ------------------------------------------------------------------
+\subsection{Intermittent connectivity}
+
+Delay-tolerant routing schemes such as Spray and
+Wait~\cite{spyropoulos2005spray} deliver messages across intermittently
+connected mobile networks by spreading a bounded number of copies and
+waiting for a carrier to meet the destination. Arafat and
+Moh~\cite{arafat2018ladtr} bring store-carry-forward to post-disaster UAV
+networks: ferrying UAVs carry data between searching UAVs and the ground
+station, and forwarding uses predicted node positions. Their protocol is
+evaluated in NS-3 against AODV, GPSR, Spray and Wait and Epidemic routing,
+and no attacker is modelled. The surveys of FANET
+routing~\cite{oubbati2019fanetrouting} and of UAV
+networking~\cite{hussain2024uavnet,aloqaily2025uavcomm} likewise treat
+intermittent connectivity as a forwarding problem, which it is.
+
+Decisions taken without a central authority are closest to our concern in
+trust management for delay-tolerant networks. In the protocol of Chen et
+al.~\cite{chen2014dtntrust}, each node runs the trust protocol independently,
+updates its trust in a peer at each encounter from direct observations and
+recommendations, and applies it to routing in the presence of selfish and
+malicious nodes. The decision there concerns routing. Ours is whether to
+admit a report, given the authentication time already spent on its
+originator and whether the drone has a path to its base at that instant.
+
+%% ------------------------------------------------------------------
+\subsection{Multi-objective optimisation for UAV missions}
+
+NSGA-III~\cite{deb2014nsga3} and constrained two-archive
+approaches~\cite{li2019ctaea} are the reference algorithms for the
+many-objective, constrained setting; the systematic review of Hooshyar and
+Huang~\cite{hooshyar2023uavpath} covers the metaheuristic literature on UAV
+path planning, and evolutionary search is also used for collection tours
+themselves~\cite{liu2018aoi,khoufi2021pdptw}. Our formulation and section
+structure follow Zhu et al.~\cite{zhu2026airspace}, who optimise dynamic
+airspace allocation for urban medical drone delivery with an enhanced
+NSGA-III. Their setting is a functioning city: connectivity is assumed
+available, safety is modelled as physical separation, and no adversary is
+present. Transposed to a collapsed district, three of those assumptions fail
+together: links are NLoS and rate-limited, the fleet is intermittently
+partitioned, and the network is under attack. Of the four enhancements they
+propose, we find that two do not transfer to this regime, and we report that
+in Section~\ref{sec:res-ablation} rather than omitting it.
+
+Problem-specific operators for permutation and partition structures are long
+established~\cite{potvin1996tspga,salcedosanz2009repair}; we use them and
+claim no novelty for them. The hypervolume conventions we follow are those of
+Zitzler et al.~\cite{zitzler2003assessment} and Ishibuchi et
+al.~\cite{ishibuchi2018hvref}.
+
+%% ------------------------------------------------------------------
+\subsection{Security of collected data}
+
+Position spoofing against airborne receivers is
+demonstrated~\cite{kerns2014gpsspoof}, jamming degrades or denies the
+wireless links a mission relies on~\cite{pirayesh2022jamming}, and the
+surveys of UAV security~\cite{tsao2022uavsec} and of IoT
+attacks~\cite{sasi2024iotattacks} catalogue the attack surface.
+
+Two recent works plan collection against a jammer. Wang and
+Gursoy~\cite{wang2023resilient} let a UAV collect from distributed IoT nodes
+under mission-completion deadline, collision-avoidance and kinematic
+constraints while a ground or aerial jammer attacks the links to the nodes;
+the trajectory is learned with a dueling double deep Q-network. Yang et
+al.~\cite{yang2026jamming} model a single UAV-to-base-station link as a
+Stackelberg game in which the jammer chooses its jamming power and the UAV
+its transmit power, and trade a computation-coupled age of information
+against throughput; the game is solved by backward induction with a
+golden-section search. In both, the adversary degrades the link; the
+identity of the data's originator is not in question, and the UAV does not
+decide whether to accept the data it collects.
+
+Physical-layer identity evidence, such as received-signal-strength residuals
+or inter-arrival jitter, is the classical route to detecting a forged
+originator~\cite{chen2010rssattack,xiao2008phyauth,newsome2004sybil}. Xiao et
+al.~\cite{xiao2016rlspoof} cast the choice of the detection threshold as a
+zero-sum game between a receiver and spoofers and learn it with Q-learning
+and Dyna-Q; in our planner the threshold is a decision variable, fixed per
+rendezvous point before the mission. Key management for sensor networks is
+equally well studied~\cite{perrig2002spins}. Against false reports injected
+by compromised sensors, en-route filtering has several detecting sensors
+endorse each report with message authentication codes, lets forwarding nodes
+drop forged reports before they reach the sink, and leaves the final check
+to the sink. Statistical en-route filtering~\cite{ye2005sef} verifies the
+codes probabilistically, with keys drawn from partitions of a global key
+pool; interleaved hop-by-hop authentication~\cite{zhu2007iha} has $t+1$
+nodes endorse each report and guarantees detection at the base station while
+at most $t$ nodes are compromised, with keys shared with the base station
+and pairwise keys between associated nodes. In both, verification is performed by
+the forwarding nodes and the sink of a multi-hop sensor network, and no
+mobile collector is involved.
+
+Huang et al.~\cite{huang2021uute} come closest to charging verification to a
+mission. UAVs collect baseline data at selected sites so that a data centre
+can score the data submitted by mobile data collectors, and they distribute
+hash codes with which the collectors check the data they exchange. The
+flight cost of this verification grows with the number of sites visited and
+is traded against the number of collectors that can be checked. Verification
+there is a separate UAV task, paid in flight cost, and the decision to trust
+is taken by the data centre or by peers. In our model verification is part of
+the collecting drone's own visit and the admission it enables is decided on
+board; in the full formulation evaluated in Stage~2, that verification is
+paid in presence time. Distributed trust and proof-of-resilience
+schemes~\cite{govindan2012trust,hafeez2023blockchain,ramu2026por} inspire the
+admissibility layer of Section~\ref{sec:model-admissibility}; we are explicit
+that we compute a \emph{statistic} and do not implement such a protocol.
+
+%% ------------------------------------------------------------------
+\subsection{Learned local decisions}
+
+Deep Q-learning~\cite{mnih2015dqn} trains the learned local policy of this
+paper; multi-agent actor-critic methods~\cite{lowe2017maddpg} extend deep
+reinforcement learning to several interacting agents, which we do not need
+here. The closest learned-planning work is Bayerlein et
+al.~\cite{bayerlein2021harvest}, who plan multi-UAV trajectories for wireless
+data harvesting under a flying-time constraint, cast as a decentralised
+partially observable Markov decision process and solved by multi-agent deep
+reinforcement learning with centralised learning and decentralised
+execution. Each agent's state includes the positions of the other UAVs,
+which the authors expect to be exchanged over command-and-control links, and
+no adversary is modelled, so the question of what a drone should do when it
+can no longer be validated centrally does not arise. Wang and
+Gursoy~\cite{wang2023resilient} also learn a trajectory, against a jammer,
+but no admission decision. Related work on offloading
+decisions~\cite{zhao2022offload} and on agentic UAV
+architectures~\cite{junejo2026agentic,sapkota2025agenticuav} shares the
+decentralised framing without the admission question. Interpretability of
+such policies remains an open issue~\cite{arrieta2020xai,
+albahri2024trustworthy}, and we do not address it here.
+
+%% ------------------------------------------------------------------
+\subsection{What we take from this, and what we do not claim}
+
+We do not claim that the literature ignores any of these activities
+separately: it does not. Time-constrained
+collection~\cite{samir2020deadline,liu2018aoi,khoufi2021pdptw}, collection
+under intermittent connectivity~\cite{khoufi2021pdptw,arafat2018ladtr},
+collection against a jammer~\cite{wang2023resilient,yang2026jamming},
+en-route filtering of forged reports~\cite{ye2005sef,zhu2007iha} and
+verification paid
+for by a UAV mission~\cite{huang2021uute} are each established. What we could
+not find, in the works reviewed above, is a formulation that combines three
+features: the time at a rendezvous point is shared between collection slots
+and authentication rounds, so verification competes with collection for the
+same deadline-bound presence; the adversary forges the originator of
+reports, in addition to jamming the links the mission relies on; and the
+drone decides on board whether to admit a report, from the authentication
+credit already bought and from whether it has a path to its base at the
+decision instant. The first feature belongs to the full formulation, the one
+evaluated in Stage~2; the Stage-1 variant does not charge authentication to
+the presence budget (Section~\ref{sec:design-stages}).
+\ref{app:related-table} sets the works reviewed against these features. That
+is an observation about the works we examined, stated with their
+identifiers, and not a general claim about the field.
+
+%% ===================================================================
+\section{System model and problem formulation}
+\label{sec:model}
+
+%% ------------------------------------------------------------------
+\subsection{Scenario, fleet and notation}
+\label{sec:model-scenario}
+
+The scenario is a post-earthquake district of
+\SI{10}{\kilo\metre} \texttimes\ \SI{10}{\kilo\metre}. A wireless sensor
+network of $N = 120$ surviving nodes reports to $M = 30$ rendezvous points
+(RPs). Relays inside the epicentral disc are candidates for destruction, and
+$\lfloor 0.20 \times M \rfloor = 6$ are destroyed when at least six fall
+inside it, leaving \num{24} operational relays in the nominal
+configuration; \SI{15}{\percent} of the survivors are jammed. A fleet of
+$K = 4$ rotary-wing UAVs departs from a common staging base, visits the RPs
+and returns. The low surviving-node density is deliberate: the quake
+decimates the network, so a sparse field is the realistic regime rather than
+a modelling shortcut.
+
+Figure~\ref{fig:scenario} sketches these elements; it is a schematic view,
+not drawn to scale. The staging base sits at a corner of the district, and
+its air-to-air reach of \SI{3.15}{\kilo\metre} covers less than a tenth of
+the area to be collected. That is the geometric reason a vehicle that leaves
+it stays reachable only through its peers, and therefore only when those
+peers happen to be well placed. Connectivity is an
+outcome of the flight plan rather than an assumption, and
+Section~\ref{sec:res-sensitivity} quantifies what that costs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.70\textwidth]{../04_figures/fig_scenario_schematic.png}
+\caption{Schematic view of the post-earthquake scenario (not to scale): a
+\SI{10}{\kilo\metre} \texttimes\ \SI{10}{\kilo\metre} district with $N = 120$
+surviving sensors, \num{12} of them spoofed, and $M = 30$ rendezvous points,
+\SI{20}{\percent} destroyed and \SI{15}{\percent} of the survivors jammed,
+served by $K = 4$ UAVs. The shaded disc is the earthquake-affected area and
+the grey discs are rubble; the dotted arc is the \SI{3.15}{\kilo\metre}
+air-to-air reach of the staging base. Illustration composed in Canva and
+retouched with generative AI.}
+\label{fig:scenario}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../04_figures/fig_architecture_schematic.pdf}
+\caption{System architecture. Physical evidence travels upward and decisions
+downward. The outer loop searches the chromosome; the inner per-UAV policy
+arbitrates locally when the vehicle has no path to the base, which is the
+regime the flying network in Layer~2 creates. Layout composed in Canva and
+retouched with generative AI; redrawn by the authors as a vector diagram.}
+\label{fig:architecture}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Notation. Indices: $i$ sensor, $m$ rendezvous point, $k$ UAV.}
+\label{tab:notation}
+\small
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$a_i \in \{1,\dots,M\}$      & RP serving sensor $i$ \\
+$\kappa_m \in [0,1)$         & tour priority key of RP $m$ \\
+$h_m$                        & presence budget at RP $m$ (bounds in Table~\ref{tab:two-stages}) \\
+$\tau_m \in [0.4, 3.4]$      & detection threshold at RP $m$ ($z$ units) \\
+$b_m \in \{0,\dots,4\}$      & re-authentication budget at RP $m$ \\
+$u_m \in \{1,\dots,K\}$      & UAV assigned to RP $m$ \\
+$w_i \in \{1,\dots,5\}$      & priority weight of sensor $i$ \\
+$z_i$                        & observed anomaly statistic of sensor $i$ \\
+$R_{im}$                     & achievable rate on link $i \to m$ \\
+$k_i^{\mathrm{eff}}$         & authentication rounds actually spent on sensor $i$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\subsection{Communication model}
+\label{sec:model-comm}
+
+\subsubsection{Air-to-ground link}
+
+Free-space propagation over ground links of this length is not defensible in
+a collapsed urban district, so we adopt the LoS-probability
+formulation~\cite{alhourani2014lap,khawaja2019a2g} with urban parameters. For
+a sensor at horizontal distance $d_{im}$ from an RP and a UAV altitude
+$h_{\mathrm{u}} = \SI{120}{\metre}$, the elevation angle is
+$\theta_{im} = \arctan(h_{\mathrm{u}} / d_{im})$ and
+
+\begin{equation}
+p^{\mathrm{LoS}}_{im}
+  = \frac{1}{1 + a\,\exp\!\big(-b\,(\theta_{im} - a)\big)},
+\qquad a = 9.61,\; b = 0.16 .
+\label{eq:plos}
+\end{equation}
+
+Writing $r_{im} = \sqrt{d_{im}^{2} + h_{\mathrm{u}}^{2}}$ for the slant
+range, the expected path loss combines the free-space term with the LoS/NLoS
+excess losses $\eta_{\mathrm{LoS}} = \SI{1}{\deci\bel}$ and
+$\eta_{\mathrm{NLoS}} = \SI{20}{\deci\bel}$:
+
+\begin{equation}
+L_{im} = 20\log_{10}\!\frac{4\pi f_c r_{im}}{c}
+       + p^{\mathrm{LoS}}_{im}\,\eta_{\mathrm{LoS}}
+       + \big(1 - p^{\mathrm{LoS}}_{im}\big)\,\eta_{\mathrm{NLoS}} .
+\label{eq:pathloss}
+\end{equation}
+
+With $f_c = \SI{2.4}{\giga\hertz}$, bandwidth $B = \SI{1}{\mega\hertz}$,
+sensor transmit power $P_{\mathrm{t}} = \SI{0}{\dBm}$ and receiver noise
+figure $F = \SI{6}{\deci\bel}$, the noise floor is
+$P_{\mathrm{n}} = -174 + 10\log_{10} B + F$ in \si{\dBm}. A jammer does not
+remove a relay: it raises the floor. Denoting by $\mathcal{J}$ the set of
+jammed RPs and $\Delta_{\mathrm{J}} = \SI{15}{\deci\bel}$ the jammer power
+above thermal noise,
+
+\begin{equation}
+\gamma_{im} =
+\begin{cases}
+P_{\mathrm{t}} - L_{im} - P_{\mathrm{n}}
+   - 10\log_{10}\!\big(1 + 10^{\Delta_{\mathrm{J}}/10}\big),
+   & m \in \mathcal{J},\\[2pt]
+P_{\mathrm{t}} - L_{im} - P_{\mathrm{n}}, & m \notin \mathcal{J},
+\end{cases}
+\label{eq:sinr}
+\end{equation}
+
+and the achievable rate follows Shannon's expression,
+$R_{im} = B\log_{2}(1 + 10^{\gamma_{im}/10})$. A link exists when
+$R_{im} \geq \SI{5}{\kilo\bit\per\second}$. Range is therefore
+emergent: no maximum-range constant gates delivery anywhere in the model.
+Representative values are \SI{6.2}{\mega\bit\per\second} at
+\SI{164}{\metre}, \SI{562}{\kilo\bit\per\second} at \SI{500}{\metre} and
+\SI{26}{\kilo\bit\per\second} at \SI{2}{\kilo\metre}.
+
+\subsubsection{Medium access and what the presence budget pays for}
+\label{sec:model-budget}
+
+A report carries $S = \SI{200}{\kilo\bit}$ (a compressed image or a
+seismic burst), so airtime is scarce. The airtime a report needs is
+$t_{im} = S / R_{im}$. During its stay at RP $m$ the UAV serves the attached
+nodes in decreasing priority, shortest airtime first among equals; writing
+$\pi_m$ for that ordering and $\mathcal{A}_m$ for the set of nodes with
+$a_i = m$, the served set is
+
+\begin{equation}
+\mathcal{S}_m = \Big\{ i \in \mathcal{A}_m :
+   \textstyle\sum_{j \preceq_{\pi_m} i} t_{jm}
+   + \theta_m \leq h_m \Big\},
+\label{eq:tdma}
+\end{equation}
+
+where $\theta_m$ is the authentication time already charged at that RP. A
+node at \SI{2}{\kilo\metre} consumes \SI{7.6}{\second} of the budget against
+\SI{0.36}{\second} for one at \SI{500}{\metre}. The presence budget thus buys
+information against energy and against the age of information of every RP
+later in the route, a coupling that a binary range test cannot express.
+
+Two activities and only two increment $\theta_m$: the strategic rounds fixed
+by the gene $b_m$, and the tactical rounds a local policy may request, each
+costing $t_{\mathrm{auth}} = \SI{0.35}{\second}$. Admission has no
+time cost of its own. It is a decision taken on evidence already paid for,
+and the asymmetry matters for reading our results: a policy cannot buy
+admission with time, only with the authentication credit it chose to spend
+earlier.
+
+The presence budget is shared in this sense only in the Stage-2 model. In
+Stage~1, $h_m$ bounds the transmission slots alone ($\theta_m \equiv 0$ in
+Eq.~\eqref{eq:tdma}), and authentication is charged in money, energy and
+delay but not in presence time. Table~\ref{tab:two-stages} states the
+difference, and \ref{app:model-variants} gives the full list.
+
+\subsubsection{Flying ad hoc network}
+
+Air-to-air links are clear LoS, so a free-space budget with the UAV radio
+($P_{\mathrm{t}}^{\mathrm{u}} = \SI{20}{\dBm}$, sensitivity
+\SI{-90}{\dBm}) gives a range of $R_{\mathrm{F}} = \SI{3.15}{\kilo\metre}$,
+deliberately comparable to the inter-UAV spacing of a four-drone fleet over
+this district. The fleet and the base form a time-varying graph $G(t)$ whose
+edges are the pairs within $R_{\mathrm{F}}$. Multi-hop reachability from the
+base is evaluated at the instants data is collected, and the graph diameter
+$D_{\max}$ scales a \emph{latency surrogate} rather than a fixed $\log_2$
+expression. The surrogate is what a hop-by-hop validation exchange
+\emph{would} cost on the measured graph; no such exchange is performed:
+
+\begin{equation}
+T_{\mathrm{val}} = D_{\max}\, t_{\mathrm{hop}}
+                  + t_{\mathrm{auth}} \max_i k_i^{\mathrm{eff}} ,
+\qquad t_{\mathrm{hop}} = \SI{10}{\milli\second}.
+\label{eq:validation-surrogate}
+\end{equation}
+
+An RP is \emph{disconnected} when its serving UAV had no path to the base at
+the moment of collection. Fleet connectivity is the share of sampled instants
+at which a UAV has a path to the base, averaged over the UAVs; the instants
+are the collection instants and a regular grid over the mission. Over the
+\num{500} Stage-1 runs, fleet connectivity averages $0.361$ and the number of
+disconnected RPs averages $20.0$ with a range of \num{14} to \num{24}, which
+is why the regime matters.
+
+\subsubsection{Packet-level check of the reachability abstraction}
+\label{sec:model-packet}
+
+The model reduces air-to-air connectivity to a disc of radius
+$R_{\mathrm{F}}$. To test that abstraction, the trajectories of five Stage-2
+plans of the final campaign ($300 \times 120$ budget; the three scenarios,
+plans optimised with both the learned policy and the rules) were replayed in
+OMNeT++~6.4 with INET~4.7. The replay used:
+\begin{itemize}[leftmargin=*,nosep]
+\item IEEE~802.11g ad hoc links at \SI{6}{\mega\bit\per\second};
+\item AODV routing;
+\item free-space propagation with the same link budget (\SI{20}{\dBm},
+      \SI{-90}{\dBm}, \SI{2.4}{\giga\hertz});
+\item one \SI{512}{\byte} probe per second from each UAV to the base.
+\end{itemize}
+Over \num{43200} probe instants, the disc model and packet-level delivery
+agree on \SIrange{99.1}{99.7}{\percent} of them depending on the plan, and on
+\SI{99.4}{\percent} of them on average over the five plans. When the model
+predicts a path, \SIrange{98.7}{99.7}{\percent} of probes reach the base;
+when it predicts none, at most \SI{0.6}{\percent} do. The share of UAVs
+connected to the base differs between the model and the simulator by at most
+\num{0.3} points (Fig.~\ref{fig:omnetpp}). The median end-to-end delay is
+below \SI{2}{\milli\second}, so the \SI{10}{\milli\second} per-hop term of
+the validation-latency surrogate (Eq.~\eqref{eq:validation-surrogate}) is
+conservative. The check concerns connectivity at the probed instants of these
+five plans, and the air-to-air layer only: air-to-ground links, fading and
+interference from sensor traffic are not simulated.
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=0.85\textwidth,height=0.82\textheight,keepaspectratio]{../2026_11_15_revision_Q1/chantier_B_omnetpp/fanet_validation_300x120/fig_validation_omnetpp.pdf}
+\caption{Packet-level check of the FANET abstraction on five Stage-2 plans
+($300 \times 120$ budget).
+Top five panels: share of UAVs with a path to the base according to the disc
+model (shaded) and share whose one-second probe reached the base in
+OMNeT++/INET (line), \SI{30}{\second} moving average. Bottom left: agreement
+rate and packet delivery ratio (PDR) when the model predicts a path. Bottom
+right: PDR when it predicts none, on its own percent scale.}
+\label{fig:omnetpp}
+\end{figure*}
+
+%% ------------------------------------------------------------------
+\subsection{Decision variables and detection}
+\label{sec:model-decision}
+
+The chromosome has length $N + 5M = 270$ and encodes routing, fleet partition
+and trust management jointly: the assignment $a_i$, the tour keys $\kappa_m$,
+the presence budgets $h_m$, the detection thresholds $\tau_m$, the
+re-authentication budgets $b_m$ and the fleet partition $u_m$. The threshold
+is carried as a gene in $[0,1]$ mapped affinely onto $[0.4, 3.4]$; the
+re-authentication gene is rounded and clipped to $\{0,\dots,4\}$. The last
+block is the combinatorial core of the problem and what gives the per-UAV
+policy something to arbitrate.
+
+Each packet carries an anomaly statistic $z_i$ drawn from a \emph{synthetic
+evidence model}, with a parameterised separation between legitimate and
+forged nodes. In a deployment the statistic would come from observable
+PHY/MAC quantities: the link-budget residual between a node's claimed
+position and its measured signal strength, and the inter-arrival
+jitter~\cite{chen2010rssattack,xiao2008phyauth,newsome2004sybil}. Replacing
+the model with measured traces is the natural next step. Every
+security figure in this paper is conditional on the model below:
+
+\begin{equation}
+z_i \sim
+\begin{cases}
+\mathcal{N}(0, \sigma_i^{2}), & i \text{ genuine},\\
+\mathcal{N}(\delta_i, \sigma_i^{2}), & i \text{ spoofed},
+\end{cases}
+\qquad \delta_i \in [1.4,\, 3.2].
+\label{eq:zdist}
+\end{equation}
+
+The separation $\delta_i$ is \emph{larger} when the adversary is close to the
+victim, a coherent high-power injection departing further from the legitimate
+link budget than a distant forgery. Jamming inflates the detector's own
+noise, $\sigma_i = 1.6$ on a jammed RP against $1$ elsewhere: this is the
+physical coupling between the communication and security layers, and the
+reason the two are optimised jointly. Spending $k$ authentication rounds
+averages $k+1$ independent observations, so $\sigma_i \mapsto \sigma_i /
+\sqrt{k+1}$ at a cost of $c_{\mathrm{a}}$ per handshake and
+$t_{\mathrm{auth}} = \SI{0.35}{\second}$ of delay. Packet $i$ is accepted iff
+it was scheduled by~\eqref{eq:tdma} and
+
+\begin{equation}
+z_i\big(k_i^{\mathrm{eff}}\big) \leq \tau_{a_i}.
+\label{eq:decision}
+\end{equation}
+
+Lowering $\tau$ cuts false negatives but rejects genuine nodes, costing
+accuracy; raising it does the reverse. The Pareto front therefore carries a
+receiver-operating trade-off rather than a described one.
+
+%% ------------------------------------------------------------------
+\subsection{The admissibility statistic, and what it is not}
+\label{sec:model-admissibility}
+
+The admissibility layer is inspired by proof-of-resilience
+schemes~\cite{govindan2012trust,hafeez2023blockchain,ramu2026por} but is
+\emph{not an implementation of one}. We compute a statistic, not a protocol:
+each operational RP has a local pass rate, an RP whose rate falls below
+$\rho = 0.5$ is treated as compromised and excluded, and the resulting margin
+is evaluated over the RPs the solution \emph{uses}, which is what makes it
+depend on the routing decision. No messages are exchanged, no votes are cast,
+no ledger is maintained, and no Byzantine fault tolerance is claimed or
+analysed. We retain the term \emph{quorum} for the statistic and flag the gap
+to a deployable protocol as the principal piece of future work.
+
+%% ------------------------------------------------------------------
+\subsection{Objectives and constraints}
+\label{sec:model-objectives}
+
+Stage~1 minimises five objectives. Let $\mathcal{D}$ be the set of accepted
+packets, $\mathcal{G}$ the genuine population, $\alpha_i$ the effective age
+of information of sensor $i$ including authentication and the
+validation-latency surrogate of Eq.~\eqref{eq:validation-surrogate}, and
+$E_k$ the energy of UAV $k$:
+
+\begin{align}
+f_1 &= \frac{1}{N}\sum_{i=1}^{N} w_i\,\alpha_i
+   &&\text{(priority-weighted AoI, \si{\second})}
+   \label{eq:f1}\\
+f_2 &= c_{\mathrm{h}}\frac{T_{\mathrm{mis}}}{3600}
+     + c_{\mathrm{e}}\,n^{\mathrm{edge}}_{\mathrm{del}}
+     + c_{\mathrm{a}}\sum_{i=1}^{N} k_i^{\mathrm{eff}}
+   &&\text{(operational cost, \$)}
+   \label{eq:f2}\\
+f_3 &= -\,\frac{|\mathcal{D} \cap \mathcal{G}|}{|\mathcal{G}|}
+   &&\text{(negated accuracy)}
+   \label{eq:f3}\\
+f_4 &= -\min\{s_1, s_2, s_3\}
+   &&\text{(negated cyber-resilience)}
+   \label{eq:f4}\\
+f_5 &= \sum_{i \in \mathcal{D}} e_i + \sum_{k=1}^{K} E_k
+   &&\text{(energy, \si{\joule})}
+   \label{eq:f5}
+\end{align}
+
+with $c_{\mathrm{h}} = \SI{40}{\$\per\hour}$, $c_{\mathrm{e}} =
+\num{1e-4}$\,\$ per delivered offloaded packet and $c_{\mathrm{a}} =
+\num{5e-5}$\,\$ per handshake. Two points of construction are worth stating,
+because they are easy to get wrong. The authentication term of $f_2$ sums
+over \emph{sensors} and over the rounds actually spent, which includes any
+tactical round a local policy requested; it is not $\sum_m |\mathcal{A}_m|
+b_m$, which would charge the strategic gene to nodes that were never served.
+And the edge term counts offloaded packets that were \emph{delivered}, not
+all those routed.
+
+The three cyber-resilience sub-metrics are deliberately distinct:
+
+\begin{align}
+s_1 &= 1 - \frac{|\{\text{spoofed, judged, accepted}\}|}
+                {|\{\text{spoofed, judged}\}|}
+   &&\text{detection recall} \label{eq:s1}\\
+s_2 &= \frac{|\mathcal{D} \cap \mathcal{G}|}{|\mathcal{D}|}
+   &&\text{stream integrity} \label{eq:s2}\\
+s_3 &= \min\!\left\{1,\;
+   \frac{|\mathcal{T} \setminus \mathcal{X}| \,/\, |\mathcal{U}|}{q}\right\}
+   &&\text{quorum margin} \label{eq:s3}
+\end{align}
+
+where $\mathcal{U}$ are the RPs used, $\mathcal{T}$ those trusted,
+$\mathcal{X}$ those disconnected and $q = 2/3$. The denominator of $s_1$
+counts only the forged packets the detector was actually given a chance to
+judge; scoring over the whole spoofed population instead opens a loophole in
+which routing the spoofed nodes onto a destroyed relay yields a perfect score
+at no cost in accuracy. And $s_2$ is the \emph{precision} of the admitted
+stream, not the volume in $f_3$: a solution admitting nothing scores $0$,
+which removes the ``stay silent, stay secure'' degeneracy.
+
+\paragraph{Fleet dynamics and constraints} The $K$ routes are flown in
+parallel from the base, so the mission clock is the slowest route,
+$T_{\mathrm{mis}} = \max_k T_k$, while energy is charged per drone. Following
+the rotary-wing model of Zeng et al.~\cite{zeng2019rotary} we charge a fixed
+forward-flight power $P_{\mathrm{f}} = \SI{110}{\watt}$ and hover power
+$P_{\mathrm{h}} = \SI{168}{\watt}$; the velocity-dependent power curve is not
+exercised, since all cruise legs are flown at
+$v = \SI{15}{\metre\per\second}$. For a route of length $d_k$,
+
+\begin{equation}
+E_k = P_{\mathrm{f}}\,\frac{d_k}{v}
+    + P_{\mathrm{h}} \!\!\sum_{m:\,u_m = k}\!\! h_m .
+\label{eq:energy}
+\end{equation}
+
+Stage~1 carries $K + 1 = 5$ inequality constraints: one battery budget per
+drone, and one quality-of-service limit on the share of critical nodes
+($w_i \geq 4$) past their deadline,
+
+\begin{equation}
+E_k \leq E_{\max} = \SI{250}{\kilo\joule} \;\; \forall k,
+\qquad
+\frac{|\{i : w_i \geq 4,\; \alpha_i > A_{\max}\}|}
+     {|\{i : w_i \geq 4\}|} \leq 0.30 ,
+\label{eq:constraints}
+\end{equation}
+
+with $A_{\max} = \SI{900}{\second}$. Lateness is a constraint rather than a
+penalty inside $f_1$: folding it into the objective makes $f_1$ three orders
+of magnitude larger than the age of information it claimed to measure. A
+route that drains more than the battery is not a slow plan but an impossible
+one, and must never be traded against a better response time.
+
+\paragraph{The Stage-2 formulation} Stage~2 minimises three objectives
+computed report by report rather than in objective space:
+$-S_{\mathrm{crit}}$, $-S_{\mathrm{gen}}$ and the maximum per-drone energy,
+subject to that energy budget and to $S_{\mathrm{crit}} \geq 0.70$. Here
+$S_{\mathrm{gen}}$ is the fraction of the \num{108} expected legitimate
+reports delivered before deadline, and $S_{\mathrm{crit}}$ the same fraction
+restricted to critical sensors. These are not the Stage-1
+quantities. $-f_3$ is the objective value of a selected solution and counts
+accepted reports whatever their delivery time; $S_{\mathrm{gen}}$ follows
+each report to the base and counts it only if it arrives before its deadline.
+A value of one is not comparable to a value of the other, and their levels
+differ accordingly ($\approx 0.66$ against $\approx 0.20$).
+
+%% ===================================================================
+\section{Optimisation and local policies}
+\label{sec:optim}
+
+\paragraph{Outer loop} An enhanced NSGA-III~\cite{deb2014nsga3,%
+zhu2026airspace} evolves the population with two problem-specific operators.
+A topology-aware crossover exchanges assignment genes only between RPs that
+are geographically close, preserving the spatial structure that a generic
+simulated-binary crossover destroys~\cite{potvin1996tspga}; a
+constraint-guided mutation repairs fleet partitions by transferring an RP
+from the most to the least loaded drone~\cite{salcedosanz2009repair}. The
+initial population is seeded with an angular-sector partition and a
+nearest-neighbour route per drone. Stage~2 uses NSGA-II~\cite{deb2002nsga2}
+with the same seeding, on the three-objective formulation.
+
+\paragraph{Inner loop: the action contract} A per-UAV policy decides, for
+each sensor whose turn has come, among three effective actions. The contract
+is worth stating exactly, because one action is easily misread:
+
+\begin{itemize}[leftmargin=*]
+\item \textsc{stay}: \emph{abandons} the transmission. It is terminal, and
+      the report is lost. It is not a wait.
+\item \textsc{transmit}: submits the report to the detector and then to
+      the admission rule. Terminal.
+\item \textsc{reauth}: spends one authentication round, charges
+      $t_{\mathrm{auth}}$ against the presence budget, and defers the
+      decision to a later instant of the global clock. Forbidden at $K_{\max}
+      = 4$ rounds, and refused when the remaining budget cannot carry it.
+\end{itemize}
+
+A fourth label, \textsc{offload}, exists in the Stage-1 action space; in
+Stage~2 it is merged with \textsc{transmit}, because no distinct behaviour is
+attached to it: there is no edge node, no alternative path and no separate
+cost. Any statement about a four-action space describes Stage~1 only.
+
+\paragraph{The learned policy} Policy~A is a $Q$-network trained by
+DQN~\cite{mnih2015dqn}. Its state contains only observable quantities:
+normalised link distance, the anomaly statistic $z$, age of information and
+energy pressure, the local suspicion $1 - $ pass rate of the receiving RP,
+rounds already spent and, in Stage~2 only, the remaining presence budget:
+six inputs in Stage~1 and seven in Stage~2, through two hidden layers of
+\num{32} units, to four action values, of which Stage~2 uses three
+(Table~\ref{tab:hyper}). The ground-truth
+spoofing set enters the training reward, which is the environment's signal,
+never the agent's input. Because an authentication round pays off only at a
+later step, the problem is genuinely sequential and $\gamma = 0.9$ is
+justified. Training uses a replay buffer of \num{4096}, mini-batches of
+\num{64}, a target network synchronised every \num{50} updates and
+$\varepsilon$ annealed from $1.0$ to $0.05$ over \num{600} episodes in
+Stage~1 and \num{500} in Stage~2. The policy is trained on a block of
+scenario realisations disjoint from the evaluation block, and it is
+never trained on a plan; in Stage~2 one policy is trained per scenario and
+reused unchanged at both optimisation budgets.
+
+\paragraph{The comparator policies} Policy~B requests an authentication
+round when the local suspicion exceeds $\theta = 0.3$, the round count is
+below $K_{\max}$, and the remaining budget can carry it. Policy~C adds a
+borderline test: a round is also requested when $|z - \tau_{\mathrm{mid}}|$
+falls below a margin of $0.3$. A, B and C see the same observation and hold
+the \emph{same capabilities}: each may admit locally after spending a round.
+Two further rules are carried as \emph{capability ablations} rather than as
+competing policies. Both always transmit and never request a tactical round;
+they differ only in admission. D (deferred validation) admits a report that
+passed the detector even when its drone is disconnected and no round was
+spent on it; E holds no local capability and refuses every report captured
+while disconnected.
+
+\paragraph{Degraded coordination} When the serving drone has no path to the
+base, its decisions cannot be checked against the admissibility statistic,
+which is computed over reachable rendezvous points only. Without a local
+capability the conservative fallback rejects the batch and the data is lost;
+with one, the vehicle admits on its own evidence provided it spent at least
+one authentication round, but the RP still does not count towards the
+statistic. This is the regime the local policy layer exists for.
+
+%% ===================================================================
+\section{Experimental design and evaluation methods}
+\label{sec:design}
+
+%% ------------------------------------------------------------------
+\subsection{Two stages, two model variants}
+\label{sec:design-stages}
+
+The two stages answer the two questions of Section~\ref{sec:intro-stages} on
+two variants of the same simulation model. Stage~1 optimises five objectives
+in objective space and does not charge authentication to the presence budget;
+Stage~2 follows every report on the global clock, charges authentication to
+the presence budget and evaluates admission at the instant it is decided.
+Table~\ref{tab:two-stages} lists the differences that bear on reading the
+results; \ref{app:model-variants} gives the complete list.
+
+\begin{table}[t]
+\centering
+\caption{The two evaluation stages. Their yield metrics are constructed
+differently and their numbers are never compared directly.}
+\label{tab:two-stages}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & Stage 1 & Stage 2 \\
+\midrule
+Objectives       & 5, minimised            & 3, minimised \\
+Constraints      & $K+1 = 5$               & 2 \\
+Algorithm        & enhanced NSGA-III       & NSGA-II, same seeding \\
+Budget           & $300 \times 120$        & $300 \times 120$ (also $40 \times 80$) \\
+Scenarios        & 50 matched seeds        & 3 seeds (1000--1002) \\
+Variants         & 10 algorithm variants   & 5 local policies \\
+Plans            & re-optimised per variant & 15, none admissible, replayed \\
+Yield metric     & $-f_3$, in objective space & $S_{\mathrm{gen}}$, report-level \\
+Presence budget $h_m$ & $[0, \SI{60}{\second}]$, pays for slots only
+                 & $[0, \SI{90}{\second}]$, shared with authentication \\
+Admission instant & slot opening            & true global clock \\
+Action space     & 4 labels                & 3 effective actions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One rule of interpretation follows and is held throughout:
+each stage characterises its own model. Stage-1 results are evidence
+about that formulation and those operators, not about the Stage-2 model, and
+no Stage-1 figure is restated as a Stage-2 result. Conversely, Stage~2 covers
+three scenarios and fifteen plans; it diagnoses and attributes, and it does
+not replace a fifty-scenario campaign.
+
+\paragraph{Computational tooling} The simulation engine, the optimisation
+drivers and the Stage-2 diagnostics are written in Python~3.10 (3.10.12 for
+Stage~1, 3.10.22 for Stage~2), with numpy~2.2.6, scipy~1.15.3, pandas~2.3.3
+and pymoo~0.6.2, and matplotlib~3.10.9 for the figures; the learned policy is
+implemented in numpy, without a deep-learning framework. The tables and
+statistical tests of this paper are computed from the saved results by
+analysis scripts run under Python~3.13 with the same libraries; every version
+is listed with the data. The packet-level check of
+Section~\ref{sec:model-packet} uses the discrete-event network simulator
+OMNeT++~6.4.0 with the INET~4.7.0 model library: these tools replayed the
+trajectories of five Stage-2 plans and compared the delivery of probe packets
+with the connectivity predicted by the model. Every numerical result reported
+here was produced by executing the released code.
+
+%% ------------------------------------------------------------------
+\subsection{Stage-1 protocol and measurement conventions}
+\label{sec:design-stage1}
+
+All variants are evaluated on identical scenarios: \num{50} matched
+Monte-Carlo seeds, \num{300} generations, population \num{120}, with the same
+random seed driving scenario generation and the evolutionary run for every
+variant. Every comparison therefore rests on \num{50} matched pairs.
+
+Three measurement conventions are stated because each changed the ranking of
+methods when applied differently. First, hypervolume is computed on a single
+ideal/nadir box derived from the union of every front of every variant and
+seed \emph{together with every per-generation archive of the convergence
+histories}, with reference point $1.1^{m}$; rebuilding the reference point
+per run makes runs incomparable and, in our case, produced standard
+deviations larger than the means. The box is saved with the results and
+released, and it reproduces every reported value
+(\ref{app:reproducibility}).
+Second, hypervolume is measured over an external archive of every
+non-dominated point seen so far: NSGA-III selects by niching rather than by
+hypervolume, so the live population regresses in \num{6} generations out of
+\num{100} for the plain baseline and \num{12.7} for the
+adaptive-reference-point variant. Third, a run that never reaches the
+admissible region scores zero rather than being scored on its inadmissible
+population.
+
+\paragraph{Statistical plan} Paired two-sided $t$-tests, Cohen's $d_z$, and
+\SI{95}{\percent} bootstrap intervals on the paired differences
+(\num{10000} resamples, seeded). Two families are declared, because they
+answer two different questions and the second is defined only once the first
+has established a method worth ablating. \emph{Family~A} compares nine
+variants against the vanilla baseline on six metrics; the Bonferroni
+correction is applied per contrast over the six metrics of that
+contrast, giving $\alpha = 0.0083$, and is \emph{not} a correction over all
+\num{54} tests. \emph{Family~B} compares the five ablations against the full
+method on two metrics, \num{10} tests, corrected over the whole family at
+$\alpha = 0.005$. The union contains \num{64} tests.
+\ref{app:stats} states the convention for every reported comparison.
+Because several paired differences are not normal, every comparison is
+repeated with a rank-based protocol (Wilcoxon signed-rank tests, Holm
+correction, a Friedman test over the ten variants, TOST for equivalence and
+Jonckheere--Terpstra for trends across sweep levels;
+\ref{app:robustness}). The statements in the text that rely on that
+protocol say so.
+
+Effective sample sizes differ between metrics, by construction. For
+hypervolume, a run that never reaches the admissible region scores $0$ and
+all \num{50} pairs survive. For the per-objective metrics such a run
+contributes \texttt{NaN} and the pair is dropped; on surveillance accuracy
+this leaves \num{39} of \num{50} pairs against the vanilla baseline and
+\num{43} to \num{46} against the full method. The surviving count is reported
+for every comparison.
+
+%% ------------------------------------------------------------------
+\subsection{Stage-2 protocol}
+\label{sec:design-stage2}
+
+\paragraph{Plans} Three scenarios (seeds \num{1000}--\num{1002}) are
+crossed with the five local policies of Section~\ref{sec:optim}: for each
+pair, NSGA-II optimises a mission plan with that policy flying it. Each
+scenario has $|\mathcal{L}| = 108$ expected legitimate reports; the critical
+subset $|\mathcal{L} \cap \mathcal{C}|$ has \num{43}, \num{49} or \num{47}
+reports depending on the scenario. Since no candidate meets
+$S_{\mathrm{crit}} \geq 0.70$ (Section~\ref{sec:res-threshold}), the plan
+retained from each final population is the energy-feasible candidate of
+highest $S_{\mathrm{crit}}$. Every Stage-2 diagnostic is computed on these
+fifteen plans.
+
+\paragraph{Two optimisation budgets} Each of the fifteen optimisations is run
+at two budgets, \num{40} generations with a population of \num{80} and
+\num{300} generations with a population of \num{120} (the Stage-1 budget),
+with the same scenarios, seeds and learned policies. Comparing them shows
+which shortfalls respond to more search: a quantity that improves with the
+larger budget was limited by the search at the smaller one. The converse
+does not hold. A quantity that stays put once the population has stagnated
+is not thereby shown to be a property of the problem: stagnation proves
+neither that the problem is infeasible nor that the search escaped premature
+convergence, and the encoding and operators may still be the limit
+(Section~\ref{sec:res-threshold}). All Stage-2 results,
+including the packet-level check of Section~\ref{sec:model-packet}, are
+reported on the plans of the larger budget; the smaller one serves only this
+comparison.
+
+\paragraph{Replays at fixed plan} To separate what the plan contributes from
+what the policy contributes, each policy is replayed on plans it did not
+produce, with the assignment, tours, presence budgets, thresholds and
+authentication budgets held fixed. The replays use the nine plans optimised
+with A, B and C. Eight of them are distinct, because B and C produce the
+same plan in scenario \num{1000}, gene for gene; every mean is taken over
+these eight plans. All five policies are replayed on each of them.
+
+\paragraph{Validation of the replays} A replay is only meaningful if it
+reproduces the simulation that produced the plan. Each plan replayed with the
+policy that optimised it was therefore compared, report by report, with the
+traces logged during optimisation, on eight fields (collected, rounds spent,
+detector verdict, admitted, delivered, on time, cause of loss, relay):
+\num{1080} reports for the plans of A, B and C and all reports of the plans
+of D and E, without a single discrepancy. The same check applies to the
+reassignment experiment of Section~\ref{sec:res-collection}, whose
+instrumented replays reproduce their traces exactly. All diagnostics derive
+from these validated replays and are recomputed from the report traces.
+
+\paragraph{Inference} No statistical test is conducted in Stage~2. Plans
+drawn from the same scenario share geometry, relay destruction and
+compromised sensors, so they are not independent observations, and three
+scenarios would not support an inferential analysis that accounted for that
+dependence. Results are reported as counts and means over plans, with their
+denominators.
+
+%% ===================================================================
+\section{Results}
+\label{sec:results}
+
+%% ------------------------------------------------------------------
+\subsection{Stage 1: baseline performance}
+\label{sec:res-main}
+
+\begin{table*}[t]
+\centering
+\caption{Stage-1 performance over \num{50} matched Monte-Carlo seeds. HV is
+normalised, so $\mathrm{HV} \in [0, 1.1^5]$. $p$-values are paired $t$-tests
+against vanilla NSGA-III on HV, corrected over the six metrics of
+that contrast ($\alpha = 0.0083$); $\dagger$ marks significance. Indented
+rows are ablations of the full method, but this column does not test
+them against the full method. That comparison is in
+Table~\ref{tab:ablations}.}
+\label{tab:campagne}
+\begin{tabular}{lccccccc}
+\toprule
+Variant & Adm. & HV & s.d. & Accuracy &
+\multicolumn{2}{c}{Cyber-resilience} & $p$ vs.\ NSGA-III \\
+\cmidrule(lr){6-7}
+ & rate & & & & in-sample & held-out & \\
+\midrule%
+\input{../07_build/tables/tab_campagne.tex}
+\end{tabular}
+\end{table*}
+
+The proposed method reaches $\mathrm{HV} = 0.250$ against $0.051$ for vanilla
+NSGA-III, a factor of \num{4.9} ($p < 0.0001$, $d_z = 1.09$), and collects
+\SI{66.0}{\percent} of the genuine sensor field against \SI{11.3}{\percent},
+a factor of \num{5.8}. Scored on held-out attack realisations, the same plans
+collect \SI{54.6}{\percent} against \SI{10.1}{\percent}, a factor of
+\num{5.4} (Table~\ref{tab:holdout-accuracy}): the in-sample figure is
+optimistic by \num{11.4} points, but the separation survives (paired
+Wilcoxon, Holm-adjusted $p = 2.6\times10^{-11}$, $n = 39$). The
+admissible-run rate rises from \num{0.80} to
+\num{0.94}: the operators do not merely find better plans, they find
+admissible ones more reliably.
+
+\begin{table}[t]
+\centering
+\caption{Surveillance accuracy of the selected solution, scored on the
+optimisation draws (in-sample) and on \num{20} held-out attack realisations,
+per variant, over its admissible runs. Ground-truth leakage affects accuracy
+as well as cyber-resilience, by up to \num{15.1} points. The order among the
+four variants that carry the operators and the local layer changes, but their
+separation from the other six does not. $p$: paired Wilcoxon test of the gap,
+Holm-adjusted over the ten variants.}
+\label{tab:holdout-accuracy}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Variant & $n$ & in-sample & held-out & gap (points) & $p$ \\
+\midrule%
+\input{../2026_11_15_revision_Q1/tableaux_statistiques/tab_exactitude_holdout.tex}
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\subsection{Stage 1: which components carry the result}
+\label{sec:res-ablation}
+
+Table~\ref{tab:campagne} shows a sharp separation rather than a gradient.
+Removing any one of three components collapses hypervolume from $0.250$ to
+$\approx 0.085$: the topology-aware crossover ($0.0864$), the local policy
+layer ($0.0859$), and the trust genes ($0.0837$).
+
+The ablations are distinct execution paths, and each is named by what it
+removes. The variant without the local policy layer sets the inner loop to
+\texttt{None} while \emph{keeping} the trust genes $\tau$ and $b$ active; the
+variant without trust genes freezes those genes while \emph{keeping} the
+inner loop active. They are not two descriptions of one ablation.
+
+\begin{table}[t]
+\centering
+\caption{Ablations against the \emph{full method}, paired by seed. This is a
+different family from Table~\ref{tab:campagne}, which compares every variant
+against vanilla NSGA-III: a test against the baseline says nothing about the
+distance to the full method. HV is defined for every run (an inadmissible run
+scores $0$), so all \num{50} pairs survive; accuracy is undefined for
+inadmissible runs, so those pairs are dropped. Bonferroni over the \num{10}
+tests of this family gives $\alpha = 0.005$; marked $\dagger$.}
+\label{tab:ablations}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Component removed & Metric & $n$ & full & ablated & $p$ & $d_z$ \\
+\midrule%
+\input{../07_build/tables/tab_ablations.tex}
+\end{tabular}
+\end{table}
+
+For the three components above, $p < 6.8\times10^{-10}$ and $|d_z| \in [1.08,
+1.15]$ on hypervolume, all significant after Bonferroni correction. The two
+remaining ablations are not significant on hypervolume; constraint-guided
+mutation is significant on in-sample accuracy alone, with a much smaller
+effect ($d_z = 0.60$). On held-out realisations that difference reverses sign
+and is not significant ($-1.9$ points, Wilcoxon, Holm-adjusted $p = 0.17$),
+so we do not count constraint-guided mutation among the components that carry
+the result. Our three key ablation results survive any of the
+conventions of Section~\ref{sec:design-stage1}, including a global correction
+over all \num{64} tests, since their largest $p$-value is
+$6.7\times10^{-10}$ and $0.05/\num{64} = 7.8\times10^{-4}$, and they survive
+the rank-based protocol of \ref{app:robustness} unchanged.
+
+Removing the adaptive reference points does not degrade the method: that
+variant ranks first in a Friedman test over the ten variants (mean rank
+$2.45$ against $2.62$) and is equivalent to the full method within
+$\pm\SI{10}{\percent}$ of hypervolume (TOST, $p = 0.015$) and within
+$\pm0.02$ of accuracy ($p = 0.004$). The component is therefore not needed. We
+keep it in the full method so that every Stage-1 result refers to one
+configuration; the equivalence tests show that removing it would leave those
+results unchanged within the stated margins.
+
+Each of the three components therefore contributes materially \emph{to this
+implementation}. We do not claim that any is necessary in an absolute sense:
+a significant degradation on removal does not rule out an alternative
+architecture reaching the same result without that component.
+
+Two ablations each collapse surveillance accuracy, and on the axis that
+matters operationally. Removing the local policy layer while the trust genes
+stay active takes accuracy from $0.660$ to $0.144$; freezing the trust genes
+while the layer stays active takes it to $0.177$. The proximate mechanism in
+the model is admission: a drone with no multi-hop path to base cannot have
+its verdicts counted against the admissibility statistic, and without local
+admission the conservative fallback discards the batch. Since about \num{20}
+of \num{24} operational rendezvous points are served while disconnected, most
+of the mission's data is discarded with it. We note the limit of this
+evidence in place: it does not separate the contribution of \emph{learning}
+from that of the local admission \emph{capability} the learned policy
+exercises. In the Stage-2 model, Section~\ref{sec:res-crossing} isolates the
+capability at fixed plan, by comparing two policies that differ only in the
+right to admit while disconnected.
+
+\paragraph{Why the ablation scores higher on resilience} The variant without
+the local policy layer reports a \emph{higher} held-out cyber-resilience
+($0.258$) than the full method ($0.216$). Decomposing the score shows this is
+not a cleanliness effect: mean integrity is \emph{higher} for the full
+method.
+
+\begin{table}[t]
+\centering
+\caption{Held-out security score, \emph{paired over the \num{46} seeds on
+which both variants reach the admissible region}. Each variant has \num{47}
+usable runs, but seed \num{9} is admissible only for the full method and seed
+\num{27} only for the ablation, so \num{46} seeds are common. Rows 2--4 are
+\emph{per-run means of each sub-metric over the \num{20} held-out draws};
+row 5 is the minimum of those three means. Row 1 is the composite actually
+logged, which is the mean over draws of the per-draw minimum. Rows 1 and 5
+are different quantities and we report both.}
+\label{tab:security}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & full method & no local policy \\
+\midrule%
+\input{../07_build/tables/tab_securite.tex}
+\end{tabular}
+\end{table}
+
+Three readings follow, and a fourth does not.
+
+First, the minimum of the averaged sub-metrics is not the composite.
+The two differ by $0.0230$ on average for the full method, and by up to
+$0.155$ on individual runs; the difference is non-zero on \num{29} of its
+\num{47} usable runs. Averaging then minimising is not minimising then
+averaging. We therefore \emph{cannot} report how often each sub-metric binds
+the minimum: that is a per-draw question, and the logged artefacts contain
+only per-run means. No per-draw series was persisted, so the binding
+frequencies are not recoverable.
+
+Second, mean integrity is higher for the full method ($0.9638$
+against $0.8262$) even though its composite is lower. Whatever drives the
+ablation's higher composite, it is not a cleaner admitted stream.
+
+Third, $s_3$, the component whose mean is closest to the composite for
+both variants, is strongly \emph{associated} with connectivity: over the
+\num{47} admissible runs of the full method it correlates with fleet
+connectivity at $r = 0.914$ held-out and $r = 0.913$ in sample. What this
+establishes is how the fifth objective should be read: it is partly a
+connectivity measure, not a pure security measure.
+
+What does \emph{not} follow is an attribution of the ablation's advantage to
+better-connected plans. The correlation is an association, not a mechanism.
+The meaningful reading of the ablation remains the pair (accuracy $0.144$ at
+resilience $0.258$, against $0.660$ at $0.216$), which is why accuracy and
+cyber-resilience are carried as separate axes rather than collapsed.
+
+%% ------------------------------------------------------------------
+\subsection{Stage 1: comparison with external baselines}
+\label{sec:res-external}
+
+Neither NSGA-II with standard operators ($\mathrm{HV} = 0.047$, $p = 0.58$)
+nor C-TAEA ($0.060$, $p = 0.14$) shows a detectable difference from vanilla
+NSGA-III under our protocol. We state that as a failure to detect a
+difference and not as evidence of equivalence: with \num{50} pairs, the design
+detects at \SI{80}{\percent} power an effect of $d_z \geq 0.40$, i.e.\ about
+$0.018$ in hypervolume or \SI{35}{\percent} of the vanilla level, and smaller
+differences cannot be ruled out. Both received the same evaluation budget, the
+same seeds, and the same initialisation heuristic; C-TAEA additionally
+received our operators, because with standard operators it reached an
+admissible plan on none of five pilot scenarios, and reporting a flat zero
+for an algorithm purpose-built for constrained problems would have been a
+misconfigured comparison rather than a result.
+
+The decisive cell is NSGA-II carrying our operators, at $\mathrm{HV} = 0.251$
+against $0.250$ for the enhanced NSGA-III. The two are equivalent within
+$\pm\SI{10}{\percent}$ of hypervolume (TOST, $p = 0.002$; not within
+$\pm\SI{5}{\percent}$, $p = 0.07$), and the Friedman test does not separate
+them (Nemenyi critical distance $1.92$). We therefore do not claim
+superiority for the NSGA-III framework: the hypervolume gain sits at the level
+of the operators and the model layers, and transfers between these two
+implementations. The operating point it reaches does not transfer entirely:
+held-out accuracy is \num{4.0} points lower with NSGA-II (paired Wilcoxon,
+Holm-adjusted $p = 0.009$, $n = 45$). We claim transfer of the hypervolume
+gain between these two frameworks, not independence from evolutionary
+frameworks in general.
+
+%% ------------------------------------------------------------------
+\subsection{Stage 1: sensitivity}
+\label{sec:res-sensitivity}
+
+We sweep the two network parameters that govern the flying topology and the
+two that govern the adversary, five seeds and \num{200} generations per
+point, comparing the full method against the ablation without the local
+policy layer. Five seeds per point is a small sample: every claimed trend is
+tested with the Jonckheere--Terpstra test across the ordered levels,
+Holm-adjusted over all sweeps, variants and metrics (\ref{app:robustness}),
+and a variation that does not pass that test is reported as observed, not as
+a trend.
+
+\paragraph{Air-to-air range (Fig.~\ref{fig:sens-fanet})} Sweeping the
+receiver sensitivity from \SI{-80}{\dBm} to \SI{-100}{\dBm} moves the
+air-to-air range from \SI{1.0}{\kilo\metre} to \SI{9.9}{\kilo\metre} and
+fleet connectivity from $0.246$ to $0.975$, with the number of rendezvous
+points served while disconnected falling from $24.2$ to $1.4$. The two
+methods respond to it differently. Without the local policy layer,
+surveillance accuracy follows connectivity closely: $0.019$, $0.024$,
+$0.130$, $0.406$, $0.685$ across the sweep. With it, accuracy does not vary
+detectably ($0.663$, $0.667$, $0.659$, $0.644$, $0.665$) between a fleet
+connected \SI{25}{\percent} of the time and one connected
+\SI{98}{\percent} of the time. This is an observation on five seeds per
+point; we do not assert a decoupling mechanism, and the comparator differs
+from the full method in more than one respect.
+
+Cyber-resilience behaves differently, and the difference is worth stating
+plainly. It rises with connectivity for both methods ($0.024 \to 0.474$
+held-out for the full method), because the admissibility statistic can only
+count rendezvous points whose serving drone was reachable. At the two
+best-connected points the ablation scores \emph{higher} on resilience
+($0.582$ against $0.474$ at \SI{9.9}{\kilo\metre}) while also matching on
+accuracy. A consistent reading is that local authentication acts as a
+mitigation for disconnection rather than an improvement over
+reachable-path validation; it is consistent with these measurements and is
+not established by them.
+
+\paragraph{Fleet size (Fig.~\ref{fig:sens-fleet})} With two UAVs, neither
+method found an admissible plan on any seed. Two routes must then cover the
+whole district within the per-drone energy budget and the report deadline;
+we did not establish whether the two constraints are jointly unsatisfiable
+or only out of reach of the search. From $K=3$ to $K=8$ connectivity rises from
+$0.270$ to $0.601$; accuracy without the local policy layer climbs from
+$0.100$ to $0.226$, while with it, it stays in the band $0.654$--$0.720$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../04_figures/fig_sensitivity_fanet_sens_dbm.png}
+\caption{Sensitivity to the air-to-air link budget, expressed as the
+resulting FANET range. Surveillance accuracy (top right) does not vary
+detectably for the full method across a fourfold change in fleet
+connectivity, whereas the ablation without the local policy layer follows
+connectivity closely. Error bars are one standard deviation over five seeds.}
+\label{fig:sens-fanet}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../04_figures/fig_sensitivity_K_uav.png}
+\caption{Sensitivity to fleet size. At $K=2$ neither method found an
+admissible plan on any seed, so no point is shown.}
+\label{fig:sens-fleet}
+\end{figure*}
+
+\paragraph{Jamming density (Fig.~\ref{fig:sens-jam})} Jamming acts on the
+air-to-ground link budget rather than on availability, so its effect is
+graded: raising the share of jammed rendezvous points from \num{0} to
+\num{0.6} reduces the achievable rate on the affected links, which in turn
+reduces how many nodes fit inside a presence budget. Accuracy for the full
+method falls from $0.706$ to $0.429$ and the admissible-run rate from $1.00$
+to $0.60$, a significant monotone decline (Jonckheere--Terpstra,
+Holm-adjusted $p < 10^{-4}$); the ablation degrades from $0.156$ to $0.051$
+and from $1.00$ to $0.40$, a decline that does not reach significance from an
+already low level ($p = 0.20$). The gap between the two is preserved across the sweep, between
+$0.378$ and $0.550$ in absolute terms. Held-out cyber-resilience declines
+comparatively little ($0.179 \to 0.136$).
+
+\paragraph{Spoofing intensity (Fig.~\ref{fig:sens-spoof})} Raising the share
+of forged nodes from \num{0} to \num{0.5} (five times the nominal setting of
+\num{0.10}, i.e.\ \num{12} of the \num{120} sensors) moves the full method's
+mean surveillance
+accuracy over the six levels as $0.687$, $0.677$, $0.689$, $0.690$, $0.697$,
+$0.703$: a spread of $0.026$ with no monotone trend, on \num{5} seeds per
+level. Accuracy is normalised by the genuine population, so this is the
+fraction of the legitimate field still collected. Every run stays admissible,
+and held-out cyber-resilience moves from $0.228$ to $0.186$ between the end
+points, but shows no monotone trend across the six levels
+(Jonckheere--Terpstra, Holm-adjusted $p = 1.0$, Spearman $\rho = -0.10$); we
+report the end points and do not interpret their difference as a loss.
+Attributing the
+stability of accuracy to the trust genes would need a variant carrying
+neither, which this sweep does not include.
+
+\paragraph{Residual leakage is regime-dependent} Comparing the in-sample and
+held-out curves across all four sweeps qualifies the evaluation protocol
+itself. Over the two attack sweeps the two curves are nearly coincident
+(maximum gap \num{0.020} for jamming, \num{0.021} for spoofing; medians below
+\num{0.013}), and over fleet size the gap never exceeds \num{0.085}. But in
+the air-to-air range sweep it reaches \num{0.526} at the best-connected point
+(an in-sample score of $1.000$ against a held-out $0.474$), while its median
+over that sweep is only \num{0.035}.
+
+The pattern is consistent across the four sweeps rather than isolated to one,
+and the practical reading does not depend on explaining it: residual leakage
+is largest precisely where connectivity is highest, so a study evaluating
+only well-connected deployments would be the one most exposed to it. That
+strengthens the case for reporting held-out numbers by default. One
+\emph{possible} mechanism is that the sub-metric determining the composite
+changes with connectivity. It cannot be tested on the released artefacts,
+since establishing which sub-metric binds requires per-draw series that were
+not persisted.
+
+Finally, fleet connectivity varies little with either attack parameter: from
+$0.304$ to $0.370$ across jamming density, and from $0.334$ to $0.375$ across
+spoofing intensity. It is the air-to-air link budget, rather than the
+adversary's parameters, that moves it. We do not claim that connectivity
+\emph{drives} the other metrics: no mediation analysis was conducted.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../04_figures/fig_sensitivity_jamming_density.png}
+\caption{Sensitivity to jamming density, full method against the variant
+without the local policy layer, \num{5} seeds per level. Jamming degrades the
+air-to-ground rate rather than removing relays, so accuracy declines
+gradually ($0.706 \to 0.429$) as does the admissible-run rate
+($1.00 \to 0.60$).}
+\label{fig:sens-jam}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../04_figures/fig_sensitivity_spoofing_intensity.png}
+\caption{Sensitivity to spoofing intensity, \num{5} seeds per level. Raising
+the share of forged nodes from $0$ to $0.50$, five times the nominal $0.10$,
+moves surveillance accuracy within a spread of $0.026$, with no significant trend
+in held-out cyber-resilience either. The in-sample curve
+(dashed) tracks the held-out one closely on the \emph{composite}, the largest
+gap over the sweep being $0.021$; the detection sub-metric retains a
+\num{13.1}-point in-sample advantage \emph{at the nominal setting}, which
+does not establish an equal gap at every level of this sweep.}
+\label{fig:sens-spoof}
+\end{figure*}
+
+%% ------------------------------------------------------------------
+\subsection{Stage 2: the service threshold at two optimisation budgets}
+\label{sec:res-threshold}
+
+No admissible plan was found on the three scenarios at the two optimisation
+budgets tested (Table~\ref{tab:stage2-plans}). Every plan respects the
+per-drone energy budget, leaving between \SI{0.2}{\percent} and
+\SI{6.8}{\percent} of it unused, but none reaches
+$S_{\mathrm{crit}} \geq 0.70$. Raising the budget from $40 \times 80$ to
+$300 \times 120$ increases the $S_{\mathrm{crit}}$ of the selected plan by
+\num{7.8} points on average, from $0$ to \num{21.3} depending on the plan,
+and leaves it between $0.26$ and $0.51$. At the larger budget every final
+population has converged, its median $S_{\mathrm{crit}}$ equal to its best.
+
+\begin{table}[t]
+\centering
+\caption{$S_{\mathrm{crit}}$ of the selected plan for each scenario and
+policy, at the $300 \times 120$ budget, with the $40 \times 80$ value in
+brackets. None reaches the threshold $S_{\mathrm{crit}} \geq 0.70$.}
+\label{tab:stage2-plans}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Scenario & A (learned) & B & C & D & E \\
+\midrule%
+\input{../2026_11_15_revision_Q1/tableaux_etape2/tab_etape2_plans.tex}
+\end{tabular}
+\end{table}
+
+Two readings follow, and one does not. The smaller budget under-estimates the
+service of several plans, sometimes by more than \num{0.2}, so it is not a
+safe basis for the diagnostics that follow. And more generations do
+not close the gap to the threshold for this optimiser and this encoding.
+What does not follow is that $0.70$ is out of reach for a four-drone fleet:
+the converged plans still assign sensors to relays they cannot reach while a
+reachable one exists (Section~\ref{sec:res-collection}), so the search and
+the encoding may limit the result as much as the fleet. The threshold itself
+is an experimental assumption, transposed from the Stage-1 deadline
+constraint, not an operational requirement. The diagnostics below describe
+plans that do not meet it, and remain well-defined because each plan and its
+population of expected reports are fixed.
+
+%% ------------------------------------------------------------------
+\subsection{Stage 2: where legitimate reports are lost}
+\label{sec:res-collection}
+
+On the \num{15} Stage-2 plans, non-collection dominates the service
+deficit: on average \num{75.6} of the \num{108} expected legitimate reports
+of a plan, i.e.\ \SI{70.0}{\percent} of the \num{1620} expected over the
+fifteen plans, are never collected. The shortfall partitions exactly into
+three mutually exclusive mechanisms (Table~\ref{tab:non-collection}), whose
+counts agree plan by plan with the report traces and with the optimisation
+logs. Assignment to an unusable link is the largest at
+\SI{47.1}{\percent} of non-collections, ahead of assignment to a destroyed
+relay (\SI{28.9}{\percent}) and an exhausted presence budget
+(\SI{24.0}{\percent}). On critical reports (\num{695} expected over the
+fifteen plans) \SI{47.8}{\percent} are not collected, and the link mechanism
+weighs more still (\SI{50.6}{\percent} of their non-collections) and the
+budget less (\SI{16.6}{\percent}).
+
+\begin{table}[t]
+\centering
+\caption{Mechanisms of non-collection over the \num{15} Stage-2 plans
+($300 \times 120$; none meets $S_{\mathrm{crit}} \geq 0.70$). Column 2: mean
+per plan. Column 3: share of all non-collected reports of that population,
+summed over the fifteen plans. Column 4: share of the population expected
+over the fifteen plans ($|\mathcal{L}| = 108$ per plan, \num{1620} in total;
+$|\mathcal{L} \cap \mathcal{C}|$ is \num{43}, \num{49} or \num{47} depending on
+the scenario, \num{695} in total). The three mechanisms are mutually
+exclusive and their counts sum exactly to the non-collection total on every
+plan.}
+\label{tab:non-collection}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mechanism & reports/plan & \% of non-collections & \% of population \\
+\midrule%
+\input{../2026_11_15_revision_Q1/tableaux_etape2/tab_non_collecte.tex}
+\end{tabular}
+\end{table}
+
+Additional presence budget reaches at most the third mechanism. The largest
+category is not a gap in radio coverage: every critical legitimate sensor of
+every plan has a usable link to at least one operational relay, and the
+\num{168} critical reports lost to the link mechanism over the fifteen plans
+all come from sensors assigned to a relay they cannot reach while another one
+was reachable. The two assignment mechanisms together account for
+\SI{76.0}{\percent} of non-collections: the deficit is an assignment deficit,
+which extra time at the rendezvous point cannot recover.
+
+\paragraph{Repairing the assignment at fixed flight plan} The repair is
+tested directly. Each sensor whose relay is destroyed or unreachable ($64.5$
+per plan) is reassigned to the nearest visited relay it can reach, with
+tours and presence budgets unchanged. Every one of these sensors has such a
+relay.
+Over the fifteen plans this raises $S_{\mathrm{gen}}$ from $0.200$ to $0.230$
+but lowers $S_{\mathrm{crit}}$ from $0.404$ to $0.394$: $S_{\mathrm{gen}}$
+rises on \num{14} plans, while $S_{\mathrm{crit}}$ falls on \num{6}, rises on
+\num{1} and is unchanged on \num{8}.
+
+\paragraph{A reachable relay is not an on-time delivery} Following the
+\num{168} critical reports through the repair shows why the gain is small.
+None of them was collected before; afterwards \num{90} are collected, but
+only \num{7} reach the base before their deadline. Two delays intervene
+between a sensor and the operations centre. The first is the visit: \num{36}
+of the \num{90} reports are collected only after the \SI{900}{\second}
+deadline has passed, because their new relay is reached late in its drone's
+tour or serves them late in its queue.
+The second is the return: of the \num{54} reports collected in time,
+\num{34} still reach the base too late, since a report is delivered only
+when its drone regains a path to the base or lands, and \num{13} are refused
+at admission, having been captured while their drone was disconnected. That
+leaves \num{7}. Of the \num{78} reports still not
+collected, none is lost to the radio link any more; their host relay's
+presence budget runs out first.
+
+\paragraph{The service order costs sensors that kept their relay} A relay
+serves its sensors in decreasing priority, shortest airtime first among
+equals, and stops at the first report that no longer fits in its presence
+budget (Eq.~\eqref{eq:tdma}). A reassigned sensor joins that queue: if its
+priority places it ahead of sensors already attached to the relay, its
+airtime is spent before theirs, and the last of them no longer fit. Per plan,
+$5.13$ legitimate reports gain an on-time delivery, all of them reassigned,
+and $1.87$ lose it, all of them reports that kept their relay and all by
+non-collection (\num{28} reports over the fifteen plans, \num{18} of them
+critical). No transition runs the other way. Reconstructing the service order
+at each host relay confirms the mechanism for every one of the \num{28}: the
+report was served before the repair and not after, with at least one
+reassigned sensor ahead of it ($1.6$ on average, \SI{9.6}{\second} of
+airtime). The net balance is $+3.27$ on-time legitimate reports per plan but
+$-0.47$ on-time critical reports ($+0.73$ gained, $-1.20$ lost).
+
+A budget-aware variant of the repair, which accepts a reassignment only when
+the host relay's margin can carry it under a worst-case reserve of four
+authentication rounds per report, refuses \SI{74.9}{\percent} of the repairs.
+It removes these indirect losses entirely but yields a smaller net gain
+($+2.07$ against $+3.27$ legitimate reports per plan). Neither variant is
+proposed as a method; together they show that a local repair which improves
+the general service can degrade the critical one, because the presence
+budget of a relay is shared by every sensor assigned to it.
+
+%% ------------------------------------------------------------------
+\subsection{Stage 2: policies replayed at fixed plan}
+\label{sec:res-crossing}
+
+The three active policies (the learned policy A and the rules B and C) hold
+the same capabilities. Replaying each of them on the eight distinct plans
+gives the means of Table~\ref{tab:crossing}. Two structural facts
+condition everything else.
+First, the policy changes neither the flight nor the energy: on all eight
+plans the maximum per-drone energy and the mission duration are identical
+across A, B and C. The policy acts only on authentication, admission and
+delay. Second, \emph{at fixed plan} B and C return the same
+$S_{\mathrm{crit}}$ and $S_{\mathrm{gen}}$ on all eight plans, differing only
+in resources (\num{72.25} against \num{72.38} tactical rounds on average). The
+differences between the plans of origin B and C in scenarios \num{1001} and
+\num{1002} (Table~\ref{tab:stage2-plans}) therefore come from the plans, not
+from the rules executing them. We state that as a property of the plans
+examined and not as a general equivalence.
+
+\begin{table}[t]
+\centering
+\caption{Means over the \num{8} distinct Stage-2 plans ($300 \times 120$),
+each policy evaluated on each plan at identical capabilities. The policy does
+not change the flight: energy and duration are identical by construction of
+the replay.}
+\label{tab:crossing}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & A (learned) & B & C \\
+\midrule%
+\input{../2026_11_15_revision_Q1/tableaux_etape2/tab_croisement.tex}
+\end{tabular}
+\end{table}
+
+\paragraph{No general superiority of the learned policy is demonstrated}
+Averaged over the eight plans, $S_{\mathrm{crit}}$ is $0.4067$ for A against
+$0.4103$ for B and C, and $S_{\mathrm{gen}}$ is $0.2106$ against $0.2072$.
+At fixed plan (Table~\ref{tab:plan-by-plan}), A obtains a strictly higher
+$S_{\mathrm{crit}}$ than both rules on two plans, a strictly lower one on two,
+and the same on the remaining four. The decisive observation is that the
+\emph{sign} of the gap follows the origin of the plan: A is ahead only on
+plans optimised with A (mean gap $+0.028$ over its three plans), the rules
+only on plans optimised with a rule (mean gap $-0.023$ over the five). The
+host policy is best or tied on every one of the eight plans. Compared on
+its own plan, the learned policy obtains the best $S_{\mathrm{crit}}$ in one
+scenario out of three (\num{1002}); the rule C does so in \num{1001}, and B
+and C, sharing a plan, in \num{1000}.
+
+\begin{table}[t]
+\centering
+\caption{Each policy replayed on each distinct plan, at fixed plan
+($300 \times 120$). ``Origin'' is the policy that optimised the plan; B/C
+denotes the plan shared by the two rules. Last column: the policy or policies
+with the best $S_{\mathrm{crit}}$ on the plan; ``tie'': the three policies are
+equal.}
+\label{tab:plan-by-plan}
+\small
+\begin{tabular}{@{}llccccccl@{}}
+\toprule
+ & & \multicolumn{3}{c}{$S_{\mathrm{crit}}$} & \multicolumn{3}{c}{$S_{\mathrm{gen}}$} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Scenario & Origin & A & B & C & A & B & C & best \\
+\midrule%
+\input{../2026_11_15_revision_Q1/tableaux_etape2/tab_plan_par_plan.tex}
+\end{tabular}
+\end{table}
+
+This has a direct consequence for how such comparisons should be read. A
+\emph{diagonal} comparison, in which each policy is evaluated on the plan
+optimised with it, is a legitimate comparison of complete methods under a
+matched protocol: same evaluation budget, same seeds, same constraints. What
+it cannot do is attribute the gap to the local policy, because the plan was
+selected conditionally on that policy. The learned policy was never trained
+on a plan; the asymmetry lies in plan selection, not in training. Why the
+host policy does better on its own plan is not established here: a plan
+genuinely better matched to a policy, and a distribution shift for the
+learned policy away from its training block, are both consistent with the
+observation and neither was tested.
+
+\paragraph{What is consistent is a resource profile} A spent an average of
+\SI{13.30}{\second} on authentication, compared with \SI{33.95}{\second} for
+B, and used about five times fewer tactical rounds ($13.25$ against
+$72.25$). The gap in authentication time is proportionally smaller than the
+gap in rounds because the strategic cost, \SI{8.66}{\second} on average, depends on the plan
+alone and is identical for all three policies. That spending difference is
+paid for in admission refusals ($3.75$ against $0.62$ per plan in
+$\mathcal{L}$), since a report captured while disconnected and carrying no
+authentication round is not admitted, and partly offset by fewer late
+deliveries ($8.25$ against $11.00$).
+
+The \emph{direction} of this trade-off is the same on plans of both origins,
+unlike the service gap, which changes sign: at fixed plan, A uses fewer
+tactical rounds than B and incurs at least as many admission refusals on all
+eight plans, and has no more late deliveries on seven. That makes it a trait of the
+policy rather than an artefact of plan matching. It is nonetheless an
+observed profile and not a demonstrated gain. It does not establish
+better efficiency at comparable service, because the service is not
+comparable: the gap changes sign with the plan. Nor does it establish any
+energy saving, since at fixed plan the modelled energy and mission duration
+are identical across the three policies.
+
+\paragraph{The right to admit while disconnected} The two capability
+ablations were replayed on the same eight plans. Their decisions differ in a
+single rule, which the replays confirm report by report: D and E both always
+transmit, never request a tactical round and submit each report to the same
+detector, so their collection, authentication rounds and detector verdicts
+are identical on every plan. A report that passes the detector while its
+drone has no path to the base is admitted by D and refused by E, and these
+are the only admissions that differ: \num{169} reports over the eight plans,
+\num{165} legitimate, of which \num{111} critical, and \num{4} forged.
+
+The gap between D and E therefore measures the admission right alone
+(Table~\ref{tab:capability}). Withdrawing it lowers $S_{\mathrm{crit}}$ on six
+plans and leaves it unchanged on two, never raising it; the mean loss is
+\num{0.166} (up to \num{0.302}), and \num{60} critical reports reach the base
+on time with the right and not without it, none the other way. Its cost is
+the \num{4} forged reports D admits and E refuses.
+
+\paragraph{The bare admission right against the active policies} Comparing D
+with A, B and C measures something else, and less precisely. D differs from
+them in two decisions at once: it never spends a tactical round, and it
+admits without one. On six of the eight fixed plans, D reaches the best
+critical-service score obtained by A, B or C; on the other two (scenario
+\num{1000}, plan B/C, and scenario \num{1001}, plan C) it falls below it, and
+it never exceeds it. On these six plans, then, neither the learned decisions
+of A nor the additional rounds of B and C raise $S_{\mathrm{crit}}$ above what
+the admission right achieves on its own. That is an observation on eight
+plans from three scenarios, not a ranking of learning against capability.
+
+\begin{table}[t]
+\centering
+\caption{$S_{\mathrm{crit}}$ of the five policies replayed at fixed plan on
+the eight distinct plans ($300 \times 120$). D and E take identical decisions
+except admission while disconnected; ``differing admissions'' counts those
+reports (forged ones in brackets).}
+\label{tab:capability}
+\small
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+Scenario & Origin & A & B & C & D & E & D$-$E & differing admissions \\
+\midrule%
+\input{../2026_11_15_revision_Q1/tableaux_etape2/tab_capacite.tex}
+\end{tabular}
+\end{table}
+
+%% ===================================================================
+\section{Discussion and limitations}
+\label{sec:discussion}
+
+%% ------------------------------------------------------------------
+\subsection{What the evidence supports}
+
+Three statements rest on the Stage-1 campaign. Carrying the detection
+threshold and the re-authentication budget as decision variables yields a
+front with a detection-versus-yield trade-off rather than a fixed operating
+point, and freezing those genes collapses hypervolume from $0.250$ to
+$0.084$. We do not read that as showing the trust genes to be free:
+hypervolume aggregates five objectives, and settling their mission cost would
+need a per-objective comparison we do not make. Carried by NSGA-II rather
+than NSGA-III the same components give an equivalent hypervolume, so the
+hypervolume gain sits at the level of the operators and the model layers,
+although the held-out accuracy it reaches is lower with NSGA-II. And two
+enhancements inherited from prior work, adaptive reference points in
+particular, do not transfer to this problem.
+
+Three statements rest on Stage~2, on three scenarios and the fifteen plans
+selected in them. First, no admissible plan was found on the three scenarios
+at the two optimisation budgets tested, and every final population of the
+larger budget converged below the threshold: more generations do not close
+the gap for this optimiser and this encoding. We do not attribute the
+shortfall to the fleet alone, because the converged plans still contain
+assignments that a reachable relay could replace.
+
+Second, non-collection, not detection or admission, dominates the service
+deficit. Its largest mechanisms are assignments to a relay the sensor cannot
+reach or to a destroyed one, while every critical sensor can reach an
+operational relay. Repairing those assignments at fixed flight
+plan raises the general service on fourteen plans of fifteen but lowers the
+critical service on average. A reassigned sensor joins the queue of its new
+relay, and when its priority places it ahead of sensors already there, the
+relay's presence budget runs out before the last of them are served. For the
+\num{168} critical reports lost to an unreachable relay, the repair brings
+\num{90} to collection but only \num{7} to the base on time.
+
+Third, at fixed plan, the largest effect we measure at the level of the
+local policy is that of the right to admit while disconnected. Withdrawing
+it, all other decisions being identical, lowers $S_{\mathrm{crit}}$ by
+\num{0.166} on average over eight plans. The learned policy shows no general
+advantage: it is strictly ahead of the rules on two of the eight plans, both
+optimised with it, and on its own plan it is best in one scenario out of
+three. A separate comparison asks whether acting on the right adds service
+to holding it: on six of the eight fixed plans, the policy that holds it
+without learning or spending tactical rounds reaches the best
+critical-service score obtained by A, B or C.
+
+%% ------------------------------------------------------------------
+\subsection{What it does not support}
+
+Several readings are available from these numbers and are not warranted by
+them, and we name them rather than leave them to inference.
+
+The learned policy's authentication profile is an observation on eight plans
+and three scenarios. It demonstrates no energy saving: energy is
+identical at fixed plan. It demonstrates no efficiency at comparable
+service: the service is not comparable across the policies. And it
+demonstrates no general advantage of learning over a hand-written
+rule holding the same capability.
+
+The Stage-1 ablations do not separate \emph{learning} from the local
+admission \emph{capability}: the variant without the policy layer removes
+both at once. Stage~2 makes two comparisons at fixed plan, on eight plans
+from three scenarios and without a statistical test, and they answer
+different questions. The D/E comparison isolates the admission right, since
+the two policies differ in that decision only. The comparison of D with A, B
+and C does not isolate learning, since D also never spends a tactical round.
+That D reaches the best critical-service score of A, B or C on six of the
+eight plans says that, on those plans, neither the learned decisions nor the
+additional rounds raised $S_{\mathrm{crit}}$ further. It is not evidence that
+learning has no value elsewhere, nor a general ranking of capability over
+learning, and neither comparison carries over to the Stage-1 model, whose
+admission rule differs (\ref{app:model-variants}).
+
+Non-significance is not equivalence. NSGA-II with standard operators and
+C-TAEA show no detectable difference from the vanilla baseline under our
+protocol; this is a failure to detect, not a demonstration that the three are
+equivalent: the design only rules out effects of $d_z \geq 0.40$. Our two
+equivalence claims, for NSGA-II carrying our operators and for the variant
+without adaptive reference points, rest on a TOST with a stated margin.
+
+Likewise, the Stage-2 policies are compared through replays at fixed plan,
+not through each policy's own plan: an own-plan comparison mixes the policy
+with the plan selected for it, and the differences between the plans of
+origin B and C show how large that plan effect can be when the two rules
+themselves behave identically.
+
+Associations are not mechanisms. The correlation between the admissibility
+sub-metric and fleet connectivity ($r = 0.914$) tells us how to read that
+axis; it does not establish that connectivity explains the composite. The
+flatness of accuracy across the air-to-air sweep is measured; the mechanism
+behind it is not isolated.
+
+Finally, Stage-1 results characterise the Stage-1 model. They are not
+evidence about the Stage-2 model, whose presence budget, admission instant
+and action space differ (\ref{app:model-variants}).
+
+%% ------------------------------------------------------------------
+\subsection{A measurement result beyond this problem}
+
+A security objective computed from ground truth and fed back as a fitness
+signal can be optimised against rather than achieved. Scored over every
+attack in the scenario, the cyber-resilience objective admits a degenerate
+optimum, and the optimiser finds it: a perfect score at zero cost in accuracy,
+obtained by routing exactly the spoofed nodes onto a destroyed relay. The
+metric is satisfied; the mission is not. Scoring detection only over the
+attacks the detector was offered, then re-scoring on held-out realisations, reduces the
+\emph{composite} in-sample gap to \num{2.5} points. That reduction is partly
+an artefact of the aggregation: the composite is a per-draw minimum and the
+detection sub-metric retains a \num{13.1}-point in-sample advantage. The
+leakage is masked, not removed, and a residual of that size is no basis for
+claiming a procedure robust to ground-truth bias. Held-out scoring remains
+the right default; reporting the component sub-metrics alongside the
+composite is what makes the residual visible.
+
+%% ------------------------------------------------------------------
+\subsection{Limitations}
+\label{sec:limitations}
+
+The evaluation is simulation-only. There is no hardware in the loop; the
+flying-network abstraction is checked against a packet-level simulator
+(Section~\ref{sec:model-packet}), but propagation is not measured for a
+specific district, the air-to-ground layer is not simulated at packet level,
+and the adversary is a
+statistical model rather than a live attacker. Nothing here is validated in
+deployment, and every recommendation in this paper is a statement about a
+simulation model.
+
+\begin{itemize}[leftmargin=*]
+\item The admissibility layer is a statistic, not a protocol. No
+      distributed agreement is implemented, and the step to a deployable,
+      Byzantine-tolerant mechanism is not taken
+      (\S\ref{sec:model-admissibility}).
+\item The detector runs on a synthetic evidence model
+      (Eq.~\eqref{eq:zdist}) rather than on measured PHY/MAC quantities, so
+      every security number is conditional on that model.
+\item Ground-truth leakage is masked by the composite, not removed:
+      the detection sub-metric still shows a \num{13.1}-point in-sample
+      advantage.
+\item One scenario generator and one district geometry. The staging
+      base sits at a district corner, which costs connectivity relative to a
+      central placement.
+\item Stage 2 is small, and its service constraint is not met:
+      three scenarios, eight distinct plans in the cross-comparison, no
+      statistical test, plans from one scenario are not independent
+      observations, and none of the fifteen plans meets
+      $S_{\mathrm{crit}} \geq 0.70$ at either budget tested
+      ($40 \times 80$ and $300 \times 120$).
+\item Fixed evaluation budget of \num{300} generations at population
+      \num{120} in Stage 1; nothing establishes that the ranking is stable at
+      a larger budget.
+\item Homogeneous fleet and single-shot mission, rather than a
+      heterogeneous fleet over a multi-day response.
+\end{itemize}
+
+%% ===================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We modelled a post-earthquake UAV mission as activities competing for one
+resource. At a rendezvous point a vehicle can collect and it can
+authenticate, and the presence budget pays for both; admission, which has no
+time cost of its own, is gated by the authentication credit that budget
+bought. The regime that makes this coupling matter is intermittent
+connectivity. In the configurations we study, the drones of a four-drone
+fleet over a \SI{10}{\kilo\metre} \texttimes\ \SI{10}{\kilo\metre} district
+have a route to their base at \SI{36}{\percent} of the sampled instants, and
+about \num{20} of the \num{24} working rendezvous points are served by a
+drone that has none: most rendezvous points are served by a vehicle that
+cannot be checked against a fleet-wide statistic. Whether these figures hold
+for other densities, fleet sizes or districts is not something this work
+establishes.
+
+Stage~1 evaluated the planner over \num{50} matched scenarios, in a model
+where authentication costs money, energy and delay but no presence time.
+Removing the topology-aware crossover, the trust genes or the local policy
+layer brings hypervolume from $0.250$ back to about $0.085$. The same
+components carried by NSGA-II reach an equivalent hypervolume, so the gain is
+not specific to the NSGA-III framework, although held-out accuracy is four
+points lower with NSGA-II. Scored on held-out attack realisations rather than
+on the attacks seen during optimisation, surveillance accuracy is
+\SI{54.6}{\percent} instead of \SI{66.0}{\percent}, and the factor over
+vanilla NSGA-III $5.4$ instead of $5.8$. Decomposing the security objective
+shows its admissibility component to be strongly associated with
+connectivity, and the per-draw minimum to mask rather than remove a
+\num{13.1}-point residual advantage on detection.
+
+Stage~2 charged authentication to the presence budget and followed every
+report to the base, on three scenarios. No admissible plan was found on the
+three scenarios at the two optimisation budgets tested; at the larger budget,
+the one used in Stage~1, every final population converged with
+$S_{\mathrm{crit}}$ between $0.26$ and $0.51$. Of the expected legitimate
+reports, \SI{70.0}{\percent} are never collected, through three exclusive
+mechanisms. Assignment to a relay the sensor cannot reach and assignment to a
+destroyed relay account for \SI{76.0}{\percent} of these losses, and no
+additional presence time can recover them, although every critical sensor
+can reach an operational relay. Exhausted presence budgets account for the
+other \SI{24.0}{\percent}. How much of that exhaustion is due to
+authentication rather than to transmission airtime was not measured;
+authentication itself takes between \SI{3.0}{\percent} and \SI{7.8}{\percent}
+of the presence budget, depending on the policy. Repairing the assignments at fixed flight plan
+raises $S_{\mathrm{gen}}$ from $0.200$ to $0.230$ but lowers
+$S_{\mathrm{crit}}$ from $0.404$ to $0.394$, because the presence budget of a
+relay is shared by every sensor assigned to it. On five of these plans,
+replayed in OMNeT++/INET, the disc model of air-to-air connectivity agrees
+with packet delivery at \SI{99.4}{\percent} of the probed instants.
+
+Replayed on eight fixed plans, the learned policy is strictly better than the
+rules on two, worse on two and tied on four, the sign of the gap following
+which policy produced the plan; on its own plan it obtains the best score in
+one scenario out of three. What it shows on all eight plans is a resource
+profile: less authentication time and at least as many admission refusals,
+with no more late deliveries on seven of them, at identical modelled energy
+and mission duration. That is an observed operating point, not a demonstrated
+gain. The two capability ablations submit every report to the same detector,
+request no tactical authentication round, and differ in one decision only: a
+report that passes the detector while its drone has no route to the base is
+admitted by one and refused by the other. Replayed on the same plans, this
+pair isolates the admission right. Withdrawing it lowers
+$S_{\mathrm{crit}}$ on six plans and never raises it, by \num{0.166} on
+average over the eight; \num{60} critical reports reach the base on time only
+with it, and keeping it admits four forged reports. These plans come from
+three scenarios, and the effect is measured for policies that request no
+tactical round.
+Separately, on six of the eight fixed plans, the policy that only holds this
+right reaches the best critical-service score obtained by the learned policy
+or the rules.
+
+Within these plans, then, service is lost mainly in the plan, through the
+assignment of sensors to relays, and the local decision that matters most is
+whether a disconnected drone may admit a report.
+
+Two directions follow. The immediate scaling question is fleet size: our
+sensitivity analysis covers $K \leq 8$, at which point the partitioning gene
+is still short, and beyond a few dozen vehicles the flat RP-to-UAV encoding
+will not hold. A hierarchical representation then becomes necessary, which
+raises the further question of whether validation should remain fleet-wide
+or become cluster-local. The second is to make the fleet itself connectivity-aware,
+treating relay positioning as a decision rather than an outcome. Our
+measurements suggest that would pay, since among the parameters we swept,
+connectivity is the one the other metrics follow most closely; establishing
+it would require experiments we have not run.
+
+%% ===================================================================
+\section*{Data availability}
+\label{sec:data}
+The simulation code, the scenario generator, the experiment drivers and the
+analysis scripts are released at
+\url{https://github.com/xalidOu/uav-wsn-mission-admission-reproducibility},
+archived with a permanent identifier at
+\url{https://doi.org/10.5281/zenodo.24868715}.
+For Stage~1, the archive contains the \num{50} scenario seeds, the results of
+the \num{500} runs, the \num{442} final fronts with the normalisation box in
+which every run was scored, and the sensitivity sweeps. For Stage~2, it
+contains, at both optimisation budgets ($40 \times 80$ and
+$300 \times 120$), the fifteen final populations, the selected plans and
+their report-level traces; the three learned policies, trained once per
+scenario and used at both budgets; and the fixed-plan replays and the
+non-collection, reassignment and capability diagnostics, with their
+verification logs. For the packet-level check of air-to-air connectivity
+(Section~\ref{sec:model-packet}), it contains the OMNeT++/INET configuration,
+the trajectories of the five Stage-2 plans and the simulated probe
+deliveries.
+
+From these results, a single command (Python~3.10 or later; tested with
+Python~3.13.9) recomputes the hypervolume of every Stage-1 run, regenerates
+every results table and Figures~\ref{fig:architecture}
+to~\ref{fig:sens-spoof}, recompiles the paper and runs automated checks. It
+recomputes from the data every number of the abstract together with the
+figures of \ref{app:reproducibility} (\num{24} values), \num{32} Stage-1
+values, \num{124} Stage-2 values and wording rules, the \num{8} numbers of
+Section~\ref{sec:model-packet} and the \num{40} values of
+Table~\ref{tab:hyper} that the code holds as constants. It then compares
+every regenerated table and summary with the released one, and the text of
+the compiled paper with that of this version, page by page. Rerunning the
+experiments themselves requires Python~3.10 with pymoo~0.6.2, numpy~2.2.6,
+scipy~1.15.3, pandas~2.3.3 and matplotlib~3.10.9 (the runs used
+Python~3.10.12 for Stage~1 and 3.10.22 for Stage~2), and OMNeT++~6.4.0 with
+INET~4.7.0 for the packet-level check. Figure~\ref{fig:scenario} is a
+schematic illustration and is not generated. Tables~\ref{tab:notation}
+and~\ref{tab:two-stages}, the parameter table (Table~\ref{tab:hyper}) and
+the comparison with the literature (Table~\ref{tab:related}) are written by
+hand; the values of the parameter table that the code holds as constants are
+checked against it (\ref{app:hyper}).
+
+\section*{CRediT authorship contribution statement}
+Khalid Oubaha: Conceptualization, Methodology, Software,
+Validation, Formal analysis, Investigation, Data curation,
+Writing -- original draft, Visualization.
+Jalal Laassiri: Supervision, Conceptualization,
+Writing -- review \& editing.
+Abdeslam Jakimi: Methodology, Formal analysis,
+Writing -- review \& editing.
+Rachid Saadane: Supervision, Resources,
+Writing -- review \& editing.
+
+\section*{Declaration of competing interest}
+The authors declare that they have no known competing financial interests or
+personal relationships that could have appeared to influence the work
+reported in this paper.
+
+Prof.\ Rachid Saadane served as an Associate Editor for the paper by Zhu et
+al.~\cite{zhu2026airspace} cited in this work. The authors declare that this
+had no influence on the design, analysis, or interpretation of the present
+study, nor on the selection of benchmark literature.
+
+%% ===================================================================
+\appendix
+\section{The two model variants, in full}
+\label{app:model-variants}
+
+The two evaluation stages run on two variants of the same simulation model.
+The differences below are the ones that can move a reported number, and they
+are the reason no Stage-1 figure is restated as a Stage-2 result.
+
+\begin{itemize}[leftmargin=*]
+
+\item What the presence budget pays for. In Stage~1, $h_m$ bounds
+      the cumulative transmission airtime at RP $m$ and nothing else:
+      authentication rounds are charged in money ($f_2$), energy and delay
+      ($f_1$), but take no presence time. In Stage~2 both strategic and
+      tactical rounds are charged against $h_m$ at
+      $t_{\mathrm{auth}}$ each, and a round is refused when the remaining
+      budget cannot carry it. A policy can therefore trade verification
+      against collection in Stage~2, and cannot in Stage~1.
+
+\item Bounds on $h_m$. $[0, \SI{60}{\second}]$ in Stage~1,
+      $[0, \SI{90}{\second}]$ in Stage~2. Chromosome length is $N + 5M = 270$
+      in both.
+
+\item The instant at which admission is evaluated. Stage~1
+      evaluates connectivity when the transmission slot \emph{opens},
+      extrapolating the other vehicles' positions from the phase then
+      current. Stage~2 evaluates it at the true global clock. With
+      \SI{41}{\second} slots, an admission at \SI{335}{\second} would use the
+      fleet state of \SI{294}{\second}, so connectivity at admission, and
+      therefore the admission decision, can differ between the two.
+
+\item Departure deadlines. In Stage~2 they run from arrival, so the
+      strategic authentication cost is taken \emph{out of} the presence
+      budget rather than added on top of it.
+
+\item Report generation times. In Stage~2 they are independent of
+      the flight plan. Clocking them from slot opening, as in Stage~1, makes
+      ages depend on the plan and hence indirectly on the policy under
+      evaluation. The Stage-2 convention lengthens delays; it does not
+      shorten them.
+
+\item Backhaul credit and the learner's action. In Stage~2 the
+      backhaul credit is capped by the number of ready reports, and the
+      \emph{requested} action is credited to the learner even when the
+      environment refuses it, so the action space is consistent between
+      training and replay.
+
+\item Action space. Four labels in Stage~1;
+      \textsc{offload} is merged with \textsc{transmit} in Stage~2 for want
+      of any distinct behaviour, leaving three effective actions.
+
+\end{itemize}
+
+%% ------------------------------------------------------------------
+\section{Reproducibility of the Stage-1 aggregates}
+\label{app:reproducibility}
+
+\paragraph{Excluded runs} A run that never reaches the admissible region
+contributes \texttt{NaN} to the per-objective metrics and the pair is
+dropped; for hypervolume it scores $0$ and the pair survives. On surveillance
+accuracy the full method has no admissible solution on seeds \num{4},
+\num{26} and \num{27}, and vanilla NSGA-III on seeds \num{4}, \num{5},
+\num{7}, \num{10}, \num{18}, \num{20}, \num{23}, \num{26}, \num{37} and
+\num{39}. Seeds \num{4} and \num{26} are common to both, so \num{11} distinct
+seeds are excluded and $\num{50}-\num{11}=\num{39}$ pairs remain. All
+thirteen runs carry \texttt{feasible}~$=$~false, \texttt{n\_solutions}~$=0$
+and $\mathrm{HV}=0$ in the released table.
+
+\paragraph{Recomputing hypervolume} The campaign scored every run in a single
+normalisation box, built over all final fronts and all per-generation
+archives of the convergence histories, and saved that box with the results.
+The archive contains it, together with the \num{442} final fronts, one for
+each run that reached the admissible region. The other \num{58} of the
+\num{500} runs have no front and score $0$ by the convention of
+Section~\ref{sec:design-stage1}, which is what the released table reports.
+Recomputing every front in the saved box reproduces the reported value of
+each of the \num{442} runs to within $1.4\times10^{-14}$, that is, to
+floating-point precision, and therefore every mean of
+Table~\ref{tab:campagne} (Table~\ref{tab:hv-recompute}). The per-generation
+archives are not released, so the box cannot be rebuilt from the fronts
+alone. A box built over the final fronts only is narrower on accuracy and
+energy, and it raises every mean by \SIrange{0.43}{0.82}{\percent} while
+leaving the ordering of the ten variants unchanged. Hypervolume values are
+comparable only within one box, which is why the box is released with the
+fronts.
+
+\begin{table}[t]
+\centering
+\caption{Hypervolume recomputed from the \num{442} released final fronts,
+per variant (labels of Table~\ref{tab:campagne}); the \num{58} runs without a
+front score $0$ in every column. Fronts: runs that reached the admissible
+region, out of \num{50}. Campaign box: mean recomputed in the normalisation
+box saved by the campaign, and the largest difference from a reported run
+value, before rounding. Final-front box: mean recomputed in a box rebuilt
+from the final fronts alone, and its shift relative to the reported mean; the
+ordering of the ten variants is unchanged.}
+\label{tab:hv-recompute}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{campaign box} & \multicolumn{2}{c}{final-front box} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Variant & fronts & reported & mean & largest gap & mean & shift (\%) \\
+\midrule%
+\input{../07_build/tables/tab_hv_recalcul.tex}
+\end{tabular}
+\end{table}
+
+%% ------------------------------------------------------------------
+\section{Statistical protocol and hyperparameters}
+\label{app:stats}
+
+\subsection{Matched-pair design and interval estimation}
+
+Every variant is evaluated on the same \num{50} scenario seeds, and the same
+seed drives both the scenario generator and the evolutionary run, so each
+comparison is a matched-pair design over $n_{\text{pairs}} = 50$. For a
+metric $y$ and a variant $V$ compared against a reference $B$, we form the
+paired differences $\Delta_s = y^{B}_{s} - y^{V}_{s}$ and report a two-sided
+paired $t$-test; Cohen's $d_z = \bar{\Delta} / \mathrm{sd}(\Delta)$, the
+paired effect size appropriate to this design; and a \SI{95}{\percent}
+bootstrap confidence interval on $\bar{\Delta}$, obtained by resampling the
+differences with replacement \num{10000} times and taking the \num{2.5} and
+\num{97.5} percentiles of the resampled means, with a seeded resampler so the
+intervals are reproducible.
+
+Bonferroni corrections are applied within each of two declared families, with
+the scope stated explicitly. \emph{Family A} compares \num{9} variants
+against the vanilla baseline on \num{6} metrics, \num{54} tests in all; the
+correction is applied per contrast over the six metrics of that
+contrast, giving $\alpha = 0.05/6 = 0.0083$ (Table~\ref{tab:campagne}). It is
+\emph{not} a correction over all \num{54}. \emph{Family B} compares the
+\num{5} ablations against the \emph{full method} on \num{2} metrics,
+\num{10} tests, corrected over the whole family at $\alpha = 0.005$
+(Table~\ref{tab:ablations}). The union of the two families contains \num{64}
+tests, not sixteen. The split is by question, not by convenience: family A
+asks whether the method improves on the state of the art, family B whether
+each component matters within the method, and family B is defined only once
+family A has established a method worth ablating. A global correction over
+all \num{64} tests, $\alpha = 7.8\times10^{-4}$, would be \emph{more
+conservative rather than wrong}; our three key ablation results survive it,
+their largest $p$-value being $6.7\times10^{-10}$, and \num{7} of the
+\num{10} family-B tests clear that threshold. We make no robustness claim for
+the family-A results, which we report under the per-contrast correction only;
+the released $p$-values allow any reader to apply a stricter $\alpha$. What
+is not legitimate is reading a family-A $p$-value as evidence about a
+family-B contrast.
+
+Two conventions guard against silent bias and they differ between metrics,
+which is why effective sample sizes differ. For hypervolume, a run that never
+reaches the admissible region scores $0$ and every one of the \num{50} pairs
+survives. For the per-objective metrics, such a run contributes \texttt{NaN}
+rather than a score computed on inadmissible solutions, and the pair is
+dropped. The number of surviving pairs is reported for every comparison, so a
+$p$-value computed on a reduced sample cannot be mistaken for one computed on
+all fifty.
+
+No statistical test is conducted in Stage~2, for the reason given in
+Section~\ref{sec:design-stage2}.
+
+\subsection{Robustness to the choice of tests}
+\label{app:robustness}
+
+Hypervolume differences depart from normality: Shapiro--Wilk rejects
+normality for \num{17} of the \num{44} paired differences tested. Every Stage-1
+comparison was therefore repeated with a rank-based protocol:
+\begin{itemize}[leftmargin=*,nosep]
+\item the Wilcoxon signed-rank test on the paired differences, with the
+      rank-biserial correlation $r_{\mathrm{rb}}$ as effect size and a seeded
+      bootstrap interval;
+\item Holm's correction within each family;
+\item a Friedman test over the ten variants with Nemenyi post-hoc distances;
+\item two one-sided tests (TOST) for the equivalence claims;
+\item the Jonckheere--Terpstra test for trends across sweep levels,
+      Holm-adjusted over all sweeps.
+\end{itemize}
+Table~\ref{tab:robustness} gives the hypervolume contrasts. No verdict on
+hypervolume changes: the seven contrasts significant under the paired
+$t$-test remain significant (Holm-adjusted $p \leq 1.6\times10^{-8}$), and
+the two that are not (the variant without adaptive reference points and
+NSGA-II carrying our operators) are not separated from the full method by
+the Friedman test either ($\chi^2 = 297.9$, $p < 10^{-58}$; Nemenyi critical distance $1.92$).
+The scripts and the full set of tables are released with the data.
+
+\begin{table}[h]
+\centering
+\caption{Full method against each variant, hypervolume, \num{50} paired
+seeds: mean difference, \SI{95}{\percent} bootstrap interval, rank-biserial
+correlation, Holm-adjusted $p$ of the paired $t$-test and of the Wilcoxon
+signed-rank test.}
+\label{tab:robustness}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Variant & $\Delta$HV & \SI{95}{\percent} CI & $r_{\mathrm{rb}}$ & $p_t$ (Holm) & $p_W$ (Holm) \\
+\midrule%
+\input{../2026_11_15_revision_Q1/tableaux_statistiques/tab_robustesse_hv.tex}
+\end{tabular}
+\end{table}
+
+\subsection{Complete hyperparameters}
+\label{app:hyper}
+
+Table~\ref{tab:hyper} lists every parameter of the model, the optimiser and
+the agent. A row applies to both stages unless it names one; the presence
+budget, the optimiser and the input and action dimensions and training
+length of the learned policy differ between the two model variants. The
+table is written by hand, not generated by a script. The \num{40} values that
+the simulation code holds as constants are checked against that code by a
+script released with the data; the other \num{20} rows, mostly optimiser and
+agent settings, are not checked automatically.
+
+{\small
+\begin{longtable}{lrl}
+\caption{Complete simulation, optimiser and agent hyperparameters. A row
+applies to both stages unless it names one.}
+\label{tab:hyper}\\
+\toprule
+Parameter & Value & Unit \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\textit{Table~\ref{tab:hyper} continued}}\\
+\toprule
+Parameter & Value & Unit \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r}{\textit{continued on next page}}\\
+\endfoot
+\endlastfoot
+\input{../03_donnees/table_hyperparams.tex}
+\end{longtable}}
+
+%% ===================================================================
+%% Last appendix on purpose: its table is numbered after C.14, so adding it
+%% renumbers no existing table.
+\section{Comparison with the works reviewed}
+\label{app:related-table}
+
+Table~\ref{tab:related} sets the works reviewed in
+Section~\ref{sec:related} against the features used there to delimit this
+paper. A feature is marked absent only when the full text of the work was
+checked for it; where only the abstract could be consulted, a feature the
+abstract does not establish is marked n.v., not verified on the full text,
+which is not a claim of absence. The time dimension is split in three: a
+deadline or time window used as a constraint or as a success criterion, an
+age-of-information objective, and latency or delay reported as a measured
+result. The last two rows separate the two model variants of this paper
+(Section~\ref{sec:design-stages}).
+
+\begin{table}[!htbp]
+\centering
+\caption{The works reviewed in Section~\ref{sec:related}, set against the
+features that delimit this paper. yes: present; --: absent, checked on the
+full text; n.v.: not verified on the full text (only the abstract was
+available). Verification paid from mission time: the verification draws on
+the time the collecting vehicle spends at a site.}
+\label{tab:related}
+\linespread{1}\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.85cm}
+                *{9}{>{\raggedright\arraybackslash}p{1.40cm}}@{}}
+\toprule
+Work & Mobile collector & Deadline or time window & Freshness (AoI) objective
+ & Latency measured & Intermittent connectivity & Threat modelled
+ & Originator or data verified & Verification paid from mission time
+ & Accept or reject decided locally \\
+\midrule
+Shah et al.~\cite{shah2003datamule} & yes, random walk & -- & -- & yes & yes
+ & none & -- & -- & -- \\
+Xing et al.~\cite{xing2008rendezvous} & yes & n.v. & n.v.
+ & delay traded off & yes, buffering points & n.v. & n.v. & n.v. & n.v. \\
+Samir et al.~\cite{samir2020deadline} & yes, one UAV & yes, per device
+ & n.v. & n.v. & n.v. & n.v. & n.v. & n.v. & n.v. \\
+Liu et al.~\cite{liu2018aoi} & yes, one UAV & -- & yes & -- & -- & none & --
+ & -- & -- \\
+Khoufi et al.~\cite{khoufi2021pdptw} & yes, UAV data mules & yes, time
+ windows & -- & -- & yes & none & -- & -- & -- \\
+Arafat and Moh~\cite{arafat2018ladtr} & yes, ferrying UAVs & -- & -- & yes,
+ end-to-end delay & yes & none & -- & -- & -- \\
+Chen et al.~\cite{chen2014dtntrust} & --, DTN nodes & as success criterion
+ & -- & yes, message delay & yes & selfish and malicious nodes & trust,
+ direct and recommended & -- & each node, for routing \\
+Wang and Gursoy~\cite{wang2023resilient} & yes, one UAV & yes, mission
+ deadline & -- & -- & -- & jamming & -- & -- & -- \\
+Yang et al.~\cite{yang2026jamming} & one UAV link & -- & yes & -- & -- &
+ jamming & -- & -- & -- \\
+Xiao et al.~\cite{xiao2016rlspoof} & n.v. & n.v. & n.v. & n.v. & n.v. &
+ spoofing & yes, learned test threshold & n.v. & at the receiver \\
+Ye et al.~\cite{ye2005sef} & --, multi-hop network & -- & -- & -- & -- &
+ compro\-mised nodes & yes, en route & -- & relays and sink \\
+Zhu et al.~\cite{zhu2007iha} & --, multi-hop network & -- & -- & discussed,
+ not measured & -- & compro\-mised nodes & yes, en route & -- & relays and
+ base station \\
+Huang et al.~\cite{huang2021uute} & UAV verifier, vehicle collectors & -- &
+ -- & -- & -- & malicious collectors & yes, baseline data & separate UAV
+ task, flight cost & data centre and peers \\
+Bayerlein et al.~\cite{bayerlein2021harvest} & yes, several UAVs &
+ flying-time limit & -- & -- & -- & none & -- & -- & -- \\
+Zhu et al.~\cite{zhu2026airspace} & delivery fleet & yes, time windows &
+ -- & response time & --, assumed real time & none & -- & -- & -- \\
+\midrule
+This paper, Stage~1 & yes, four UAVs & yes, $A_{\max}$ with tolerated
+ lateness & yes, $f_1$ & -- & yes & spoofing and jamming & yes,
+ authentication rounds & --, money, energy, delay & yes, at slot opening \\
+This paper, Stage~2 & yes, four UAVs & yes, per report on the global clock
+ & -- & late reports counted & yes & spoofing and jamming & yes,
+ authentication rounds & yes, shared presence budget & yes, on board, at
+ the decision instant \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+
+%% ===================================================================
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+During the preparation of this work the authors used Canva and generative AI
+for the two schematic illustrations: Figures~\ref{fig:scenario}
+and~\ref{fig:architecture} were composed in Canva and retouched with
+generative AI, as stated in their captions. The authors checked every element
+of both figures against the model and its parameters, and redrew
+Figure~\ref{fig:architecture} as a vector diagram with a script released with
+the data. Neither figure represents data. After using these tools, the authors
+reviewed and edited the content as needed and take full responsibility for the
+content of the published article.
+
+%% ===================================================================
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

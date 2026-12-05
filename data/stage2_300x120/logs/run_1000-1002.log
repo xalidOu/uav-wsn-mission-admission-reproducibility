@@ -1,0 +1,80 @@
+[stage2] 3 graines [1000, 1001, 1002] | 300 gen x pop 120 | S_crit >= 0.7 | 3 processus -> /home/opp_env/uav-wsn-stage2/results/gen300_pop120_scrit0.70
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1001.pkl
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1000.pkl
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1002.pkl
+  [1000 A_dqn                   ] admissible=False (10718s, 120/120 respectent l'energie)
+  [1002 A_dqn                   ] admissible=False (11635s, 120/120 respectent l'energie)
+  [1001 A_dqn                   ] admissible=False (12614s, 120/120 respectent l'energie)
+[stage2] 3 graines [1000, 1001, 1002] | 300 gen x pop 120 | S_crit >= 0.7 | 3 processus -> /home/opp_env/uav-wsn-stage2/results/gen300_pop120_scrit0.70
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1000.pkl
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1001.pkl
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1002.pkl
+  reprise : population finale rechargee pop_1001_A_dqn.npz
+  reprise : population finale rechargee pop_1002_A_dqn.npz
+  reprise : population finale rechargee pop_1000_A_dqn.npz
+  [1001 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1000 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1002 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+[stage2] 3 graines [1000, 1001, 1002] | 300 gen x pop 120 | S_crit >= 0.7 | 3 processus -> /home/opp_env/uav-wsn-stage2/results/gen300_pop120_scrit0.70
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1000.pkl
+  reprise : population finale rechargee pop_1000_A_dqn.npz
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1002.pkl
+  reprise : population finale rechargee pop_1002_A_dqn.npz
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1001.pkl
+  reprise : population finale rechargee pop_1001_A_dqn.npz
+  [1000 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1002 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1001 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+/home/opp_env/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[stage2] 3 graines [1000, 1001, 1002] | 300 gen x pop 120 | S_crit >= 0.7 | 3 processus -> /home/opp_env/uav-wsn-stage2/results/gen300_pop120_scrit0.70
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1001.pkl
+  reprise : population finale rechargee pop_1001_A_dqn.npz
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1000.pkl
+  reprise : population finale rechargee pop_1000_A_dqn.npz
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1002.pkl
+  reprise : population finale rechargee pop_1002_A_dqn.npz
+  [1000 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1001 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1002 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+/home/opp_env/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+/home/opp_env/.local/share/uv/python/cpython-3.10-linux-x86_64-gnu/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+[stage2] 3 graines [1000, 1001, 1002] | 300 gen x pop 120 | S_crit >= 0.7 | 3 processus -> /home/opp_env/uav-wsn-stage2/results/gen300_pop120_scrit0.70
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1000.pkl
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1002.pkl
+  politique rechargee : /home/opp_env/uav-wsn-stage2/archived_policies/policy_seed1001.pkl
+  reprise : population finale rechargee pop_1001_A_dqn.npz
+  reprise : population finale rechargee pop_1000_A_dqn.npz
+  reprise : population finale rechargee pop_1002_A_dqn.npz
+  [1000 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1002 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1001 A_dqn                   ] admissible=False (0s, 120/120 respectent l'energie)
+  [1002 B_deterministic_local   ] admissible=False (13892s, 120/120 respectent l'energie)
+  [1000 B_deterministic_local   ] admissible=False (13980s, 120/120 respectent l'energie)
+  [1001 B_deterministic_local   ] admissible=False (14162s, 120/120 respectent l'energie)
+  [1002 C_adaptive_reauth       ] admissible=False (13081s, 120/120 respectent l'energie)
+  [1000 C_adaptive_reauth       ] admissible=False (13208s, 120/120 respectent l'energie)
+  [1001 C_adaptive_reauth       ] admissible=False (13386s, 120/120 respectent l'energie)
+  [1002 D_store_forward         ] admissible=False (11479s, 120/120 respectent l'energie)
+  [1000 D_store_forward         ] admissible=False (11687s, 120/120 respectent l'energie)
+  [1001 D_store_forward         ] admissible=False (12754s, 120/120 respectent l'energie)
+  [1000 E_reject_disconnected   ] admissible=False (11342s, 120/120 respectent l'energie)
+[reopt] termine en 50219 s
+  termine {'seed': 1000, 'n_gen': 300, 'pop': 120, 'episodes': 500, 'S_crit_min': 0.7, 'reused_archived_policy': True, 'elapsed_s': 50219.1, 'finished': '2026-11-18 11:43:36'}
+  [1002 E_reject_disconnected   ] admissible=False (11826s, 120/120 respectent l'energie)
+[reopt] termine en 50281 s
+  termine {'seed': 1002, 'n_gen': 300, 'pop': 120, 'episodes': 500, 'S_crit_min': 0.7, 'reused_archived_policy': True, 'elapsed_s': 50281.2, 'finished': '2026-11-18 11:44:38'}
+  [1001 E_reject_disconnected   ] admissible=False (10892s, 120/120 respectent l'energie)
+[reopt] termine en 51197 s
+  termine {'seed': 1001, 'n_gen': 300, 'pop': 120, 'episodes': 500, 'S_crit_min': 0.7, 'reused_archived_policy': True, 'elapsed_s': 51196.7, 'finished': '2026-11-18 11:59:53'}
+                       sum  count
+policy                           
+A_dqn                    0      3
+B_deterministic_local    0      3
+C_adaptive_reauth        0      3
+D_store_forward          0      3
+E_reject_disconnected    0      3
+
+3 graines, 15 plans -> /home/opp_env/uav-wsn-stage2/results/gen300_pop120_scrit0.70/reopt_stage2_merged.csv

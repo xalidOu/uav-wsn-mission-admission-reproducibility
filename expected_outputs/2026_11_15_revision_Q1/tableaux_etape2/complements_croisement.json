@@ -1,0 +1,42 @@
+{
+  "auth_strat_s_mean": 8.662500000000001,
+  "strat_identical_across_policies": true,
+  "B_equals_C_S_crit_every_plan": true,
+  "B_equals_C_S_gen_every_plan": true,
+  "energy_duration_identical": true,
+  "direction_A_vs_B": {
+    "fewer_tact_rounds": "8/8",
+    "more_refusals": "8/8",
+    "fewer_or_equal_late": "7/8"
+  },
+  "gap_A_minus_rule_S_crit": {
+    "1000A": 0.0,
+    "1000B": -0.093,
+    "1001A": 0.0204,
+    "1001B": 0.0,
+    "1001C": -0.0204,
+    "1002A": 0.0638,
+    "1002B": 0.0,
+    "1002C": 0.0
+  },
+  "mean_gap_on_A_plans": 0.028079316833116225,
+  "mean_gap_on_rule_plans": -0.022686283815851915,
+  "counts": {
+    "A_better": 2,
+    "rules_better": 2,
+    "equal": 4
+  },
+  "A_better_plans": [
+    "1001A",
+    "1002A"
+  ],
+  "rules_better_plans": [
+    "1000B",
+    "1001C"
+  ],
+  "counts_S_gen": {
+    "A_better": 3,
+    "rules_better": 1,
+    "equal": 4
+  }
+}

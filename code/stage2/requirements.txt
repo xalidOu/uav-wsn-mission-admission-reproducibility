@@ -1,0 +1,8 @@
+# Simulation, optimisation, DQN training and Stage-2 diagnostics (Path B).
+# Python 3.10 on Linux (the runs used CPython 3.10.12 for Stage 1 and 3.10.22
+# for Stage 2, under Ubuntu / WSL 2). These are the versions of the runs.
+pymoo==0.6.2
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.9

@@ -1,0 +1,640 @@
+[final] 50 seeds x 10 variants x 300 gen (pop 120), 2 workers
+      baseline_nsga3  seed=00  feasible=True  |sols|= 24  cyber=0.404  t=137s
+      baseline_nsga3  seed=01  feasible=True  |sols|= 19  cyber=0.341  t=142s
+     no_adaptive_ref  seed=00  feasible=True  |sols|= 19  cyber=0.278  t=183s
+     no_adaptive_ref  seed=01  feasible=True  |sols|= 15  cyber=0.360  t=185s
+         no_topology  seed=00  feasible=True  |sols|= 15  cyber=0.362  t=167s
+         no_topology  seed=01  feasible=True  |sols|= 27  cyber=0.240  t=170s
+   no_constraint_mut  seed=00  feasible=True  |sols|= 31  cyber=0.346  t=167s
+   no_constraint_mut  seed=01  feasible=True  |sols|= 14  cyber=0.250  t=169s
+              no_dqn  seed=00  feasible=True  |sols|= 21  cyber=0.341  t=171s
+              no_dqn  seed=01  feasible=True  |sols|= 25  cyber=0.313  t=171s
+         no_security  seed=00  feasible=True  |sols|= 18  cyber=0.389  t=196s
+         no_security  seed=01  feasible=True  |sols|= 27  cyber=0.313  t=199s
+            enhanced  seed=00  feasible=True  |sols|= 27  cyber=0.420  t=203s
+            enhanced  seed=01  feasible=True  |sols|= 19  cyber=0.250  t=205s
+               nsga2  seed=00  feasible=True  |sols|=120  cyber=0.231  t=134s
+               nsga2  seed=01  feasible=True  |sols|=120  cyber=0.273  t=138s
+           nsga2_enh  seed=00  feasible=True  |sols|=119  cyber=0.444  t=181s
+           nsga2_enh  seed=01  feasible=True  |sols|=120  cyber=0.375  t=183s
+               ctaea  seed=00  feasible=True  |sols|= 18  cyber=0.389  t=105s
+               ctaea  seed=01  feasible=True  |sols|= 50  cyber=0.222  t=118s
+      baseline_nsga3  seed=02  feasible=True  |sols|= 31  cyber=0.214  t=144s
+      baseline_nsga3  seed=03  feasible=True  |sols|= 25  cyber=0.404  t=145s
+     no_adaptive_ref  seed=02  feasible=True  |sols|= 16  cyber=0.214  t=184s
+     no_adaptive_ref  seed=03  feasible=True  |sols|= 21  cyber=0.288  t=180s
+         no_topology  seed=02  feasible=True  |sols|= 16  cyber=0.250  t=172s
+         no_topology  seed=03  feasible=True  |sols|= 17  cyber=0.310  t=169s
+   no_constraint_mut  seed=02  feasible=True  |sols|= 27  cyber=0.205  t=151s
+   no_constraint_mut  seed=03  feasible=True  |sols|= 10  cyber=0.300  t=152s
+              no_dqn  seed=02  feasible=True  |sols|= 21  cyber=0.225  t=152s
+              no_dqn  seed=03  feasible=True  |sols|= 28  cyber=0.273  t=149s
+         no_security  seed=02  feasible=True  |sols|= 25  cyber=0.205  t=173s
+         no_security  seed=03  feasible=True  |sols|= 22  cyber=0.444  t=177s
+            enhanced  seed=02  feasible=True  |sols|= 21  cyber=0.214  t=161s
+            enhanced  seed=03  feasible=True  |sols|= 23  cyber=0.261  t=153s
+               nsga2  seed=02  feasible=True  |sols|=120  cyber=0.326  t=120s
+    [infeasible] nsga2 seed=3: no feasible solution after 300 generations
+               nsga2  seed=03  feasible=False  |sols|=  0  cyber=nan  t=118s
+           nsga2_enh  seed=02  feasible=True  |sols|= 98  cyber=0.225  t=170s
+           nsga2_enh  seed=03  feasible=True  |sols|=120  cyber=0.389  t=173s
+               ctaea  seed=02  feasible=True  |sols|= 42  cyber=0.188  t=115s
+               ctaea  seed=03  feasible=True  |sols|= 35  cyber=0.231  t=104s
+    [infeasible] baseline_nsga3 seed=4: no feasible solution after 300 generations
+      baseline_nsga3  seed=04  feasible=False  |sols|=  0  cyber=nan  t=142s
+    [infeasible] baseline_nsga3 seed=5: no feasible solution after 300 generations
+      baseline_nsga3  seed=05  feasible=False  |sols|=  0  cyber=nan  t=139s
+    [infeasible] no_adaptive_ref seed=4: no feasible solution after 300 generations
+     no_adaptive_ref  seed=04  feasible=False  |sols|=  0  cyber=nan  t=188s
+     no_adaptive_ref  seed=05  feasible=True  |sols|= 21  cyber=0.058  t=186s
+    [infeasible] no_topology seed=4: no feasible solution after 300 generations
+         no_topology  seed=04  feasible=False  |sols|=  0  cyber=nan  t=177s
+    [infeasible] no_topology seed=5: no feasible solution after 300 generations
+         no_topology  seed=05  feasible=False  |sols|=  0  cyber=nan  t=178s
+    [infeasible] no_constraint_mut seed=4: no feasible solution after 300 generations
+   no_constraint_mut  seed=04  feasible=False  |sols|=  0  cyber=nan  t=166s
+   no_constraint_mut  seed=05  feasible=True  |sols|= 20  cyber=0.167  t=165s
+    [infeasible] no_dqn seed=4: no feasible solution after 300 generations
+              no_dqn  seed=04  feasible=False  |sols|=  0  cyber=nan  t=168s
+              no_dqn  seed=05  feasible=True  |sols|=  7  cyber=0.000  t=166s
+    [infeasible] no_security seed=4: no feasible solution after 300 generations
+         no_security  seed=04  feasible=False  |sols|=  0  cyber=nan  t=192s
+         no_security  seed=05  feasible=True  |sols|= 14  cyber=0.062  t=188s
+    [infeasible] enhanced seed=4: no feasible solution after 300 generations
+            enhanced  seed=04  feasible=False  |sols|=  0  cyber=nan  t=191s
+            enhanced  seed=05  feasible=True  |sols|= 18  cyber=0.058  t=189s
+    [infeasible] nsga2 seed=4: no feasible solution after 300 generations
+               nsga2  seed=04  feasible=False  |sols|=  0  cyber=nan  t=138s
+               nsga2  seed=05  feasible=True  |sols|=120  cyber=0.000  t=140s
+    [infeasible] nsga2_enh seed=4: no feasible solution after 300 generations
+           nsga2_enh  seed=04  feasible=False  |sols|=  0  cyber=nan  t=187s
+           nsga2_enh  seed=05  feasible=True  |sols|=120  cyber=0.065  t=187s
+    [infeasible] ctaea seed=4: no feasible solution after 300 generations
+               ctaea  seed=04  feasible=False  |sols|=  0  cyber=nan  t=110s
+               ctaea  seed=05  feasible=True  |sols|= 10  cyber=0.000  t=113s
+      baseline_nsga3  seed=06  feasible=True  |sols|= 31  cyber=0.065  t=140s
+    [infeasible] baseline_nsga3 seed=7: no feasible solution after 300 generations
+      baseline_nsga3  seed=07  feasible=False  |sols|=  0  cyber=nan  t=138s
+     no_adaptive_ref  seed=06  feasible=True  |sols|= 28  cyber=0.300  t=189s
+     no_adaptive_ref  seed=07  feasible=True  |sols|= 18  cyber=0.420  t=186s
+         no_topology  seed=07  feasible=True  |sols|= 16  cyber=0.333  t=174s
+         no_topology  seed=06  feasible=True  |sols|= 20  cyber=0.060  t=179s
+   no_constraint_mut  seed=07  feasible=True  |sols|= 22  cyber=0.420  t=164s
+   no_constraint_mut  seed=06  feasible=True  |sols|= 29  cyber=0.075  t=166s
+              no_dqn  seed=07  feasible=True  |sols|= 20  cyber=0.457  t=165s
+              no_dqn  seed=06  feasible=True  |sols|= 21  cyber=0.288  t=166s
+         no_security  seed=07  feasible=True  |sols|= 24  cyber=0.389  t=186s
+         no_security  seed=06  feasible=True  |sols|= 27  cyber=0.300  t=186s
+            enhanced  seed=07  feasible=True  |sols|= 27  cyber=0.457  t=184s
+            enhanced  seed=06  feasible=True  |sols|= 31  cyber=0.268  t=187s
+               nsga2  seed=07  feasible=True  |sols|=120  cyber=0.391  t=136s
+               nsga2  seed=06  feasible=True  |sols|=120  cyber=0.125  t=135s
+           nsga2_enh  seed=07  feasible=True  |sols|=120  cyber=0.375  t=183s
+           nsga2_enh  seed=06  feasible=True  |sols|=120  cyber=0.231  t=186s
+               ctaea  seed=07  feasible=True  |sols|= 18  cyber=0.278  t=111s
+               ctaea  seed=06  feasible=True  |sols|= 42  cyber=0.111  t=110s
+      baseline_nsga3  seed=08  feasible=True  |sols|= 47  cyber=0.438  t=137s
+      baseline_nsga3  seed=09  feasible=True  |sols|= 47  cyber=0.071  t=134s
+     no_adaptive_ref  seed=08  feasible=True  |sols|= 21  cyber=0.462  t=184s
+    [infeasible] no_adaptive_ref seed=9: no feasible solution after 300 generations
+     no_adaptive_ref  seed=09  feasible=False  |sols|=  0  cyber=nan  t=182s
+         no_topology  seed=08  feasible=True  |sols|= 23  cyber=0.414  t=171s
+         no_topology  seed=09  feasible=True  |sols|= 12  cyber=0.060  t=172s
+   no_constraint_mut  seed=08  feasible=True  |sols|= 20  cyber=0.500  t=163s
+    [infeasible] no_constraint_mut seed=9: no feasible solution after 300 generations
+   no_constraint_mut  seed=09  feasible=False  |sols|=  0  cyber=nan  t=162s
+              no_dqn  seed=08  feasible=True  |sols|= 18  cyber=0.556  t=164s
+    [infeasible] no_dqn seed=9: no feasible solution after 300 generations
+              no_dqn  seed=09  feasible=False  |sols|=  0  cyber=nan  t=159s
+    [infeasible] no_security seed=9: no feasible solution after 300 generations
+         no_security  seed=09  feasible=False  |sols|=  0  cyber=nan  t=180s
+         no_security  seed=08  feasible=True  |sols|= 34  cyber=0.455  t=185s
+            enhanced  seed=09  feasible=True  |sols|= 11  cyber=0.103  t=181s
+            enhanced  seed=08  feasible=True  |sols|= 24  cyber=0.519  t=182s
+    [infeasible] nsga2 seed=9: no feasible solution after 300 generations
+               nsga2  seed=09  feasible=False  |sols|=  0  cyber=nan  t=130s
+               nsga2  seed=08  feasible=True  |sols|=120  cyber=0.438  t=134s
+    [infeasible] nsga2_enh seed=9: no feasible solution after 300 generations
+           nsga2_enh  seed=09  feasible=False  |sols|=  0  cyber=nan  t=179s
+           nsga2_enh  seed=08  feasible=True  |sols|=120  cyber=0.540  t=181s
+    [infeasible] ctaea seed=9: no feasible solution after 300 generations
+               ctaea  seed=09  feasible=False  |sols|=  0  cyber=nan  t=104s
+               ctaea  seed=08  feasible=True  |sols|= 44  cyber=0.480  t=113s
+    [infeasible] baseline_nsga3 seed=10: no feasible solution after 300 generations
+      baseline_nsga3  seed=10  feasible=False  |sols|=  0  cyber=nan  t=137s
+      baseline_nsga3  seed=11  feasible=True  |sols|= 29  cyber=0.273  t=133s
+     no_adaptive_ref  seed=10  feasible=True  |sols|= 21  cyber=0.136  t=182s
+     no_adaptive_ref  seed=11  feasible=True  |sols|= 21  cyber=0.231  t=180s
+         no_topology  seed=10  feasible=True  |sols|= 16  cyber=0.115  t=171s
+         no_topology  seed=11  feasible=True  |sols|=  2  cyber=0.161  t=171s
+   no_constraint_mut  seed=10  feasible=True  |sols|= 20  cyber=0.130  t=161s
+    [infeasible] no_constraint_mut seed=11: no feasible solution after 300 generations
+   no_constraint_mut  seed=11  feasible=False  |sols|=  0  cyber=nan  t=159s
+              no_dqn  seed=10  feasible=True  |sols|= 23  cyber=0.130  t=160s
+              no_dqn  seed=11  feasible=True  |sols|= 21  cyber=0.231  t=160s
+         no_security  seed=10  feasible=True  |sols|= 28  cyber=0.143  t=183s
+         no_security  seed=11  feasible=True  |sols|= 23  cyber=0.222  t=180s
+            enhanced  seed=10  feasible=True  |sols|= 15  cyber=0.130  t=184s
+            enhanced  seed=11  feasible=True  |sols|= 13  cyber=0.231  t=178s
+               nsga2  seed=10  feasible=True  |sols|=120  cyber=0.205  t=133s
+               nsga2  seed=11  feasible=True  |sols|=120  cyber=0.188  t=131s
+           nsga2_enh  seed=11  feasible=True  |sols|= 96  cyber=0.300  t=176s
+           nsga2_enh  seed=10  feasible=True  |sols|=120  cyber=0.136  t=181s
+    [infeasible] ctaea seed=11: no feasible solution after 300 generations
+               ctaea  seed=11  feasible=False  |sols|=  0  cyber=nan  t=108s
+               ctaea  seed=10  feasible=True  |sols|= 45  cyber=0.130  t=111s
+      baseline_nsga3  seed=12  feasible=True  |sols|= 37  cyber=0.300  t=135s
+      baseline_nsga3  seed=13  feasible=True  |sols|= 27  cyber=0.326  t=134s
+     no_adaptive_ref  seed=12  feasible=True  |sols|= 29  cyber=0.346  t=181s
+     no_adaptive_ref  seed=13  feasible=True  |sols|= 24  cyber=0.288  t=184s
+         no_topology  seed=12  feasible=True  |sols|= 21  cyber=0.268  t=172s
+         no_topology  seed=13  feasible=True  |sols|= 25  cyber=0.214  t=171s
+   no_constraint_mut  seed=12  feasible=True  |sols|= 28  cyber=0.261  t=162s
+   no_constraint_mut  seed=13  feasible=True  |sols|= 27  cyber=0.300  t=159s
+              no_dqn  seed=12  feasible=True  |sols|= 20  cyber=0.375  t=161s
+              no_dqn  seed=13  feasible=True  |sols|= 18  cyber=0.300  t=160s
+         no_security  seed=13  feasible=True  |sols|= 30  cyber=0.300  t=180s
+         no_security  seed=12  feasible=True  |sols|= 28  cyber=0.300  t=185s
+            enhanced  seed=13  feasible=True  |sols|= 30  cyber=0.288  t=179s
+            enhanced  seed=12  feasible=True  |sols|= 28  cyber=0.360  t=183s
+               nsga2  seed=13  feasible=True  |sols|=120  cyber=0.375  t=131s
+               nsga2  seed=12  feasible=True  |sols|=120  cyber=0.438  t=134s
+           nsga2_enh  seed=13  feasible=True  |sols|=120  cyber=0.326  t=179s
+           nsga2_enh  seed=12  feasible=True  |sols|=120  cyber=0.360  t=182s
+               ctaea  seed=13  feasible=True  |sols|= 47  cyber=0.259  t=113s
+               ctaea  seed=12  feasible=True  |sols|= 47  cyber=0.278  t=112s
+      baseline_nsga3  seed=14  feasible=True  |sols|= 20  cyber=0.205  t=135s
+      baseline_nsga3  seed=15  feasible=True  |sols|= 28  cyber=0.130  t=134s
+     no_adaptive_ref  seed=14  feasible=True  |sols|= 10  cyber=0.167  t=186s
+     no_adaptive_ref  seed=15  feasible=True  |sols|= 14  cyber=0.155  t=187s
+         no_topology  seed=14  feasible=True  |sols|= 13  cyber=0.060  t=176s
+         no_topology  seed=15  feasible=True  |sols|= 10  cyber=0.111  t=174s
+   no_constraint_mut  seed=14  feasible=True  |sols|= 19  cyber=0.065  t=164s
+    [infeasible] no_constraint_mut seed=15: no feasible solution after 300 generations
+   no_constraint_mut  seed=15  feasible=False  |sols|=  0  cyber=nan  t=164s
+              no_dqn  seed=14  feasible=True  |sols|= 32  cyber=0.071  t=164s
+              no_dqn  seed=15  feasible=True  |sols|= 16  cyber=0.130  t=163s
+         no_security  seed=14  feasible=True  |sols|= 20  cyber=0.115  t=187s
+         no_security  seed=15  feasible=True  |sols|= 14  cyber=0.065  t=185s
+            enhanced  seed=14  feasible=True  |sols|= 10  cyber=0.111  t=184s
+            enhanced  seed=15  feasible=True  |sols|= 14  cyber=0.111  t=186s
+               nsga2  seed=14  feasible=True  |sols|=120  cyber=0.214  t=137s
+    [infeasible] nsga2 seed=15: no feasible solution after 300 generations
+               nsga2  seed=15  feasible=False  |sols|=  0  cyber=nan  t=134s
+           nsga2_enh  seed=14  feasible=True  |sols|=105  cyber=0.068  t=182s
+           nsga2_enh  seed=15  feasible=True  |sols|=120  cyber=0.136  t=185s
+               ctaea  seed=14  feasible=True  |sols|= 38  cyber=0.111  t=112s
+               ctaea  seed=15  feasible=True  |sols|= 25  cyber=0.111  t=116s
+      baseline_nsga3  seed=16  feasible=True  |sols|=  9  cyber=0.196  t=135s
+      baseline_nsga3  seed=17  feasible=True  |sols|= 32  cyber=0.136  t=137s
+     no_adaptive_ref  seed=16  feasible=True  |sols|= 21  cyber=0.214  t=185s
+     no_adaptive_ref  seed=17  feasible=True  |sols|= 19  cyber=0.111  t=182s
+         no_topology  seed=16  feasible=True  |sols|= 12  cyber=0.167  t=173s
+    [infeasible] no_topology seed=17: no feasible solution after 300 generations
+         no_topology  seed=17  feasible=False  |sols|=  0  cyber=nan  t=174s
+   no_constraint_mut  seed=16  feasible=True  |sols|= 18  cyber=0.196  t=161s
+   no_constraint_mut  seed=17  feasible=True  |sols|= 23  cyber=0.120  t=163s
+              no_dqn  seed=16  feasible=True  |sols|= 29  cyber=0.205  t=161s
+              no_dqn  seed=17  feasible=True  |sols|= 20  cyber=0.115  t=163s
+         no_security  seed=16  feasible=True  |sols|= 25  cyber=0.196  t=186s
+         no_security  seed=17  feasible=True  |sols|= 26  cyber=0.115  t=184s
+            enhanced  seed=16  feasible=True  |sols|= 19  cyber=0.205  t=184s
+            enhanced  seed=17  feasible=True  |sols|= 13  cyber=0.115  t=184s
+               nsga2  seed=16  feasible=True  |sols|=120  cyber=0.225  t=136s
+    [infeasible] nsga2 seed=17: no feasible solution after 300 generations
+               nsga2  seed=17  feasible=False  |sols|=  0  cyber=nan  t=133s
+           nsga2_enh  seed=16  feasible=True  |sols|=120  cyber=0.205  t=182s
+           nsga2_enh  seed=17  feasible=True  |sols|=111  cyber=0.125  t=183s
+               ctaea  seed=16  feasible=True  |sols|= 32  cyber=0.173  t=115s
+               ctaea  seed=17  feasible=True  |sols|= 16  cyber=0.115  t=114s
+    [infeasible] baseline_nsga3 seed=18: no feasible solution after 300 generations
+      baseline_nsga3  seed=18  feasible=False  |sols|=  0  cyber=nan  t=135s
+      baseline_nsga3  seed=19  feasible=True  |sols|= 32  cyber=0.130  t=137s
+     no_adaptive_ref  seed=18  feasible=True  |sols|= 23  cyber=0.205  t=185s
+     no_adaptive_ref  seed=19  feasible=True  |sols|= 20  cyber=0.136  t=183s
+         no_topology  seed=18  feasible=True  |sols|= 21  cyber=0.173  t=174s
+         no_topology  seed=19  feasible=True  |sols|= 26  cyber=0.115  t=173s
+   no_constraint_mut  seed=18  feasible=True  |sols|= 21  cyber=0.125  t=161s
+   no_constraint_mut  seed=19  feasible=True  |sols|= 21  cyber=0.125  t=161s
+              no_dqn  seed=18  feasible=True  |sols|= 24  cyber=0.205  t=162s
+              no_dqn  seed=19  feasible=True  |sols|= 30  cyber=0.136  t=163s
+         no_security  seed=18  feasible=True  |sols|= 28  cyber=0.196  t=184s
+         no_security  seed=19  feasible=True  |sols|= 30  cyber=0.130  t=187s
+            enhanced  seed=18  feasible=True  |sols|= 15  cyber=0.173  t=184s
+            enhanced  seed=19  feasible=True  |sols|= 22  cyber=0.125  t=186s
+               nsga2  seed=18  feasible=True  |sols|=120  cyber=0.120  t=134s
+               nsga2  seed=19  feasible=True  |sols|=120  cyber=0.150  t=135s
+           nsga2_enh  seed=18  feasible=True  |sols|=120  cyber=0.214  t=183s
+           nsga2_enh  seed=19  feasible=True  |sols|=120  cyber=0.130  t=185s
+               ctaea  seed=18  feasible=True  |sols|= 43  cyber=0.188  t=115s
+               ctaea  seed=19  feasible=True  |sols|= 22  cyber=0.125  t=109s
+    [infeasible] baseline_nsga3 seed=20: no feasible solution after 300 generations
+      baseline_nsga3  seed=20  feasible=False  |sols|=  0  cyber=nan  t=136s
+      baseline_nsga3  seed=21  feasible=True  |sols|= 16  cyber=0.196  t=137s
+     no_adaptive_ref  seed=20  feasible=True  |sols|= 12  cyber=0.000  t=185s
+     no_adaptive_ref  seed=21  feasible=True  |sols|= 20  cyber=0.288  t=187s
+         no_topology  seed=20  feasible=True  |sols|= 11  cyber=0.000  t=176s
+         no_topology  seed=21  feasible=True  |sols|= 22  cyber=0.321  t=174s
+   no_constraint_mut  seed=20  feasible=True  |sols|=  4  cyber=0.000  t=163s
+   no_constraint_mut  seed=21  feasible=True  |sols|= 21  cyber=0.125  t=163s
+              no_dqn  seed=20  feasible=True  |sols|=  3  cyber=0.000  t=161s
+              no_dqn  seed=21  feasible=True  |sols|= 30  cyber=0.375  t=166s
+         no_security  seed=20  feasible=True  |sols|= 10  cyber=0.000  t=183s
+         no_security  seed=21  feasible=True  |sols|= 10  cyber=0.167  t=187s
+            enhanced  seed=20  feasible=True  |sols|= 12  cyber=0.000  t=181s
+            enhanced  seed=21  feasible=True  |sols|= 30  cyber=0.346  t=186s
+               nsga2  seed=20  feasible=True  |sols|= 79  cyber=0.000  t=134s
+               nsga2  seed=21  feasible=True  |sols|=120  cyber=0.273  t=135s
+           nsga2_enh  seed=20  feasible=True  |sols|= 41  cyber=0.000  t=181s
+           nsga2_enh  seed=21  feasible=True  |sols|=120  cyber=0.300  t=185s
+    [infeasible] ctaea seed=20: no feasible solution after 300 generations
+               ctaea  seed=20  feasible=False  |sols|=  0  cyber=nan  t=115s
+               ctaea  seed=21  feasible=True  |sols|= 39  cyber=0.200  t=116s
+      baseline_nsga3  seed=22  feasible=True  |sols|= 18  cyber=0.391  t=138s
+    [infeasible] baseline_nsga3 seed=23: no feasible solution after 300 generations
+      baseline_nsga3  seed=23  feasible=False  |sols|=  0  cyber=nan  t=146s
+     no_adaptive_ref  seed=22  feasible=True  |sols|= 22  cyber=0.333  t=187s
+     no_adaptive_ref  seed=23  feasible=True  |sols|= 19  cyber=0.517  t=193s
+         no_topology  seed=22  feasible=True  |sols|= 24  cyber=0.333  t=173s
+         no_topology  seed=23  feasible=True  |sols|= 19  cyber=0.362  t=183s
+   no_constraint_mut  seed=22  feasible=True  |sols|= 20  cyber=0.360  t=163s
+   no_constraint_mut  seed=23  feasible=True  |sols|= 28  cyber=0.375  t=172s
+              no_dqn  seed=22  feasible=True  |sols|= 26  cyber=0.391  t=166s
+              no_dqn  seed=23  feasible=True  |sols|= 25  cyber=0.540  t=172s
+         no_security  seed=22  feasible=True  |sols|= 27  cyber=0.360  t=188s
+         no_security  seed=23  feasible=True  |sols|= 33  cyber=0.444  t=193s
+            enhanced  seed=22  feasible=True  |sols|= 27  cyber=0.360  t=187s
+            enhanced  seed=23  feasible=True  |sols|= 27  cyber=0.375  t=193s
+               nsga2  seed=22  feasible=True  |sols|=120  cyber=0.300  t=136s
+    [infeasible] nsga2 seed=23: no feasible solution after 300 generations
+               nsga2  seed=23  feasible=False  |sols|=  0  cyber=nan  t=141s
+           nsga2_enh  seed=22  feasible=True  |sols|=120  cyber=0.391  t=184s
+           nsga2_enh  seed=23  feasible=True  |sols|=118  cyber=0.482  t=191s
+               ctaea  seed=22  feasible=True  |sols|= 46  cyber=0.310  t=115s
+               ctaea  seed=23  feasible=True  |sols|= 24  cyber=0.375  t=114s
+      baseline_nsga3  seed=24  feasible=True  |sols|= 14  cyber=0.180  t=134s
+      baseline_nsga3  seed=25  feasible=True  |sols|= 30  cyber=0.341  t=136s
+     no_adaptive_ref  seed=24  feasible=True  |sols|= 15  cyber=0.278  t=186s
+     no_adaptive_ref  seed=25  feasible=True  |sols|= 33  cyber=0.420  t=186s
+         no_topology  seed=24  feasible=True  |sols|= 26  cyber=0.207  t=174s
+         no_topology  seed=25  feasible=True  |sols|= 18  cyber=0.420  t=174s
+   no_constraint_mut  seed=24  feasible=True  |sols|= 20  cyber=0.214  t=163s
+   no_constraint_mut  seed=25  feasible=True  |sols|= 16  cyber=0.360  t=161s
+              no_dqn  seed=24  feasible=True  |sols|= 12  cyber=0.188  t=165s
+              no_dqn  seed=25  feasible=True  |sols|= 15  cyber=0.438  t=165s
+         no_security  seed=24  feasible=True  |sols|= 15  cyber=0.200  t=183s
+         no_security  seed=25  feasible=True  |sols|= 23  cyber=0.420  t=184s
+            enhanced  seed=24  feasible=True  |sols|= 17  cyber=0.180  t=187s
+            enhanced  seed=25  feasible=True  |sols|= 22  cyber=0.404  t=185s
+               nsga2  seed=24  feasible=True  |sols|=120  cyber=0.180  t=135s
+               nsga2  seed=25  feasible=True  |sols|=120  cyber=0.360  t=137s
+           nsga2_enh  seed=24  feasible=True  |sols|=120  cyber=0.250  t=183s
+           nsga2_enh  seed=25  feasible=True  |sols|=120  cyber=0.420  t=181s
+               ctaea  seed=24  feasible=True  |sols|= 25  cyber=0.161  t=116s
+               ctaea  seed=25  feasible=True  |sols|= 47  cyber=0.389  t=115s
+    [infeasible] baseline_nsga3 seed=26: no feasible solution after 300 generations
+      baseline_nsga3  seed=26  feasible=False  |sols|=  0  cyber=nan  t=136s
+      baseline_nsga3  seed=27  feasible=True  |sols|= 16  cyber=0.130  t=137s
+     no_adaptive_ref  seed=26  feasible=True  |sols|=  8  cyber=0.058  t=181s
+     no_adaptive_ref  seed=27  feasible=True  |sols|= 10  cyber=0.054  t=185s
+         no_topology  seed=26  feasible=True  |sols|= 15  cyber=0.060  t=172s
+    [infeasible] no_topology seed=27: no feasible solution after 300 generations
+         no_topology  seed=27  feasible=False  |sols|=  0  cyber=nan  t=174s
+    [infeasible] no_constraint_mut seed=26: no feasible solution after 300 generations
+   no_constraint_mut  seed=26  feasible=False  |sols|=  0  cyber=nan  t=161s
+    [infeasible] no_constraint_mut seed=27: no feasible solution after 300 generations
+   no_constraint_mut  seed=27  feasible=False  |sols|=  0  cyber=nan  t=161s
+    [infeasible] no_dqn seed=26: no feasible solution after 300 generations
+              no_dqn  seed=26  feasible=False  |sols|=  0  cyber=nan  t=165s
+              no_dqn  seed=27  feasible=True  |sols|= 12  cyber=0.120  t=161s
+    [infeasible] no_security seed=26: no feasible solution after 300 generations
+         no_security  seed=26  feasible=False  |sols|=  0  cyber=nan  t=185s
+    [infeasible] no_security seed=27: no feasible solution after 300 generations
+         no_security  seed=27  feasible=False  |sols|=  0  cyber=nan  t=184s
+    [infeasible] enhanced seed=26: no feasible solution after 300 generations
+            enhanced  seed=26  feasible=False  |sols|=  0  cyber=nan  t=182s
+    [infeasible] enhanced seed=27: no feasible solution after 300 generations
+            enhanced  seed=27  feasible=False  |sols|=  0  cyber=nan  t=186s
+    [infeasible] nsga2 seed=26: no feasible solution after 300 generations
+               nsga2  seed=26  feasible=False  |sols|=  0  cyber=nan  t=132s
+    [infeasible] nsga2 seed=27: no feasible solution after 300 generations
+               nsga2  seed=27  feasible=False  |sols|=  0  cyber=nan  t=133s
+    [infeasible] nsga2_enh seed=26: no feasible solution after 300 generations
+           nsga2_enh  seed=26  feasible=False  |sols|=  0  cyber=nan  t=180s
+    [infeasible] nsga2_enh seed=27: no feasible solution after 300 generations
+           nsga2_enh  seed=27  feasible=False  |sols|=  0  cyber=nan  t=181s
+    [infeasible] ctaea seed=26: no feasible solution after 300 generations
+               ctaea  seed=26  feasible=False  |sols|=  0  cyber=nan  t=109s
+    [infeasible] ctaea seed=27: no feasible solution after 300 generations
+               ctaea  seed=27  feasible=False  |sols|=  0  cyber=nan  t=111s
+      baseline_nsga3  seed=28  feasible=True  |sols|= 21  cyber=0.300  t=134s
+      baseline_nsga3  seed=29  feasible=True  |sols|= 20  cyber=0.480  t=138s
+     no_adaptive_ref  seed=28  feasible=True  |sols|= 23  cyber=0.346  t=182s
+     no_adaptive_ref  seed=29  feasible=True  |sols|= 28  cyber=0.462  t=187s
+         no_topology  seed=28  feasible=True  |sols|= 19  cyber=0.346  t=172s
+         no_topology  seed=29  feasible=True  |sols|= 21  cyber=0.268  t=175s
+   no_constraint_mut  seed=28  feasible=True  |sols|= 16  cyber=0.346  t=163s
+   no_constraint_mut  seed=29  feasible=True  |sols|= 18  cyber=0.500  t=163s
+              no_dqn  seed=28  feasible=True  |sols|= 27  cyber=0.240  t=163s
+              no_dqn  seed=29  feasible=True  |sols|= 27  cyber=0.457  t=163s
+         no_security  seed=28  feasible=True  |sols|= 25  cyber=0.420  t=185s
+         no_security  seed=29  feasible=True  |sols|= 16  cyber=0.480  t=189s
+            enhanced  seed=28  feasible=True  |sols|= 12  cyber=0.278  t=181s
+            enhanced  seed=29  feasible=True  |sols|= 20  cyber=0.519  t=186s
+               nsga2  seed=28  feasible=True  |sols|=120  cyber=0.360  t=136s
+    [infeasible] nsga2 seed=29: no feasible solution after 300 generations
+               nsga2  seed=29  feasible=False  |sols|=  0  cyber=nan  t=138s
+           nsga2_enh  seed=28  feasible=True  |sols|=120  cyber=0.360  t=182s
+               ctaea  seed=28  feasible=True  |sols|= 53  cyber=0.362  t=118s
+           nsga2_enh  seed=29  feasible=True  |sols|=120  cyber=0.519  t=184s
+               ctaea  seed=29  feasible=True  |sols|= 37  cyber=0.444  t=115s
+      baseline_nsga3  seed=30  feasible=True  |sols|=  9  cyber=0.000  t=136s
+      baseline_nsga3  seed=31  feasible=True  |sols|= 20  cyber=0.250  t=137s
+     no_adaptive_ref  seed=30  feasible=True  |sols|= 13  cyber=0.000  t=186s
+     no_adaptive_ref  seed=31  feasible=True  |sols|= 26  cyber=0.346  t=184s
+         no_topology  seed=30  feasible=True  |sols|= 12  cyber=0.000  t=174s
+         no_topology  seed=31  feasible=True  |sols|= 25  cyber=0.259  t=173s
+   no_constraint_mut  seed=30  feasible=True  |sols|= 15  cyber=0.000  t=166s
+   no_constraint_mut  seed=31  feasible=True  |sols|= 19  cyber=0.300  t=161s
+              no_dqn  seed=30  feasible=True  |sols|=  2  cyber=0.000  t=164s
+              no_dqn  seed=31  feasible=True  |sols|= 20  cyber=0.391  t=162s
+         no_security  seed=30  feasible=True  |sols|= 18  cyber=0.000  t=187s
+         no_security  seed=31  feasible=True  |sols|= 26  cyber=0.278  t=184s
+            enhanced  seed=30  feasible=True  |sols|= 11  cyber=0.000  t=185s
+            enhanced  seed=31  feasible=True  |sols|= 28  cyber=0.346  t=187s
+    [infeasible] nsga2 seed=30: no feasible solution after 300 generations
+               nsga2  seed=30  feasible=False  |sols|=  0  cyber=nan  t=133s
+               nsga2  seed=31  feasible=True  |sols|=120  cyber=0.420  t=136s
+           nsga2_enh  seed=30  feasible=True  |sols|=115  cyber=0.000  t=183s
+               ctaea  seed=30  feasible=True  |sols|= 14  cyber=0.000  t=110s
+           nsga2_enh  seed=31  feasible=True  |sols|=120  cyber=0.346  t=184s
+               ctaea  seed=31  feasible=True  |sols|= 34  cyber=0.300  t=113s
+      baseline_nsga3  seed=32  feasible=True  |sols|= 23  cyber=0.391  t=137s
+      baseline_nsga3  seed=33  feasible=True  |sols|= 19  cyber=0.375  t=138s
+     no_adaptive_ref  seed=32  feasible=True  |sols|= 26  cyber=0.346  t=184s
+     no_adaptive_ref  seed=33  feasible=True  |sols|= 22  cyber=0.321  t=186s
+         no_topology  seed=32  feasible=True  |sols|= 20  cyber=0.268  t=174s
+         no_topology  seed=33  feasible=True  |sols|= 10  cyber=0.167  t=173s
+   no_constraint_mut  seed=32  feasible=True  |sols|= 15  cyber=0.180  t=165s
+   no_constraint_mut  seed=33  feasible=True  |sols|= 22  cyber=0.360  t=164s
+              no_dqn  seed=32  feasible=True  |sols|= 17  cyber=0.360  t=164s
+              no_dqn  seed=33  feasible=True  |sols|= 23  cyber=0.404  t=164s
+         no_security  seed=32  feasible=True  |sols|= 21  cyber=0.360  t=185s
+         no_security  seed=33  feasible=True  |sols|= 25  cyber=0.346  t=187s
+            enhanced  seed=32  feasible=True  |sols|= 22  cyber=0.278  t=185s
+            enhanced  seed=33  feasible=True  |sols|= 24  cyber=0.222  t=185s
+               nsga2  seed=32  feasible=True  |sols|=120  cyber=0.130  t=134s
+               nsga2  seed=33  feasible=True  |sols|=120  cyber=0.409  t=137s
+           nsga2_enh  seed=32  feasible=True  |sols|=120  cyber=0.346  t=181s
+               ctaea  seed=32  feasible=True  |sols|= 38  cyber=0.278  t=118s
+           nsga2_enh  seed=33  feasible=True  |sols|=120  cyber=0.375  t=184s
+               ctaea  seed=33  feasible=True  |sols|= 24  cyber=0.207  t=107s
+      baseline_nsga3  seed=34  feasible=True  |sols|= 13  cyber=0.068  t=136s
+      baseline_nsga3  seed=35  feasible=True  |sols|= 26  cyber=0.060  t=140s
+     no_adaptive_ref  seed=34  feasible=True  |sols|= 25  cyber=0.173  t=185s
+     no_adaptive_ref  seed=35  feasible=True  |sols|= 23  cyber=0.065  t=183s
+         no_topology  seed=34  feasible=True  |sols|= 17  cyber=0.107  t=177s
+         no_topology  seed=35  feasible=True  |sols|= 20  cyber=0.060  t=173s
+   no_constraint_mut  seed=34  feasible=True  |sols|= 18  cyber=0.205  t=164s
+   no_constraint_mut  seed=35  feasible=True  |sols|= 21  cyber=0.065  t=160s
+              no_dqn  seed=34  feasible=True  |sols|= 30  cyber=0.125  t=166s
+              no_dqn  seed=35  feasible=True  |sols|= 23  cyber=0.065  t=166s
+         no_security  seed=34  feasible=True  |sols|= 24  cyber=0.060  t=183s
+         no_security  seed=35  feasible=True  |sols|= 23  cyber=0.065  t=188s
+            enhanced  seed=34  feasible=True  |sols|= 26  cyber=0.188  t=185s
+            enhanced  seed=35  feasible=True  |sols|= 18  cyber=0.068  t=186s
+               nsga2  seed=34  feasible=True  |sols|=120  cyber=0.240  t=134s
+               nsga2  seed=35  feasible=True  |sols|=120  cyber=0.071  t=136s
+           nsga2_enh  seed=34  feasible=True  |sols|=120  cyber=0.180  t=182s
+               ctaea  seed=34  feasible=True  |sols|= 37  cyber=0.155  t=110s
+           nsga2_enh  seed=35  feasible=True  |sols|=120  cyber=0.068  t=183s
+               ctaea  seed=35  feasible=True  |sols|= 42  cyber=0.058  t=117s
+      baseline_nsga3  seed=36  feasible=True  |sols|= 19  cyber=0.360  t=136s
+    [infeasible] baseline_nsga3 seed=37: no feasible solution after 300 generations
+      baseline_nsga3  seed=37  feasible=False  |sols|=  0  cyber=nan  t=138s
+     no_adaptive_ref  seed=36  feasible=True  |sols|= 21  cyber=0.420  t=182s
+     no_adaptive_ref  seed=37  feasible=True  |sols|= 21  cyber=0.346  t=185s
+         no_topology  seed=36  feasible=True  |sols|= 21  cyber=0.346  t=175s
+         no_topology  seed=37  feasible=True  |sols|= 20  cyber=0.231  t=174s
+   no_constraint_mut  seed=36  feasible=True  |sols|= 15  cyber=0.346  t=164s
+   no_constraint_mut  seed=37  feasible=True  |sols|= 19  cyber=0.120  t=163s
+              no_dqn  seed=36  feasible=True  |sols|= 21  cyber=0.420  t=165s
+              no_dqn  seed=37  feasible=True  |sols|= 11  cyber=0.333  t=166s
+         no_security  seed=36  feasible=True  |sols|= 29  cyber=0.404  t=184s
+         no_security  seed=37  feasible=True  |sols|= 24  cyber=0.231  t=186s
+            enhanced  seed=36  feasible=True  |sols|= 23  cyber=0.404  t=185s
+               nsga2  seed=36  feasible=True  |sols|=120  cyber=0.438  t=133s
+            enhanced  seed=37  feasible=True  |sols|= 20  cyber=0.180  t=185s
+               nsga2  seed=37  feasible=True  |sols|=120  cyber=0.240  t=135s
+           nsga2_enh  seed=36  feasible=True  |sols|=120  cyber=0.462  t=182s
+               ctaea  seed=36  feasible=True  |sols|= 40  cyber=0.268  t=107s
+           nsga2_enh  seed=37  feasible=True  |sols|=120  cyber=0.143  t=184s
+      baseline_nsga3  seed=38  feasible=True  |sols|= 11  cyber=0.000  t=136s
+               ctaea  seed=37  feasible=True  |sols|= 39  cyber=0.120  t=113s
+    [infeasible] baseline_nsga3 seed=39: no feasible solution after 300 generations
+      baseline_nsga3  seed=39  feasible=False  |sols|=  0  cyber=nan  t=137s
+     no_adaptive_ref  seed=38  feasible=True  |sols|= 11  cyber=0.056  t=183s
+     no_adaptive_ref  seed=39  feasible=True  |sols|=  8  cyber=0.000  t=183s
+         no_topology  seed=38  feasible=True  |sols|= 11  cyber=0.052  t=174s
+    [infeasible] no_topology seed=39: no feasible solution after 300 generations
+         no_topology  seed=39  feasible=False  |sols|=  0  cyber=nan  t=175s
+   no_constraint_mut  seed=38  feasible=True  |sols|= 18  cyber=0.000  t=164s
+   no_constraint_mut  seed=39  feasible=True  |sols|=  6  cyber=0.000  t=163s
+              no_dqn  seed=38  feasible=True  |sols|=  5  cyber=0.000  t=163s
+              no_dqn  seed=39  feasible=True  |sols|=  7  cyber=0.000  t=163s
+         no_security  seed=38  feasible=True  |sols|=  8  cyber=0.050  t=187s
+         no_security  seed=39  feasible=True  |sols|=  9  cyber=0.000  t=185s
+            enhanced  seed=38  feasible=True  |sols|= 12  cyber=0.058  t=185s
+               nsga2  seed=38  feasible=True  |sols|=120  cyber=0.000  t=137s
+            enhanced  seed=39  feasible=True  |sols|= 13  cyber=0.000  t=185s
+               nsga2  seed=39  feasible=True  |sols|=120  cyber=0.000  t=134s
+           nsga2_enh  seed=38  feasible=True  |sols|=117  cyber=0.000  t=187s
+               ctaea  seed=38  feasible=True  |sols|= 18  cyber=0.000  t=107s
+    [infeasible] nsga2_enh seed=39: no feasible solution after 300 generations
+           nsga2_enh  seed=39  feasible=False  |sols|=  0  cyber=nan  t=181s
+      baseline_nsga3  seed=40  feasible=True  |sols|= 23  cyber=0.457  t=138s
+               ctaea  seed=39  feasible=True  |sols|=  9  cyber=0.000  t=115s
+      baseline_nsga3  seed=41  feasible=True  |sols|= 31  cyber=0.391  t=138s
+     no_adaptive_ref  seed=40  feasible=True  |sols|= 25  cyber=0.404  t=186s
+     no_adaptive_ref  seed=41  feasible=True  |sols|= 19  cyber=0.333  t=184s
+         no_topology  seed=40  feasible=True  |sols|= 16  cyber=0.375  t=176s
+         no_topology  seed=41  feasible=True  |sols|= 26  cyber=0.400  t=174s
+   no_constraint_mut  seed=40  feasible=True  |sols|= 17  cyber=0.400  t=164s
+   no_constraint_mut  seed=41  feasible=True  |sols|= 23  cyber=0.500  t=176s
+              no_dqn  seed=40  feasible=True  |sols|= 18  cyber=0.404  t=176s
+              no_dqn  seed=41  feasible=True  |sols|= 22  cyber=0.500  t=164s
+         no_security  seed=40  feasible=True  |sols|= 30  cyber=0.375  t=187s
+         no_security  seed=41  feasible=True  |sols|= 15  cyber=0.482  t=186s
+            enhanced  seed=40  feasible=True  |sols|= 24  cyber=0.404  t=184s
+    [infeasible] nsga2 seed=40: no feasible solution after 300 generations
+               nsga2  seed=40  feasible=False  |sols|=  0  cyber=nan  t=135s
+            enhanced  seed=41  feasible=True  |sols|= 24  cyber=0.482  t=187s
+               nsga2  seed=41  feasible=True  |sols|=120  cyber=0.429  t=135s
+           nsga2_enh  seed=40  feasible=True  |sols|=120  cyber=0.438  t=184s
+               ctaea  seed=40  feasible=True  |sols|= 38  cyber=0.346  t=115s
+           nsga2_enh  seed=41  feasible=True  |sols|=120  cyber=0.519  t=183s
+               ctaea  seed=41  feasible=True  |sols|= 49  cyber=0.333  t=106s
+      baseline_nsga3  seed=42  feasible=True  |sols|=  5  cyber=0.107  t=139s
+      baseline_nsga3  seed=43  feasible=True  |sols|= 12  cyber=0.000  t=136s
+     no_adaptive_ref  seed=42  feasible=True  |sols|= 26  cyber=0.240  t=186s
+     no_adaptive_ref  seed=43  feasible=True  |sols|= 12  cyber=0.000  t=186s
+         no_topology  seed=42  feasible=True  |sols|= 11  cyber=0.060  t=174s
+         no_topology  seed=43  feasible=True  |sols|= 11  cyber=0.000  t=176s
+   no_constraint_mut  seed=42  feasible=True  |sols|= 26  cyber=0.205  t=160s
+   no_constraint_mut  seed=43  feasible=True  |sols|= 14  cyber=0.000  t=163s
+              no_dqn  seed=42  feasible=True  |sols|= 19  cyber=0.188  t=162s
+              no_dqn  seed=43  feasible=True  |sols|=  9  cyber=0.000  t=163s
+         no_security  seed=42  feasible=True  |sols|= 15  cyber=0.231  t=188s
+         no_security  seed=43  feasible=True  |sols|= 16  cyber=0.000  t=186s
+            enhanced  seed=42  feasible=True  |sols|= 23  cyber=0.155  t=183s
+               nsga2  seed=42  feasible=True  |sols|=120  cyber=0.130  t=135s
+            enhanced  seed=43  feasible=True  |sols|= 12  cyber=0.000  t=186s
+               nsga2  seed=43  feasible=True  |sols|=120  cyber=0.000  t=137s
+           nsga2_enh  seed=42  feasible=True  |sols|=120  cyber=0.261  t=181s
+               ctaea  seed=42  feasible=True  |sols|= 43  cyber=0.103  t=116s
+           nsga2_enh  seed=43  feasible=True  |sols|=120  cyber=0.000  t=186s
+      baseline_nsga3  seed=44  feasible=True  |sols|= 24  cyber=0.273  t=136s
+               ctaea  seed=43  feasible=True  |sols|= 28  cyber=0.000  t=109s
+      baseline_nsga3  seed=45  feasible=True  |sols|= 29  cyber=0.250  t=138s
+     no_adaptive_ref  seed=44  feasible=True  |sols|= 18  cyber=0.188  t=184s
+     no_adaptive_ref  seed=45  feasible=True  |sols|= 20  cyber=0.231  t=181s
+         no_topology  seed=44  feasible=True  |sols|= 13  cyber=0.214  t=178s
+         no_topology  seed=45  feasible=True  |sols|= 21  cyber=0.231  t=174s
+   no_constraint_mut  seed=44  feasible=True  |sols|=  9  cyber=0.288  t=164s
+    [infeasible] no_constraint_mut seed=45: no feasible solution after 300 generations
+   no_constraint_mut  seed=45  feasible=False  |sols|=  0  cyber=nan  t=164s
+              no_dqn  seed=44  feasible=True  |sols|= 21  cyber=0.313  t=164s
+              no_dqn  seed=45  feasible=True  |sols|= 30  cyber=0.250  t=162s
+         no_security  seed=44  feasible=True  |sols|= 13  cyber=0.250  t=187s
+         no_security  seed=45  feasible=True  |sols|= 29  cyber=0.250  t=183s
+            enhanced  seed=44  feasible=True  |sols|= 13  cyber=0.250  t=186s
+            enhanced  seed=45  feasible=True  |sols|= 17  cyber=0.250  t=184s
+               nsga2  seed=44  feasible=True  |sols|=120  cyber=0.214  t=136s
+    [infeasible] nsga2 seed=45: no feasible solution after 300 generations
+               nsga2  seed=45  feasible=False  |sols|=  0  cyber=nan  t=136s
+           nsga2_enh  seed=44  feasible=True  |sols|=120  cyber=0.250  t=184s
+               ctaea  seed=44  feasible=True  |sols|= 21  cyber=0.231  t=112s
+           nsga2_enh  seed=45  feasible=True  |sols|=120  cyber=0.261  t=181s
+    [infeasible] ctaea seed=45: no feasible solution after 300 generations
+               ctaea  seed=45  feasible=False  |sols|=  0  cyber=nan  t=109s
+      baseline_nsga3  seed=46  feasible=True  |sols|= 18  cyber=0.450  t=134s
+      baseline_nsga3  seed=47  feasible=True  |sols|= 23  cyber=0.540  t=138s
+     no_adaptive_ref  seed=46  feasible=True  |sols|= 27  cyber=0.333  t=187s
+     no_adaptive_ref  seed=47  feasible=True  |sols|= 27  cyber=0.482  t=186s
+         no_topology  seed=46  feasible=True  |sols|= 14  cyber=0.268  t=175s
+         no_topology  seed=47  feasible=True  |sols|= 23  cyber=0.500  t=175s
+   no_constraint_mut  seed=46  feasible=True  |sols|= 18  cyber=0.391  t=163s
+   no_constraint_mut  seed=47  feasible=True  |sols|= 25  cyber=0.480  t=164s
+              no_dqn  seed=46  feasible=True  |sols|= 17  cyber=0.360  t=164s
+              no_dqn  seed=47  feasible=True  |sols|= 23  cyber=0.500  t=167s
+         no_security  seed=46  feasible=True  |sols|= 27  cyber=0.360  t=185s
+         no_security  seed=47  feasible=True  |sols|= 30  cyber=0.466  t=187s
+            enhanced  seed=46  feasible=True  |sols|= 29  cyber=0.346  t=184s
+            enhanced  seed=47  feasible=True  |sols|= 28  cyber=0.466  t=183s
+               nsga2  seed=46  feasible=True  |sols|=120  cyber=0.375  t=136s
+               nsga2  seed=47  feasible=True  |sols|=120  cyber=0.500  t=135s
+           nsga2_enh  seed=46  feasible=True  |sols|=118  cyber=0.300  t=183s
+               ctaea  seed=46  feasible=True  |sols|= 32  cyber=0.346  t=115s
+           nsga2_enh  seed=47  feasible=True  |sols|=120  cyber=0.444  t=184s
+               ctaea  seed=47  feasible=True  |sols|= 38  cyber=0.444  t=114s
+      baseline_nsga3  seed=48  feasible=True  |sols|= 16  cyber=0.313  t=137s
+      baseline_nsga3  seed=49  feasible=True  |sols|= 33  cyber=0.313  t=136s
+     no_adaptive_ref  seed=48  feasible=True  |sols|= 24  cyber=0.222  t=182s
+     no_adaptive_ref  seed=49  feasible=True  |sols|= 19  cyber=0.155  t=184s
+         no_topology  seed=48  feasible=True  |sols|= 21  cyber=0.150  t=171s
+         no_topology  seed=49  feasible=True  |sols|= 17  cyber=0.115  t=173s
+   no_constraint_mut  seed=48  feasible=True  |sols|= 24  cyber=0.188  t=163s
+   no_constraint_mut  seed=49  feasible=True  |sols|= 10  cyber=0.188  t=159s
+              no_dqn  seed=48  feasible=True  |sols|= 24  cyber=0.214  t=164s
+              no_dqn  seed=49  feasible=True  |sols|= 22  cyber=0.180  t=162s
+         no_security  seed=48  feasible=True  |sols|= 25  cyber=0.231  t=185s
+         no_security  seed=49  feasible=True  |sols|= 17  cyber=0.000  t=185s
+            enhanced  seed=48  feasible=True  |sols|= 24  cyber=0.136  t=183s
+            enhanced  seed=49  feasible=True  |sols|= 21  cyber=0.136  t=184s
+               nsga2  seed=48  feasible=True  |sols|= 58  cyber=0.120  t=132s
+               nsga2  seed=49  feasible=True  |sols|=120  cyber=0.205  t=133s
+           nsga2_enh  seed=48  feasible=True  |sols|=120  cyber=0.250  t=184s
+               ctaea  seed=48  feasible=True  |sols|= 46  cyber=0.107  t=108s
+           nsga2_enh  seed=49  feasible=True  |sols|=118  cyber=0.136  t=178s
+               ctaea  seed=49  feasible=True  |sols|= 34  cyber=0.120  t=109s
+
+=== Mean +/- std per variant ===
+                       hv         feasible  ... runtime_s n_solutions         
+                     mean     std     mean  ...       std        mean      std
+variant                                     ...                               
+baseline_nsga3     0.0507  0.0536     0.80  ...    2.7221       18.54  12.5458
+ctaea              0.0597  0.0675     0.86  ...    3.7302       29.38  16.1737
+enhanced           0.2504  0.2160     0.94  ...    7.3108       19.18   7.7478
+no_adaptive_ref    0.2528  0.1946     0.96  ...    2.4530       19.28   6.9165
+no_constraint_mut  0.2299  0.1901     0.86  ...    3.7612       16.54   8.7136
+no_dqn             0.0859  0.0810     0.94  ...    4.2371       18.70   8.6290
+no_security        0.0837  0.0757     0.92  ...    4.0934       20.52   8.9082
+no_topology        0.0864  0.0761     0.90  ...    2.6973       15.92   7.4774
+nsga2              0.0471  0.0513     0.76  ...    3.8858       89.14  51.6479
+nsga2_enh          0.2509  0.1986     0.90  ...    3.4202      104.72  37.2471
+
+[10 rows x 54 columns]
+
+=== Paired t-test vs. baseline_nsga3  (Bonferroni alpha=0.0083) ===
+          variant            metric  n_pairs         t      p_value   cohen_d       ci95_lo      ci95_hi  pct_change_vs_base  sig_after_bonferroni
+  no_adaptive_ref      best_f1_time       39  9.124388 4.089216e-11  1.461071    377.903928   585.281446          -12.364416                  True
+  no_adaptive_ref      best_f2_cost       39  1.529783 1.343534e-01  0.244961     -0.071819     0.725038           -1.504024                 False
+  no_adaptive_ref   best_f3_neg_acc       39 34.874848 1.828482e-30  5.584445      0.525160     0.587613         -489.352818                  True
+  no_adaptive_ref best_f4_neg_cyber       39 -0.259648 7.965369e-01 -0.041577     -0.027384     0.022613            1.272854                 False
+  no_adaptive_ref    best_f5_energy       39  1.673540 1.024347e-01  0.267981  -1670.496537 24404.576494           -1.481473                 False
+  no_adaptive_ref                hv       50 -8.676785 1.796823e-11 -1.227083     -0.249668    -0.159368          398.481449                  True
+      no_topology      best_f1_time       38 -7.577176 4.893190e-09 -1.229180   -499.551360  -298.213379           10.214580                  True
+      no_topology      best_f2_cost       38 -1.551270 1.293496e-01 -0.251649     -0.829863     0.081608            1.767297                 False
+      no_topology   best_f3_neg_acc       38 20.723858 5.891779e-22  3.361854      0.282164     0.339912         -272.281450                  True
+      no_topology best_f4_neg_cyber       38 -3.454229 1.399668e-03 -0.560350     -0.071309    -0.020365           17.257173                  True
+      no_topology    best_f5_energy       38 -1.950578 5.871275e-02 -0.316425 -28455.105087  -363.518880            1.867693                 False
+      no_topology                hv       50 -4.086503 1.619442e-04 -0.577919     -0.052555    -0.018730           70.349680                  True
+no_constraint_mut      best_f1_time       35  6.618793 1.369312e-07  1.118780    217.151380   398.110213           -7.980568                  True
+no_constraint_mut      best_f2_cost       35  3.264338 2.504805e-03  0.551774      0.263528     1.009004           -2.982279                  True
+no_constraint_mut   best_f3_neg_acc       35 32.815442 2.502393e-27  5.546822      0.500000     0.562698         -454.751131                  True
+no_constraint_mut best_f4_neg_cyber       35 -1.530432 1.351620e-01 -0.258690     -0.042249     0.004622            6.926206                 False
+no_constraint_mut    best_f5_energy       35  4.528619 6.955870e-05  0.765476  14166.022639 34684.186268           -3.196628                  True
+no_constraint_mut                hv       50 -8.084482 1.419479e-10 -1.143318     -0.223815    -0.137791          353.420061                  True
+           no_dqn      best_f1_time       39  8.686951 1.465839e-10  1.391025    332.884047   527.835855          -11.059838                  True
+           no_dqn      best_f2_cost       39  1.329628 1.915678e-01  0.212911     -0.115506     0.634042           -1.223561                 False
+           no_dqn   best_f3_neg_acc       39  4.426459 7.817260e-05  0.708801      0.022080     0.055793          -33.820459                  True
+           no_dqn best_f4_neg_cyber       39  0.525281 6.024397e-01  0.084112     -0.017517     0.032371           -2.584894                 False
+           no_dqn    best_f5_energy       39  2.008402 5.174645e-02  0.321602    380.831484 21280.242803           -1.419470                 False
+           no_dqn                hv       50 -4.386817 6.097598e-05 -0.620390     -0.051369    -0.020397           69.298318                  True
+      no_security      best_f1_time       38  8.704959 1.744468e-10  1.412131    320.642731   501.354894          -10.619582                  True
+      no_security      best_f2_cost       38  1.080578 2.868783e-01  0.175293     -0.133351     0.548882           -0.903279                 False
+      no_security   best_f3_neg_acc       38  6.524763 1.227780e-07  1.058456      0.051657     0.094542          -63.269639                  True
+      no_security best_f4_neg_cyber       38 -0.480068 6.340050e-01 -0.077877     -0.032192     0.019087            2.426790                 False
+      no_security    best_f5_energy       38  0.702075 4.870257e-01  0.113892  -7226.538502 15634.286377           -0.550200                 False
+      no_security                hv       50 -4.642766 2.602068e-05 -0.656586     -0.047289    -0.019846           65.026885                  True
+         enhanced      best_f1_time       39  8.896854 7.920689e-11  1.424637    387.995860   596.821906          -12.700619                  True
+         enhanced      best_f2_cost       39  0.959916 3.431657e-01  0.153710     -0.187146     0.595181           -0.926288                 False
+         enhanced   best_f3_neg_acc       39 33.353163 9.454416e-30  5.340780      0.522792     0.586895         -487.682672                  True
+         enhanced best_f4_neg_cyber       39 -0.486189 6.296250e-01 -0.077853     -0.033147     0.019441            2.572650                 False
+         enhanced    best_f5_energy       39  1.870835 6.908362e-02  0.299573   -550.593353 26851.116895           -1.736042                 False
+         enhanced                hv       50 -7.681292 5.885646e-10 -1.086299     -0.253349    -0.152268          393.851196                  True
+            nsga2      best_f1_time       31 -0.132815 8.952266e-01 -0.023854   -106.848687    93.156072            0.178478                 False
+            nsga2      best_f2_cost       31  0.471984 6.403533e-01  0.084771     -0.313145     0.568177           -0.524547                 False
+            nsga2   best_f3_neg_acc       31 -0.298683 7.672413e-01 -0.053645     -0.022103     0.017025            2.570694                 False
+            nsga2 best_f4_neg_cyber       31 -0.098631 9.220875e-01 -0.017715     -0.036223     0.031340            0.663552                 False
+            nsga2    best_f5_energy       31  1.040571 3.063886e-01  0.186892  -6506.559849 22461.665164           -1.073974                 False
+            nsga2                hv       50  0.556860 5.801578e-01  0.078752     -0.008440     0.016208           -7.137582                 False
+        nsga2_enh      best_f1_time       38  8.982977 7.846491e-11  1.457231    374.713694   579.048008          -12.309218                  True
+        nsga2_enh      best_f2_cost       38  2.556440 1.481272e-02  0.414709      0.130903     0.867578           -2.305982                 False
+        nsga2_enh   best_f3_neg_acc       38 36.292758 1.571883e-30  5.887463      0.527290     0.586501         -485.350318                  True
+        nsga2_enh best_f4_neg_cyber       38  1.437715 1.589193e-01  0.233228     -0.006272     0.041842           -6.814628                 False
+        nsga2_enh    best_f5_energy       38  3.173519 3.028213e-03  0.514813   8855.873696 36034.288207           -2.913339                  True
+        nsga2_enh                hv       50 -8.645967 1.999311e-11 -1.222724     -0.247337    -0.157325          394.818954                  True
+            ctaea      best_f1_time       36 14.472798 2.431714e-16  2.412133    641.859062   838.396606          -19.209410                  True
+            ctaea      best_f2_cost       36  0.276213 7.840092e-01  0.046035     -0.297185     0.431919           -0.250515                 False
+            ctaea   best_f3_neg_acc       36  1.203465 2.368737e-01  0.200577     -0.006173     0.024441           -8.203991                 False
+            ctaea best_f4_neg_cyber       36 -3.583258 1.022298e-03 -0.597210     -0.067992    -0.020343           16.466454                  True
+            ctaea    best_f5_energy       36  1.951587 5.902617e-02  0.325265    323.551486 23786.452889           -1.575579                 False
+            ctaea                hv       50 -1.494007 1.415859e-01 -0.211285     -0.021264     0.002191           17.652919                 False
+  saved results_final/fig_pareto_0_1.png
+  saved results_final/fig_pareto_0_3.png
+  saved results_final/fig_pareto_4_3.png
+  saved results_final/fig_pareto_2_3.png
+  saved results_final/fig_hv_convergence.png
+  saved results_final/fig_holdout_gap.png
+  saved results_final/fig_radar.png

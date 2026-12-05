@@ -1,0 +1,21 @@
+{
+  "n_plans": 15,
+  "L": {
+    "reaff_gained": 5.133333333333334,
+    "reaff_lost": 0.0,
+    "nonreaff_lost": 1.8666666666666667,
+    "nonreaff_gained": 0.0,
+    "net": 3.266666666666667
+  },
+  "LC": {
+    "reaff_gained": 0.7333333333333333,
+    "reaff_lost": 0.0,
+    "nonreaff_lost": 1.2,
+    "nonreaff_gained": 0.0,
+    "net": -0.4666666666666667
+  },
+  "plans_S_crit_down": 6,
+  "plans_S_crit_up": 1,
+  "plans_S_gen_down": 1,
+  "plans_S_gen_up": 14
+}

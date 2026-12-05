@@ -1,0 +1,12 @@
+{
+  "collected": 90,
+  "slot_after_deadline": 36,
+  "slot_before_deadline": 54,
+  "on_time": 7,
+  "on_time_with_slot_before": 7,
+  "late_slot_after": 27,
+  "late_slot_before": 34,
+  "refused_slot_after": 9,
+  "refused_slot_before": 13,
+  "median_slot_time_s": 802.3061855454187
+}

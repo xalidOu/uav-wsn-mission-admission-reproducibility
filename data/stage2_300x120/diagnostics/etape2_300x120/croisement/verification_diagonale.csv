@@ -1,0 +1,10 @@
+scenario_seed,plan_origine,n_rapports,ecarts_collected,ecarts_k_eff,ecarts_verdict_pass,ecarts_admitted,ecarts_delivered,ecarts_on_time,ecarts_non_delivery_cause,ecarts_rp,ecarts_total
+1000,A_dqn,120,0,0,0,0,0,0,0,0,0
+1000,B_deterministic_local,120,0,0,0,0,0,0,0,0,0
+1000,C_adaptive_reauth,120,0,0,0,0,0,0,0,0,0
+1001,A_dqn,120,0,0,0,0,0,0,0,0,0
+1001,B_deterministic_local,120,0,0,0,0,0,0,0,0,0
+1001,C_adaptive_reauth,120,0,0,0,0,0,0,0,0,0
+1002,A_dqn,120,0,0,0,0,0,0,0,0,0
+1002,B_deterministic_local,120,0,0,0,0,0,0,0,0,0
+1002,C_adaptive_reauth,120,0,0,0,0,0,0,0,0,0

@@ -1,0 +1,12 @@
+{
+  "C0_own_plan_mismatches": {
+    "1000_D": 0,
+    "1000_E": 0,
+    "1001_D": 0,
+    "1001_E": 0,
+    "1002_D": 0,
+    "1002_E": 0
+  },
+  "C1_D_E_identical_except_admission": true,
+  "n_plans": 8
+}

@@ -1,0 +1,16 @@
+  [1000 A_dqn                   ]  75 a reparer,  75 avec alternative
+  [1000 B_deterministic_local   ]  71 a reparer,  71 avec alternative
+  [1000 C_adaptive_reauth       ]  71 a reparer,  71 avec alternative
+  [1000 D_store_forward         ]  71 a reparer,  71 avec alternative
+  [1000 E_reject_disconnected   ]  71 a reparer,  71 avec alternative
+  [1001 A_dqn                   ]  60 a reparer,  60 avec alternative
+  [1001 B_deterministic_local   ]  52 a reparer,  52 avec alternative
+  [1001 C_adaptive_reauth       ]  59 a reparer,  59 avec alternative
+  [1001 D_store_forward         ]  56 a reparer,  56 avec alternative
+  [1001 E_reject_disconnected   ]  71 a reparer,  71 avec alternative
+  [1002 A_dqn                   ]  60 a reparer,  60 avec alternative
+  [1002 B_deterministic_local   ]  60 a reparer,  60 avec alternative
+  [1002 C_adaptive_reauth       ]  60 a reparer,  60 avec alternative
+  [1002 D_store_forward         ]  67 a reparer,  67 avec alternative
+  [1002 E_reject_disconnected   ]  63 a reparer,  63 avec alternative
+[reaffectation] termine en 6 s

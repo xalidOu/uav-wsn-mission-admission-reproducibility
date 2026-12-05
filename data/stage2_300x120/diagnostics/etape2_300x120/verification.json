@@ -1,0 +1,9 @@
+{
+  "R1_diagonal_trace_mismatches": 0,
+  "R1_diagonal_reports_checked": 1080,
+  "R1_scores_reproduced": "9/9",
+  "R2_counts_consistent": "30/30",
+  "R3_LC_without_any_usable_link": 0,
+  "R3_LC_nc_no_usable_link_total": 168,
+  "R3_of_which_had_usable_alternative": 168
+}

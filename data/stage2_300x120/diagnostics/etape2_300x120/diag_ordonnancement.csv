@@ -1,0 +1,16 @@
+scen,policy,rp_avec_arret,reste_cumule_s,rapports_qui_auraient_tenu,dont_critiques_legitimes
+1000,A_dqn,11,102.53901186654282,1,0
+1000,B_deterministic_local,8,30.299672126864493,4,0
+1000,C_adaptive_reauth,8,30.299672126864493,4,0
+1000,D_store_forward,9,53.60869475774857,0,0
+1000,E_reject_disconnected,10,69.28474907122616,3,0
+1001,A_dqn,9,85.91775763547525,2,1
+1001,B_deterministic_local,14,124.37257611827658,1,0
+1001,C_adaptive_reauth,9,82.8355551915493,3,0
+1001,D_store_forward,11,70.85237768414271,3,0
+1001,E_reject_disconnected,11,86.71739400520994,3,0
+1002,A_dqn,9,33.893608037305555,6,3
+1002,B_deterministic_local,10,65.31398997588076,2,1
+1002,C_adaptive_reauth,10,54.77318311695708,4,0
+1002,D_store_forward,8,66.36613772087016,3,0
+1002,E_reject_disconnected,11,77.94839112470538,4,0

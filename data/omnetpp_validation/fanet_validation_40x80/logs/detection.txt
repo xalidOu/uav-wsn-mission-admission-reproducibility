@@ -1,0 +1,3 @@
+Detection OMNeT++ / INET - 2026-11-16T00:53:15
+Candidats OMNeT++ : 
+ERREUR : OMNeT++ compile introuvable (bin\opp_run.exe). Lancer installer_omnetpp_inet.ps1 ou passer -OmnetRoot.

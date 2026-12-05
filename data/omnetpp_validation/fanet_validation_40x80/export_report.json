@@ -1,0 +1,72 @@
+[
+  {
+    "plan": "s1000_A",
+    "scenario_seed": 1000,
+    "policy": "A_dqn",
+    "R_fanet_m": 3145.5757565304293,
+    "v_uav": 15.0,
+    "altitude_m": 120.0,
+    "K": 4,
+    "mission_time_s": 2201.2922073666605,
+    "t_end_rebuild_s": 2201.2922073666605,
+    "max_landing_drift_s": 0.0,
+    "rebuild_exact_1s": true,
+    "analytic_conn_frac": 0.39922832501134814
+  },
+  {
+    "plan": "s1001_A",
+    "scenario_seed": 1001,
+    "policy": "A_dqn",
+    "R_fanet_m": 3145.5757565304293,
+    "v_uav": 15.0,
+    "altitude_m": 120.0,
+    "K": 4,
+    "mission_time_s": 2058.9107497378754,
+    "t_end_rebuild_s": 2058.9107497378754,
+    "max_landing_drift_s": 0.0,
+    "rebuild_exact_1s": true,
+    "analytic_conn_frac": 0.39854368932038836
+  },
+  {
+    "plan": "s1002_A",
+    "scenario_seed": 1002,
+    "policy": "A_dqn",
+    "R_fanet_m": 3145.5757565304293,
+    "v_uav": 15.0,
+    "altitude_m": 120.0,
+    "K": 4,
+    "mission_time_s": 2148.7811000301563,
+    "t_end_rebuild_s": 2148.7811000301563,
+    "max_landing_drift_s": 0.0,
+    "rebuild_exact_1s": true,
+    "analytic_conn_frac": 0.34569767441860466
+  },
+  {
+    "plan": "s1000_B",
+    "scenario_seed": 1000,
+    "policy": "B_deterministic_local",
+    "R_fanet_m": 3145.5757565304293,
+    "v_uav": 15.0,
+    "altitude_m": 120.0,
+    "K": 4,
+    "mission_time_s": 2176.5432121647,
+    "t_end_rebuild_s": 2176.5432121647,
+    "max_landing_drift_s": 0.0,
+    "rebuild_exact_1s": true,
+    "analytic_conn_frac": 0.36971992653810837
+  },
+  {
+    "plan": "s1001_C",
+    "scenario_seed": 1001,
+    "policy": "C_adaptive_reauth",
+    "R_fanet_m": 3145.5757565304293,
+    "v_uav": 15.0,
+    "altitude_m": 120.0,
+    "K": 4,
+    "mission_time_s": 2163.2296852193836,
+    "t_end_rebuild_s": 2163.2296852193836,
+    "max_landing_drift_s": 0.0,
+    "rebuild_exact_1s": true,
+    "analytic_conn_frac": 0.3777136258660508
+  }
+]

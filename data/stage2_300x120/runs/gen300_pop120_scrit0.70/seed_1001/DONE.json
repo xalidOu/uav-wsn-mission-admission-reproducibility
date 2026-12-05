@@ -1,0 +1,10 @@
+{
+  "seed": 1001,
+  "n_gen": 300,
+  "pop": 120,
+  "episodes": 500,
+  "S_crit_min": 0.7,
+  "reused_archived_policy": true,
+  "elapsed_s": 51196.7,
+  "finished": "2026-11-18 11:59:53"
+}

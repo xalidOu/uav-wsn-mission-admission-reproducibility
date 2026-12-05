@@ -1,0 +1,24 @@
+{
+  "seeds": [
+    1000
+  ],
+  "n_gen": 300,
+  "pop": 120,
+  "episodes": 500,
+  "A_max_s": 900.0,
+  "S_crit_min": 0.7,
+  "statut_seuil": "HYPOTHESE EXPERIMENTALE, sans justification operationnelle",
+  "sha256_code": {
+    "local_policies.py": "aef5c75714c99276",
+    "metrics_corrected.py": "1a27de44be7f2bfd",
+    "mission_metrics.py": "4bfdae48d6308705",
+    "mission_sim.py": "da8bf01e2867c6d7",
+    "observations.py": "613372747f7a4af9",
+    "policies_v2.py": "56767c00d2909406",
+    "reopt_corrected.py": "20afdf101219fedb",
+    "report_traces.py": "5457bac2f4b32870",
+    "train_dqn.py": "b7fd7d1b1b55b485",
+    "uav_wsn_moo_v3.py": "0c357051985262c2"
+  },
+  "elapsed_s": 50219.12613320351
+}

@@ -1,0 +1,16 @@
+scen,policy,LC,LC_without_any_usable_link,LC_assigned_to_unusable_link,LC_nc_no_usable_link,of_which_had_usable_alternative
+1000,A_dqn,43,0,19,10,10
+1000,B_deterministic_local,43,0,17,9,9
+1000,C_adaptive_reauth,43,0,17,9,9
+1000,D_store_forward,43,0,16,12,12
+1000,E_reject_disconnected,43,0,26,16,16
+1001,A_dqn,49,0,23,15,15
+1001,B_deterministic_local,49,0,17,10,10
+1001,C_adaptive_reauth,49,0,18,11,11
+1001,D_store_forward,49,0,17,9,9
+1001,E_reject_disconnected,49,0,27,18,18
+1002,A_dqn,47,0,10,7,7
+1002,B_deterministic_local,47,0,17,11,11
+1002,C_adaptive_reauth,47,0,15,11,11
+1002,D_store_forward,47,0,25,14,14
+1002,E_reject_disconnected,47,0,13,6,6

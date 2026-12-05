@@ -1,0 +1,68 @@
+[sensitivity] sweeping jamming_density
+  jamming_density=0.0 enhanced seed=0 feasible=True
+  jamming_density=0.0 enhanced seed=1 feasible=True
+  jamming_density=0.0 enhanced seed=2 feasible=True
+  jamming_density=0.0 enhanced seed=3 feasible=True
+  jamming_density=0.0 enhanced seed=4 feasible=True
+  jamming_density=0.0 no_dqn seed=0 feasible=True
+  jamming_density=0.0 no_dqn seed=1 feasible=True
+  jamming_density=0.0 no_dqn seed=2 feasible=True
+  jamming_density=0.0 no_dqn seed=3 feasible=True
+  jamming_density=0.0 no_dqn seed=4 feasible=True
+  jamming_density=0.1 enhanced seed=0 feasible=True
+  jamming_density=0.1 enhanced seed=1 feasible=True
+  jamming_density=0.1 enhanced seed=2 feasible=True
+  jamming_density=0.1 enhanced seed=3 feasible=True
+  jamming_density=0.1 enhanced seed=4 feasible=True
+  jamming_density=0.1 no_dqn seed=0 feasible=True
+  jamming_density=0.1 no_dqn seed=1 feasible=True
+  jamming_density=0.1 no_dqn seed=2 feasible=True
+  jamming_density=0.1 no_dqn seed=3 feasible=True
+  jamming_density=0.1 no_dqn seed=4 feasible=True
+  jamming_density=0.15 enhanced seed=0 feasible=True
+  jamming_density=0.15 enhanced seed=1 feasible=True
+  jamming_density=0.15 enhanced seed=2 feasible=True
+  jamming_density=0.15 enhanced seed=3 feasible=True
+  jamming_density=0.15 enhanced seed=4 feasible=True
+  jamming_density=0.15 no_dqn seed=0 feasible=True
+  jamming_density=0.15 no_dqn seed=1 feasible=True
+  jamming_density=0.15 no_dqn seed=2 feasible=True
+  jamming_density=0.15 no_dqn seed=3 feasible=True
+  jamming_density=0.15 no_dqn seed=4 feasible=True
+  jamming_density=0.25 enhanced seed=0 feasible=True
+  jamming_density=0.25 enhanced seed=1 feasible=True
+  jamming_density=0.25 enhanced seed=2 feasible=True
+  jamming_density=0.25 enhanced seed=3 feasible=True
+  jamming_density=0.25 enhanced seed=4 feasible=True
+  jamming_density=0.25 no_dqn seed=0 feasible=True
+  jamming_density=0.25 no_dqn seed=1 feasible=True
+  jamming_density=0.25 no_dqn seed=2 feasible=True
+  jamming_density=0.25 no_dqn seed=3 feasible=True
+  jamming_density=0.25 no_dqn seed=4 feasible=True
+    [infeasible] enhanced seed=0: no feasible solution after 200 generations
+  jamming_density=0.4 enhanced seed=0 feasible=False
+  jamming_density=0.4 enhanced seed=1 feasible=True
+  jamming_density=0.4 enhanced seed=2 feasible=True
+  jamming_density=0.4 enhanced seed=3 feasible=True
+  jamming_density=0.4 enhanced seed=4 feasible=True
+  jamming_density=0.4 no_dqn seed=0 feasible=True
+  jamming_density=0.4 no_dqn seed=1 feasible=True
+  jamming_density=0.4 no_dqn seed=2 feasible=True
+  jamming_density=0.4 no_dqn seed=3 feasible=True
+  jamming_density=0.4 no_dqn seed=4 feasible=True
+  jamming_density=0.6 enhanced seed=0 feasible=True
+    [infeasible] enhanced seed=1: no feasible solution after 200 generations
+  jamming_density=0.6 enhanced seed=1 feasible=False
+  jamming_density=0.6 enhanced seed=2 feasible=True
+  jamming_density=0.6 enhanced seed=3 feasible=True
+    [infeasible] enhanced seed=4: no feasible solution after 200 generations
+  jamming_density=0.6 enhanced seed=4 feasible=False
+    [infeasible] no_dqn seed=0: no feasible solution after 200 generations
+  jamming_density=0.6 no_dqn seed=0 feasible=False
+  jamming_density=0.6 no_dqn seed=1 feasible=True
+  jamming_density=0.6 no_dqn seed=2 feasible=True
+    [infeasible] no_dqn seed=3: no feasible solution after 200 generations
+  jamming_density=0.6 no_dqn seed=3 feasible=False
+    [infeasible] no_dqn seed=4: no feasible solution after 200 generations
+  jamming_density=0.6 no_dqn seed=4 feasible=False
+  saved results_final/fig_sensitivity_jamming_density.png

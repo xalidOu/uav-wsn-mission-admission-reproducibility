@@ -1,0 +1,19 @@
+  politique rechargee : /home/pc/Documents/article_drone_wsn/revision/code/../results_reopt_corrected/policy_seed1000.pkl
+  [1000 A_dqn                   ] admissible=False (327s, 80/80 respectent l'energie)
+  [1000 B_deterministic_local   ] admissible=False (362s, 80/80 respectent l'energie)
+  [1000 C_adaptive_reauth       ] admissible=False (361s, 80/80 respectent l'energie)
+  [1000 D_store_forward         ] admissible=False (309s, 80/80 respectent l'energie)
+  [1000 E_reject_disconnected   ] admissible=False (297s, 80/80 respectent l'energie)
+  politique rechargee : /home/pc/Documents/article_drone_wsn/revision/code/../results_reopt_corrected/policy_seed1001.pkl
+  [1001 A_dqn                   ] admissible=False (346s, 80/80 respectent l'energie)
+  [1001 B_deterministic_local   ] admissible=False (377s, 80/80 respectent l'energie)
+  [1001 C_adaptive_reauth       ] admissible=False (375s, 80/80 respectent l'energie)
+  [1001 D_store_forward         ] admissible=False (318s, 80/80 respectent l'energie)
+  [1001 E_reject_disconnected   ] admissible=False (323s, 80/80 respectent l'energie)
+  politique rechargee : /home/pc/Documents/article_drone_wsn/revision/code/../results_reopt_corrected/policy_seed1002.pkl
+  [1002 A_dqn                   ] admissible=False (335s, 80/80 respectent l'energie)
+  [1002 B_deterministic_local   ] admissible=False (384s, 80/80 respectent l'energie)
+  [1002 C_adaptive_reauth       ] admissible=False (385s, 80/80 respectent l'energie)
+  [1002 D_store_forward         ] admissible=False (317s, 80/80 respectent l'energie)
+  [1002 E_reject_disconnected   ] admissible=False (315s, 80/80 respectent l'energie)
+[reopt] termine en 5132 s

@@ -1,0 +1,16 @@
+scenario_seed,policy,n_a_reparer,n_avec_alt,n_sans_alt,n_a_reparer_L,n_avec_alt_L,n_sans_alt_L,n_a_reparer_LC,n_avec_alt_LC,n_sans_alt_LC
+1000,A_dqn,75,75,0,65,65,0,19,19,0
+1000,B_deterministic_local,71,71,0,63,63,0,17,17,0
+1000,C_adaptive_reauth,71,71,0,63,63,0,17,17,0
+1000,D_store_forward,71,71,0,63,63,0,16,16,0
+1000,E_reject_disconnected,71,71,0,63,63,0,26,26,0
+1001,A_dqn,60,60,0,55,55,0,23,23,0
+1001,B_deterministic_local,52,52,0,48,48,0,17,17,0
+1001,C_adaptive_reauth,59,59,0,53,53,0,18,18,0
+1001,D_store_forward,56,56,0,50,50,0,17,17,0
+1001,E_reject_disconnected,71,71,0,63,63,0,27,27,0
+1002,A_dqn,60,60,0,52,52,0,10,10,0
+1002,B_deterministic_local,60,60,0,52,52,0,17,17,0
+1002,C_adaptive_reauth,60,60,0,54,54,0,15,15,0
+1002,D_store_forward,67,67,0,63,63,0,25,25,0
+1002,E_reject_disconnected,63,63,0,55,55,0,13,13,0

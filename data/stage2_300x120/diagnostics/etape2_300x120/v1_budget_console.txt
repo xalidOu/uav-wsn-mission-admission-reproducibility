@@ -1,0 +1,16 @@
+  [1000 A_dqn                   ] rho=4:15/75  rho=2:18/75  rho=1:19/75  rho=0:21/75
+  [1000 B_deterministic_local   ] rho=4:7/71  rho=2:9/71  rho=1:12/71  rho=0:14/71
+  [1000 C_adaptive_reauth       ] rho=4:7/71  rho=2:9/71  rho=1:12/71  rho=0:14/71
+  [1000 D_store_forward         ] rho=4:16/71  rho=2:22/71  rho=1:24/71  rho=0:27/71
+  [1000 E_reject_disconnected   ] rho=4:13/71  rho=2:15/71  rho=1:17/71  rho=0:22/71
+  [1001 A_dqn                   ] rho=4:23/60  rho=2:29/60  rho=1:34/60  rho=0:36/60
+  [1001 B_deterministic_local   ] rho=4:8/52  rho=2:12/52  rho=1:14/52  rho=0:19/52
+  [1001 C_adaptive_reauth       ] rho=4:17/59  rho=2:20/59  rho=1:23/59  rho=0:25/59
+  [1001 D_store_forward         ] rho=4:9/56  rho=2:13/56  rho=1:17/56  rho=0:21/56
+  [1001 E_reject_disconnected   ] rho=4:23/71  rho=2:26/71  rho=1:28/71  rho=0:32/71
+  [1002 A_dqn                   ] rho=4:21/60  rho=2:24/60  rho=1:27/60  rho=0:28/60
+  [1002 B_deterministic_local   ] rho=4:17/60  rho=2:21/60  rho=1:25/60  rho=0:27/60
+  [1002 C_adaptive_reauth       ] rho=4:22/60  rho=2:23/60  rho=1:26/60  rho=0:28/60
+  [1002 D_store_forward         ] rho=4:20/67  rho=2:24/67  rho=1:29/67  rho=0:33/67
+  [1002 E_reject_disconnected   ] rho=4:25/63  rho=2:29/63  rho=1:31/63  rho=0:32/63
+[v1] termine en 17 s

@@ -1,0 +1,12 @@
+  [plan A scenario 1000] 3 politiques evaluees
+  [plan B scenario 1000] 3 politiques evaluees
+  [plan C scenario 1000] 3 politiques evaluees
+  [plan A scenario 1001] 3 politiques evaluees
+  [plan B scenario 1001] 3 politiques evaluees
+  [plan C scenario 1001] 3 politiques evaluees
+  [plan A scenario 1002] 3 politiques evaluees
+  [plan B scenario 1002] 3 politiques evaluees
+  [plan C scenario 1002] 3 politiques evaluees
+
+  VERIFICATION DIAGONALE : 0 ecart(s) sur 1080 rapports x 8 colonnes
+[croisement] termine en 12 s

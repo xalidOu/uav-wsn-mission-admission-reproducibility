@@ -1,0 +1,68 @@
+OMNeT++ Discrete Event Simulation  (C) 1992-2025 Andras Varga, OpenSim Ltd.
+Version: 6.4.0, build: 260506-2cf25223fe, edition: Academic Public License -- NOT FOR COMMERCIAL USE
+See the license for distribution terms and warranty disclaimer
+
+Setting up Cmdenv...
+
+Loading NED files from .:  1
+Loading NED files from /home/opp_env/default_workspace/inet-4.7.0/src:  1262
+
+Preparing for running configuration s1001_C, run #0...
+Assigned runID=s1001_C-0-20261119-10:53:57-736
+Setting up network "FanetValidation"...
+Initializing...
+
+Running simulation...
+** Event #0   t=0   Elapsed: 2.5e-05s (0m 00s)  0% completed  (0% total)
+     Speed:     ev/sec=0   simsec/sec=0   ev/simsec=0
+     Messages:  created: 204   present: 204   in FES: 28   Memory (RSS): 109.816MiB
+** Event #31744   t=119.208073173894   Elapsed: 2.0123s (0m 02s)  5% completed  (5% total)
+     Speed:     ev/sec=15775.7   simsec/sec=59.2404   ev/simsec=266.299
+     Messages:  created: 26735   present: 199   in FES: 19   Memory (RSS): 110.449MiB
+** Event #58112   t=217.004177699704   Elapsed: 4.01799s (0m 04s)  10% completed  (10% total)
+     Speed:     ev/sec=13146.5   simsec/sec=48.7591   ev/simsec=269.622
+     Messages:  created: 48865   present: 209   in FES: 24   Memory (RSS): 110.449MiB
+** Event #87808   t=293.310310772624   Elapsed: 6.06613s (0m 06s)  13% completed  (13% total)
+     Speed:     ev/sec=14499.1   simsec/sec=37.2565   ev/simsec=389.169
+     Messages:  created: 75608   present: 201   in FES: 19   Memory (RSS): 110.449MiB
+** Event #118784   t=370.532698142562   Elapsed: 8.07441s (0m 08s)  17% completed  (17% total)
+     Speed:     ev/sec=15424.1   simsec/sec=38.4518   ev/simsec=401.127
+     Messages:  created: 103808   present: 203   in FES: 21   Memory (RSS): 110.449MiB
+** Event #171520   t=679.028786453549   Elapsed: 10.0839s (0m 10s)  32% completed  (32% total)
+     Speed:     ev/sec=26243.5   simsec/sec=153.52   ev/simsec=170.945
+     Messages:  created: 133936   present: 200   in FES: 19   Memory (RSS): 110.836MiB
+** Event #215552   t=936.411869475575   Elapsed: 12.0887s (0m 12s)  44% completed  (44% total)
+     Speed:     ev/sec=21964   simsec/sec=128.388   ev/simsec=171.076
+     Messages:  created: 159154   present: 227   in FES: 23   Memory (RSS): 110.953MiB
+** Event #260096   t=1251.005476363529   Elapsed: 14.1213s (0m 14s)  59% completed  (59% total)
+     Speed:     ev/sec=21914.1   simsec/sec=154.769   ev/simsec=141.592
+     Messages:  created: 182874   present: 201   in FES: 19   Memory (RSS): 111.07MiB
+** Event #296448   t=1455.309348376341   Elapsed: 16.1299s (0m 16s)  68% completed  (68% total)
+     Speed:     ev/sec=18098.1   simsec/sec=101.714   ev/simsec=177.931
+     Messages:  created: 206143   present: 226   in FES: 25   Memory (RSS): 111.324MiB
+** Event #333312   t=1611.004990366457   Elapsed: 18.1348s (0m 18s)  75% completed  (75% total)
+     Speed:     ev/sec=18387.1   simsec/sec=77.6581   ev/simsec=236.77
+     Messages:  created: 234058   present: 230   in FES: 27   Memory (RSS): 111.324MiB
+** Event #370432   t=1779.007203244893   Elapsed: 20.1402s (0m 20s)  83% completed  (83% total)
+     Speed:     ev/sec=18510.1   simsec/sec=83.7754   ev/simsec=220.949
+     Messages:  created: 264330   present: 206   in FES: 18   Memory (RSS): 111.324MiB
+** Event #396800   t=1865.110837238885   Elapsed: 22.1476s (0m 22s)  87% completed  (87% total)
+     Speed:     ev/sec=13135.1   simsec/sec=42.8922   ev/simsec=306.236
+     Messages:  created: 288705   present: 207   in FES: 20   Memory (RSS): 111.582MiB
+** Event #432128   t=1975.027   Elapsed: 24.1484s (0m 24s)  93% completed  (93% total)
+     Speed:     ev/sec=17657.1   simsec/sec=54.9367   ev/simsec=321.409
+     Messages:  created: 322543   present: 194   in FES: 15   Memory (RSS): 111.582MiB
+** Event #468992   t=2091.004170219984   Elapsed: 26.1558s (0m 26s)  98% completed  (98% total)
+     Speed:     ev/sec=18363.9   simsec/sec=57.7742   ev/simsec=317.856
+     Messages:  created: 358720   present: 198   in FES: 15   Memory (RSS): 111.582MiB
+** Event #477846   t=2120   Elapsed: 26.6094s (0m 26s)  100% completed  (100% total)
+     Speed:     ev/sec=19517.7   simsec/sec=63.9253   ev/simsec=305.32
+     Messages:  created: 367785   present: 194   in FES: 13   Memory (RSS): 111.582MiB
+
+<!> Simulation time limit reached -- at t=2120s, event #477846
+
+Calling finish() at end of Run #0...
+
+End.
+rc=0
+Exported 401 vectors

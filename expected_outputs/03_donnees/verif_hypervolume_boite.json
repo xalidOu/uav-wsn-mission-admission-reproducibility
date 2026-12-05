@@ -1,0 +1,45 @@
+{
+  "ideal": [
+    2531.649093841725,
+    18.152275328939652,
+    -0.7870370370370371,
+    -0.5555555555555556,
+    622499.8311723556
+  ],
+  "span": [
+    4327.949394401081,
+    9.388049568723709,
+    0.7870370370370371,
+    0.5555555555555556,
+    331301.61164773046
+  ],
+  "ref_point": [
+    1.1,
+    1.1,
+    1.1,
+    1.1,
+    1.1
+  ],
+  "n_fronts": 442,
+  "boite_campagne": {
+    "ideal": [
+      2531.649093841725,
+      18.152275328939652,
+      -0.7962962985038757,
+      -0.5555555555555556,
+      622499.8311723556
+    ],
+    "span": [
+      4327.949394401081,
+      9.388049568723709,
+      0.7962962985038757,
+      0.5555555555555556,
+      333025.91882764443
+    ],
+    "fichier": "hv_norm_box.npy"
+  },
+  "ecart_max_boite_campagne": 1.4127587988355117e-14,
+  "n_executions": 500,
+  "n_sans_front": 58,
+  "note": "ideal/span : boite reconstruite sur les fronts FINAUX seuls ; boite_campagne : boite enregistree par la campagne (fronts finaux et archives par generation), qui reproduit la valeur de chaque execution"
+}

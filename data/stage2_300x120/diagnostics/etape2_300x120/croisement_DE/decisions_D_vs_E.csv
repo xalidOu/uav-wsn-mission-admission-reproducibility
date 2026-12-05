@@ -1,0 +1,9 @@
+scenario_seed,plan,diff_collected,diff_k_eff,diff_verdict_pass,diff_rp,admission_differs,admission_differs_as_predicted,D_admits_E_refuses,E_admits_D_refuses,of_which_legit,of_which_legit_critical,of_which_spoofed,on_time_D_not_E_legit,on_time_E_not_D_legit,on_time_D_not_E_crit,on_time_E_not_D_crit
+1000,A,0,0,0,0,22,True,22,0,22,16,0,18,0,13,0
+1000,B,0,0,0,0,24,True,24,0,24,17,0,16,0,13,0
+1001,A,0,0,0,0,18,True,18,0,16,7,2,2,0,0,0
+1001,B,0,0,0,0,15,True,15,0,15,8,0,1,0,1,0
+1001,C,0,0,0,0,10,True,10,0,10,7,0,0,0,0,0
+1002,A,0,0,0,0,24,True,24,0,24,16,0,13,0,11,0
+1002,B,0,0,0,0,30,True,30,0,29,19,1,11,0,10,0
+1002,C,0,0,0,0,26,True,26,0,25,21,1,12,0,12,0

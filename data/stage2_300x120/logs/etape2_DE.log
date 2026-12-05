@@ -1,0 +1,39 @@
+{
+  "C0_own_plan_mismatches": {
+    "1000_D": 0,
+    "1000_E": 0,
+    "1001_D": 0,
+    "1001_E": 0,
+    "1002_D": 0,
+    "1002_E": 0
+  },
+  "C1_D_E_identical_except_admission": true,
+  "n_plans": 8
+}
+ scenario_seed plan  diff_collected  diff_k_eff  diff_verdict_pass  diff_rp  admission_differs  admission_differs_as_predicted  D_admits_E_refuses  E_admits_D_refuses  of_which_legit  of_which_legit_critical  of_which_spoofed  on_time_D_not_E_legit  on_time_E_not_D_legit  on_time_D_not_E_crit  on_time_E_not_D_crit
+          1000    A               0           0                  0        0                 22                            True                  22                   0              22                       16                 0                     18                      0                    13                     0
+          1000    B               0           0                  0        0                 24                            True                  24                   0              24                       17                 0                     16                      0                    13                     0
+          1001    A               0           0                  0        0                 18                            True                  18                   0              16                        7                 2                      2                      0                     0                     0
+          1001    B               0           0                  0        0                 15                            True                  15                   0              15                        8                 0                      1                      0                     1                     0
+          1001    C               0           0                  0        0                 10                            True                  10                   0              10                        7                 0                      0                      0                     0                     0
+          1002    A               0           0                  0        0                 24                            True                  24                   0              24                       16                 0                     13                      0                    11                     0
+          1002    B               0           0                  0        0                 30                            True                  30                   0              29                       19                 1                     11                      0                    10                     0
+          1002    C               0           0                  0        0                 26                            True                  26                   0              25                       21                 1                     12                      0                    12                     0
+ scenario_seed          plan_origine  politique_executante   S_crit    S_gen  n_reauth_tactical
+          1000                 A_dqn       D_store_forward 0.418605 0.240741                  0
+          1000                 A_dqn E_reject_disconnected 0.116279 0.074074                  0
+          1000 B_deterministic_local       D_store_forward 0.441860 0.212963                  0
+          1000 B_deterministic_local E_reject_disconnected 0.139535 0.064815                  0
+          1001                 A_dqn       D_store_forward 0.306122 0.212963                  0
+          1001                 A_dqn E_reject_disconnected 0.306122 0.194444                  0
+          1001 B_deterministic_local       D_store_forward 0.408163 0.222222                  0
+          1001 B_deterministic_local E_reject_disconnected 0.387755 0.212963                  0
+          1001     C_adaptive_reauth       D_store_forward 0.408163 0.240741                  0
+          1001     C_adaptive_reauth E_reject_disconnected 0.408163 0.240741                  0
+          1002                 A_dqn       D_store_forward 0.510638 0.240741                  0
+          1002                 A_dqn E_reject_disconnected 0.276596 0.120370                  0
+          1002 B_deterministic_local       D_store_forward 0.382979 0.175926                  0
+          1002 B_deterministic_local E_reject_disconnected 0.170213 0.074074                  0
+          1002     C_adaptive_reauth       D_store_forward 0.446809 0.203704                  0
+          1002     C_adaptive_reauth E_reject_disconnected 0.191489 0.092593                  0
+FIN_RC=0

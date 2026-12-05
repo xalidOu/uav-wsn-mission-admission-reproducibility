@@ -1,0 +1,37 @@
+{
+  "source_plans": "results_reopt_corrected/solutions.json",
+  "n_plans": 15,
+  "A_max_s": 900.0,
+  "regle": "relais admissible le plus proche ; departage par distance croissante puis indice de relais croissant",
+  "admissible": "vivant ET visite ET tx_time fini",
+  "inchange": [
+    "tours",
+    "hover",
+    "tau",
+    "k_reauth",
+    "politiques",
+    "scenarios",
+    "seuils"
+  ],
+  "statut_compromis_utilise": false,
+  "reentrainement": false,
+  "reoptimisation": false,
+  "sha256_code": {
+    "diag_non_collecte.py": "5973efa4deac53519bc0d5d18b441cc2f1a60bd83921991cfa832c3f8dbedb02",
+    "exp_reaffectation.py": "5a511758d234d8e70f81544252feae4b5272003b936ab8a536e8207acdad2db0",
+    "local_policies.py": "aef5c75714c992768035534dd952a3b4283dc445144ca0dcb58aef04a6868f8d",
+    "metrics_corrected.py": "1a27de44be7f2bfda3aa98b02749d0b05d928431cca35c010894ec87ea6fedcd",
+    "mission_metrics.py": "4bfdae48d6308705f8219c2b4d85e816080cf7b10850bb5b489648d29ded4406",
+    "mission_sim.py": "da8bf01e2867c6d7a48cc32d6c7c6fc60f9925f9f57142e6cfdcae1c88ca48f1",
+    "observations.py": "613372747f7a4af985a73b39e6b8bec42eca16283963f7160a0b07e361518b1a",
+    "pilot2.py": "45bd45f5d5813cf50348fa081f9f41e25e9c48af4ec8eb688c297289c7009bfd",
+    "pilot_policies.py": "e5d7ed906341d94540754595efb91d95a9b2bb3d9688291229a5fddf2057f381",
+    "policies_v2.py": "56767c00d2909406c2dace6de61915716ca8ef0d2513a5dc6442c1ca60581145",
+    "reopt_corrected.py": "20afdf101219fedb8f46126d45b8e8b3e2c6ea4b33330b128fca48c5bde0d0e4",
+    "reopt_feasibility.py": "39b1174e2a3336b60491dd841b2a0156ed84320e7431e1673510ff1f14a74580",
+    "report_traces.py": "5457bac2f4b32870e2459874ae9303badc6c499b4db50a01275d0523abc33d24",
+    "train_dqn.py": "b7fd7d1b1b55b485dc3af6b09928070508cffac4bfe3d62a5180831a33df418f",
+    "uav_wsn_moo_v3.py": "0c357051985262c2b7e241f165628db0f4aaa80f3e1c882ef7908dacc9243cad"
+  },
+  "elapsed_s": 4.222999095916748
+}

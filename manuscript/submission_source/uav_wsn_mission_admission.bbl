@@ -1,0 +1,376 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{nguyen2021uavwsn}
+M.~T. Nguyen, C.~V. Nguyen, H.~T. Do, H.~T. Hua, T.~A. Tran, A.~D. Nguyen,
+  G.~Ala, F.~Viola, {UAV}-assisted data collection in wireless sensor networks:
+  A comprehensive survey, Electronics 10~(21) (2021) 2603.
+\newblock \href {http://dx.doi.org/10.3390/electronics10212603}
+  {\path{doi:10.3390/electronics10212603}}.
+
+\bibitem{shah2003datamule}
+R.~C. Shah, S.~Roy, S.~Jain, W.~Brunette, Data {MULEs}: Modeling and analysis
+  of a three-tier architecture for sparse sensor networks, Ad Hoc Networks
+  1~(2--3) (2003) 215--233.
+\newblock \href {http://dx.doi.org/10.1016/S1570-8705(03)00003-9}
+  {\path{doi:10.1016/S1570-8705(03)00003-9}}.
+
+\bibitem{bekmezci2013fanet}
+{\.I}.~Bekmezci, O.~K. Sahingoz, {\c{S}}.~Temel, Flying ad-hoc networks
+  ({FANETs}): A survey, Ad Hoc Networks 11~(3) (2013) 1254--1270.
+\newblock \href {http://dx.doi.org/10.1016/j.adhoc.2012.12.004}
+  {\path{doi:10.1016/j.adhoc.2012.12.004}}.
+
+\bibitem{oubbati2019fanetrouting}
+O.~S. Oubbati, M.~Atiquzzaman, P.~Lorenz, M.~H. Tareque, M.~S. Hossain, Routing
+  in flying ad hoc networks: Survey, constraints, and future challenge
+  perspectives, IEEE Access 7 (2019) 81057--81105.
+\newblock \href {http://dx.doi.org/10.1109/ACCESS.2019.2923840}
+  {\path{doi:10.1109/ACCESS.2019.2923840}}.
+
+\bibitem{kerns2014gpsspoof}
+A.~J. Kerns, D.~P. Shepard, J.~A. Bhatti, T.~E. Humphreys, Unmanned aircraft
+  capture and control via {GPS} spoofing, Journal of Field Robotics 31~(4)
+  (2014) 617--636.
+\newblock \href {http://dx.doi.org/10.1002/rob.21513}
+  {\path{doi:10.1002/rob.21513}}.
+
+\bibitem{pirayesh2022jamming}
+H.~Pirayesh, H.~Zeng, Jamming attacks and anti-jamming strategies in wireless
+  networks: A comprehensive survey, IEEE Communications Surveys \& Tutorials
+  24~(2) (2022) 767--809.
+\newblock \href {http://dx.doi.org/10.1109/COMST.2022.3159185}
+  {\path{doi:10.1109/COMST.2022.3159185}}.
+
+\bibitem{tsao2022uavsec}
+K.-Y. Tsao, T.~Girdler, V.~G. Vassilakis, A survey of cyber security threats
+  and solutions for {UAV} communications and flying ad-hoc networks, Ad Hoc
+  Networks 133 (2022) 102894.
+\newblock \href {http://dx.doi.org/10.1016/j.adhoc.2022.102894}
+  {\path{doi:10.1016/j.adhoc.2022.102894}}.
+
+\bibitem{deb2014nsga3}
+K.~Deb, H.~Jain, An evolutionary many-objective optimization algorithm using
+  reference-point-based nondominated sorting approach, part {I}: Solving
+  problems with box constraints, IEEE Transactions on Evolutionary Computation
+  18~(4) (2014) 577--601.
+\newblock \href {http://dx.doi.org/10.1109/TEVC.2013.2281535}
+  {\path{doi:10.1109/TEVC.2013.2281535}}.
+
+\bibitem{hooshyar2023uavpath}
+M.~Hooshyar, Y.-M. Huang, Meta-heuristic algorithms in {UAV} path planning
+  optimization: A systematic review (2018--2022), Drones 7~(12) (2023) 687.
+\newblock \href {http://dx.doi.org/10.3390/drones7120687}
+  {\path{doi:10.3390/drones7120687}}.
+
+\bibitem{bayerlein2021harvest}
+H.~Bayerlein, M.~Theile, M.~Caccamo, D.~Gesbert, Multi-{UAV} path planning for
+  wireless data harvesting with deep reinforcement learning, IEEE Open Journal
+  of the Communications Society 2 (2021) 1171--1187.
+\newblock \href {http://dx.doi.org/10.1109/OJCOMS.2021.3081996}
+  {\path{doi:10.1109/OJCOMS.2021.3081996}}.
+
+\bibitem{bai2023rluav}
+Y.~Bai, H.~Zhao, X.~Zhang, Z.~Chang, R.~J{\"a}ntti, K.~Yang, Toward autonomous
+  multi-{UAV} wireless network: A survey of reinforcement learning-based
+  approaches, IEEE Communications Surveys \& Tutorials 25~(4) (2023)
+  3038--3067.
+\newblock \href {http://dx.doi.org/10.1109/COMST.2023.3323344}
+  {\path{doi:10.1109/COMST.2023.3323344}}.
+
+\bibitem{khoufi2021pdptw}
+I.~Khoufi, A.~Laouiti, C.~Adjih, M.~Hadded, {UAVs} trajectory optimization for
+  data pick up and delivery with time window, Drones 5~(2) (2021) 27.
+\newblock \href {http://dx.doi.org/10.3390/drones5020027}
+  {\path{doi:10.3390/drones5020027}}.
+
+\bibitem{wang2023resilient}
+X.~Wang, M.~C. Gursoy, Resilient path planning for {UAVs} in data collection
+  under adversarial attacks, IEEE Transactions on Information Forensics and
+  Security 18 (2023) 2766--2779.
+\newblock \href {http://dx.doi.org/10.1109/TIFS.2023.3266699}
+  {\path{doi:10.1109/TIFS.2023.3266699}}.
+
+\bibitem{yang2026jamming}
+G.~Yang, S.~Li, S.~Ma, Y.~Meng, Joint data freshness and throughput
+  optimization in {UAV}-aided data collection networks under jamming attacks,
+  Journal on Advances in Signal Processing 2026 (2026) 36.
+\newblock \href {http://dx.doi.org/10.1186/s13634-026-01303-5}
+  {\path{doi:10.1186/s13634-026-01303-5}}.
+
+\bibitem{huang2021uute}
+M.~Huang, A.~Liu, N.~N. Xiong, J.~Wu, A {UAV}-assisted ubiquitous trust
+  communication system in {5G} and beyond networks, IEEE Journal on Selected
+  Areas in Communications 39~(11) (2021) 3444--3458.
+\newblock \href {http://dx.doi.org/10.1109/JSAC.2021.3088675}
+  {\path{doi:10.1109/JSAC.2021.3088675}}.
+
+\bibitem{ye2005sef}
+F.~Ye, H.~Luo, S.~Lu, L.~Zhang, Statistical en-route filtering of injected
+  false data in sensor networks, IEEE Journal on Selected Areas in
+  Communications 23~(4) (2005) 839--850.
+\newblock \href {http://dx.doi.org/10.1109/JSAC.2005.843561}
+  {\path{doi:10.1109/JSAC.2005.843561}}.
+
+\bibitem{zhu2007iha}
+S.~Zhu, S.~Setia, S.~Jajodia, P.~Ning, Interleaved hop-by-hop authentication
+  against false data injection attacks in sensor networks, ACM Transactions on
+  Sensor Networks 3~(3) (2007) 14.
+\newblock \href {http://dx.doi.org/10.1145/1267060.1267062}
+  {\path{doi:10.1145/1267060.1267062}}.
+
+\bibitem{lopezvillegas2026emergency}
+I.~L{\'o}pez-Villegas, E.~A. Mart{\'i}nez-Rios, J.~Izquierdo-Reyes,
+  R.~Bustamante-Bello, F.~Falcone, A systematic literature review of emergency
+  communications assisted by unnamed aerial vehicles, Ad Hoc Networks 182
+  (2026) 104063, title reproduced as published.
+\newblock \href {http://dx.doi.org/10.1016/j.adhoc.2025.104063}
+  {\path{doi:10.1016/j.adhoc.2025.104063}}.
+
+\bibitem{xing2008rendezvous}
+G.~Xing, T.~Wang, Z.~Xie, W.~Jia, Rendezvous planning in wireless sensor
+  networks with mobile elements, IEEE Transactions on Mobile Computing 7~(12)
+  (2008) 1430--1443.
+\newblock \href {http://dx.doi.org/10.1109/TMC.2008.58}
+  {\path{doi:10.1109/TMC.2008.58}}.
+
+\bibitem{samir2020deadline}
+M.~Samir, S.~Sharafeddine, C.~M. Assi, T.~M. Nguyen, A.~Ghrayeb, {UAV}
+  trajectory planning for data collection from time-constrained {IoT} devices,
+  IEEE Transactions on Wireless Communications 19~(1) (2020) 34--46.
+\newblock \href {http://dx.doi.org/10.1109/TWC.2019.2940447}
+  {\path{doi:10.1109/TWC.2019.2940447}}.
+
+\bibitem{liu2018aoi}
+J.~Liu, X.~Wang, B.~Bai, H.~Dai, Age-optimal trajectory planning for
+  {UAV}-assisted data collection, in: IEEE INFOCOM 2018 -- IEEE Conference on
+  Computer Communications Workshops (INFOCOM WKSHPS), 2018, pp. 553--558.
+\newblock \href {http://dx.doi.org/10.1109/INFCOMW.2018.8406973}
+  {\path{doi:10.1109/INFCOMW.2018.8406973}}.
+
+\bibitem{spyropoulos2005spray}
+T.~Spyropoulos, K.~Psounis, C.~S. Raghavendra, Spray and wait: An efficient
+  routing scheme for intermittently connected mobile networks, in: Proceedings
+  of the 2005 ACM SIGCOMM Workshop on Delay-Tolerant Networking (WDTN), 2005,
+  pp. 252--259.
+\newblock \href {http://dx.doi.org/10.1145/1080139.1080143}
+  {\path{doi:10.1145/1080139.1080143}}.
+
+\bibitem{arafat2018ladtr}
+M.~Y. Arafat, S.~Moh, Location-aided delay tolerant routing protocol in {UAV}
+  networks for post-disaster operation, IEEE Access 6 (2018) 59891--59906.
+\newblock \href {http://dx.doi.org/10.1109/ACCESS.2018.2875739}
+  {\path{doi:10.1109/ACCESS.2018.2875739}}.
+
+\bibitem{hussain2024uavnet}
+A.~Hussain, S.~Li, T.~Hussain, X.~Lin, F.~Ali, A.~A. AlZubi, Computing
+  challenges of {UAV} networks: A comprehensive survey, Computers, Materials \&
+  Continua 81~(2) (2024) 1999--2051.
+\newblock \href {http://dx.doi.org/10.32604/cmc.2024.056183}
+  {\path{doi:10.32604/cmc.2024.056183}}.
+
+\bibitem{aloqaily2025uavcomm}
+M.~Aloqaily, O.~Bouachir, I.~{Al Ridhawi}, {UAV}-supported communication:
+  Current and prospective solutions, Vehicular Communications 54 (2025) 100923.
+\newblock \href {http://dx.doi.org/10.1016/j.vehcom.2025.100923}
+  {\path{doi:10.1016/j.vehcom.2025.100923}}.
+
+\bibitem{chen2014dtntrust}
+I.-R. Chen, F.~Bao, M.~Chang, J.-H. Cho, Dynamic trust management for delay
+  tolerant networks and its application to secure routing, IEEE Transactions on
+  Parallel and Distributed Systems 25~(5) (2014) 1200--1210.
+\newblock \href {http://dx.doi.org/10.1109/TPDS.2013.116}
+  {\path{doi:10.1109/TPDS.2013.116}}.
+
+\bibitem{li2019ctaea}
+K.~Li, R.~Chen, G.~Fu, X.~Yao, Two-archive evolutionary algorithm for
+  constrained multiobjective optimization, IEEE Transactions on Evolutionary
+  Computation 23~(2) (2019) 303--315.
+\newblock \href {http://dx.doi.org/10.1109/TEVC.2018.2855411}
+  {\path{doi:10.1109/TEVC.2018.2855411}}.
+
+\bibitem{zhu2026airspace}
+Y.~Zhu, X.~Sun, T.~Hou, Multi-objective optimization model for dynamic airspace
+  allocation of urban drones in medical emergency delivery, Frontiers in Public
+  Health 13 (2026) 1727647.
+\newblock \href {http://dx.doi.org/10.3389/fpubh.2025.1727647}
+  {\path{doi:10.3389/fpubh.2025.1727647}}.
+
+\bibitem{potvin1996tspga}
+J.-Y. Potvin, Genetic algorithms for the traveling salesman problem, Annals of
+  Operations Research 63~(3) (1996) 337--370.
+\newblock \href {http://dx.doi.org/10.1007/BF02125403}
+  {\path{doi:10.1007/BF02125403}}.
+
+\bibitem{salcedosanz2009repair}
+S.~Salcedo-Sanz, A survey of repair methods used as constraint handling
+  techniques in evolutionary algorithms, Computer Science Review 3~(3) (2009)
+  175--192.
+\newblock \href {http://dx.doi.org/10.1016/j.cosrev.2009.07.001}
+  {\path{doi:10.1016/j.cosrev.2009.07.001}}.
+
+\bibitem{zitzler2003assessment}
+E.~Zitzler, L.~Thiele, M.~Laumanns, C.~M. Fonseca, V.~{Grunert da Fonseca},
+  Performance assessment of multiobjective optimizers: An analysis and review,
+  IEEE Transactions on Evolutionary Computation 7~(2) (2003) 117--132.
+\newblock \href {http://dx.doi.org/10.1109/TEVC.2003.810758}
+  {\path{doi:10.1109/TEVC.2003.810758}}.
+
+\bibitem{ishibuchi2018hvref}
+H.~Ishibuchi, R.~Imada, Y.~Setoguchi, Y.~Nojima, How to specify a reference
+  point in hypervolume calculation for fair performance comparison,
+  Evolutionary Computation 26~(3) (2018) 411--440.
+\newblock \href {http://dx.doi.org/10.1162/evco_a_00226}
+  {\path{doi:10.1162/evco_a_00226}}.
+
+\bibitem{sasi2024iotattacks}
+T.~Sasi, A.~H. Lashkari, R.~Lu, P.~Xiong, S.~Iqbal, A comprehensive survey on
+  {IoT} attacks: Taxonomy, detection mechanisms and challenges, Journal of
+  Information and Intelligence 2~(6) (2024) 455--513.
+\newblock \href {http://dx.doi.org/10.1016/j.jiixd.2023.12.001}
+  {\path{doi:10.1016/j.jiixd.2023.12.001}}.
+
+\bibitem{chen2010rssattack}
+Y.~Chen, J.~Yang, W.~Trappe, R.~P. Martin, Detecting and localizing
+  identity-based attacks in wireless and sensor networks, IEEE Transactions on
+  Vehicular Technology 59~(5) (2010) 2418--2434.
+\newblock \href {http://dx.doi.org/10.1109/TVT.2010.2044904}
+  {\path{doi:10.1109/TVT.2010.2044904}}.
+
+\bibitem{xiao2008phyauth}
+L.~Xiao, L.~J. Greenstein, N.~B. Mandayam, W.~Trappe, Using the physical layer
+  for wireless authentication in time-variant channels, IEEE Transactions on
+  Wireless Communications 7~(7) (2008) 2571--2579.
+\newblock \href {http://dx.doi.org/10.1109/TWC.2008.070194}
+  {\path{doi:10.1109/TWC.2008.070194}}.
+
+\bibitem{newsome2004sybil}
+J.~Newsome, E.~Shi, D.~Song, A.~Perrig, The {Sybil} attack in sensor networks:
+  Analysis \& defenses, in: Proceedings of the 3rd International Symposium on
+  Information Processing in Sensor Networks (IPSN), 2004, pp. 259--268.
+\newblock \href {http://dx.doi.org/10.1145/984622.984660}
+  {\path{doi:10.1145/984622.984660}}.
+
+\bibitem{xiao2016rlspoof}
+L.~Xiao, Y.~Li, G.~Han, G.~Liu, W.~Zhuang, {PHY}-layer spoofing detection with
+  reinforcement learning in wireless networks, IEEE Transactions on Vehicular
+  Technology 65~(12) (2016) 10037--10047.
+\newblock \href {http://dx.doi.org/10.1109/TVT.2016.2524258}
+  {\path{doi:10.1109/TVT.2016.2524258}}.
+
+\bibitem{perrig2002spins}
+A.~Perrig, R.~Szewczyk, J.~D. Tygar, V.~Wen, D.~E. Culler, {SPINS}: Security
+  protocols for sensor networks, Wireless Networks 8~(5) (2002) 521--534.
+\newblock \href {http://dx.doi.org/10.1023/A:1016598314198}
+  {\path{doi:10.1023/A:1016598314198}}.
+
+\bibitem{govindan2012trust}
+K.~Govindan, P.~Mohapatra, Trust computations and trust dynamics in mobile
+  adhoc networks: A survey, IEEE Communications Surveys \& Tutorials 14~(2)
+  (2012) 279--298.
+\newblock \href {http://dx.doi.org/10.1109/SURV.2011.042711.00083}
+  {\path{doi:10.1109/SURV.2011.042711.00083}}.
+
+\bibitem{hafeez2023blockchain}
+S.~Hafeez, A.~R. Khan, M.~M. Al-Quraan, L.~Mohjazi, A.~Zoha, M.~A. Imran,
+  Y.~Sun, Blockchain-assisted {UAV} communication systems: A comprehensive
+  survey, IEEE Open Journal of Vehicular Technology 4 (2023) 558--580.
+\newblock \href {http://dx.doi.org/10.1109/OJVT.2023.3295208}
+  {\path{doi:10.1109/OJVT.2023.3295208}}.
+
+\bibitem{ramu2026por}
+K.~Ramu, M.~Karthiga, R.~Santhoshkumar, K.~V. Shahnaz, N.~{Krishna Kumar},
+  P.~Krishna, S.~Qamar, H.~Elshafie, Transforming urban resilience with
+  energy-efficient {IoT}-enabled blockchain systems for disaster mitigation and
+  recovery, Ain Shams Engineering Journal 17~(6) (2026) 104114.
+\newblock \href {http://dx.doi.org/10.1016/j.asej.2026.104114}
+  {\path{doi:10.1016/j.asej.2026.104114}}.
+
+\bibitem{mnih2015dqn}
+V.~Mnih, K.~Kavukcuoglu, D.~Silver, A.~A. Rusu, J.~Veness, M.~G. Bellemare,
+  A.~Graves, M.~Riedmiller, A.~K. Fidjeland, G.~Ostrovski, S.~Petersen,
+  C.~Beattie, A.~Sadik, I.~Antonoglou, H.~King, D.~Kumaran, D.~Wierstra,
+  S.~Legg, D.~Hassabis, Human-level control through deep reinforcement
+  learning, Nature 518~(7540) (2015) 529--533.
+\newblock \href {http://dx.doi.org/10.1038/nature14236}
+  {\path{doi:10.1038/nature14236}}.
+
+\bibitem{lowe2017maddpg}
+R.~Lowe, Y.~Wu, A.~Tamar, J.~Harb, P.~Abbeel, I.~Mordatch,
+  \href{https://proceedings.neurips.cc/paper/2017/hash/68a9750337a418a86fe06c1991a1d64c-Abstract.html}{Multi-agent
+  actor-critic for mixed cooperative-competitive environments}, in: I.~Guyon,
+  U.~Von~Luxburg, S.~Bengio, H.~Wallach, R.~Fergus, S.~Vishwanathan, R.~Garnett
+  (Eds.), Advances in Neural Information Processing Systems 30 (NIPS 2017),
+  Curran Associates, Inc., 2017.
+\newline\urlprefix\url{https://proceedings.neurips.cc/paper/2017/hash/68a9750337a418a86fe06c1991a1d64c-Abstract.html}
+
+\bibitem{zhao2022offload}
+N.~Zhao, Z.~Ye, Y.~Pei, Y.-C. Liang, D.~Niyato, Multi-agent deep reinforcement
+  learning for task offloading in {UAV}-assisted mobile edge computing, IEEE
+  Transactions on Wireless Communications 21~(9) (2022) 6949--6960.
+\newblock \href {http://dx.doi.org/10.1109/TWC.2022.3153316}
+  {\path{doi:10.1109/TWC.2022.3153316}}.
+
+\bibitem{junejo2026agentic}
+A.~A. Junejo, Z.~Gul, Q.~U.~A. Mastoi, A.~A. Memon, A.~Jamil, A.~Lakhan,
+  \href{https://vfast.org/journals/index.php/VTSE/article/view/2292}{A novel
+  agentic {AI} and {DQN} approaches for unmanned drone route combinatorial
+  optimisation in distributed edge cloud networks}, VFAST Transactions on
+  Software Engineering 14~(1) (2026) 137--152.
+\newline\urlprefix\url{https://vfast.org/journals/index.php/VTSE/article/view/2292}
+
+\bibitem{sapkota2025agenticuav}
+R.~Sapkota, K.~I. Roumeliotis, M.~Karkee, {UAVs} meet agentic {AI}: A
+  multidomain survey of autonomous aerial intelligence and agentic {UAVs},
+  arXiv preprint arXiv:2506.08045 (2025).
+\newblock \href {http://arxiv.org/abs/2506.08045} {\path{arXiv:2506.08045}}.
+
+\bibitem{arrieta2020xai}
+A.~{Barredo Arrieta}, N.~D{\'i}az-Rodr{\'i}guez, J.~{Del Ser}, A.~Bennetot,
+  S.~Tabik, A.~Barbado, S.~Garcia, S.~Gil-Lopez, D.~Molina, R.~Benjamins,
+  R.~Chatila, F.~Herrera, Explainable artificial intelligence ({XAI}):
+  Concepts, taxonomies, opportunities and challenges toward responsible {AI},
+  Information Fusion 58 (2020) 82--115.
+\newblock \href {http://dx.doi.org/10.1016/j.inffus.2019.12.012}
+  {\path{doi:10.1016/j.inffus.2019.12.012}}.
+
+\bibitem{albahri2024trustworthy}
+A.~S. Albahri, Y.~L. Khaleel, M.~A. Habeeb, R.~D. Ismael, Q.~A. Hameed,
+  M.~Deveci, R.~Z. Homod, O.~S. Albahri, A.~H. Alamoodi, L.~Alzubaidi, A
+  systematic review of trustworthy artificial intelligence applications in
+  natural disasters, Computers and Electrical Engineering 118 (2024) 109409.
+\newblock \href {http://dx.doi.org/10.1016/j.compeleceng.2024.109409}
+  {\path{doi:10.1016/j.compeleceng.2024.109409}}.
+
+\bibitem{alhourani2014lap}
+A.~Al-Hourani, S.~Kandeepan, S.~Lardner, Optimal {LAP} altitude for maximum
+  coverage, IEEE Wireless Communications Letters 3~(6) (2014) 569--572.
+\newblock \href {http://dx.doi.org/10.1109/LWC.2014.2342736}
+  {\path{doi:10.1109/LWC.2014.2342736}}.
+
+\bibitem{khawaja2019a2g}
+W.~Khawaja, I.~Guvenc, D.~W. Matolak, U.-C. Fiebig, N.~Schneckenburger, A
+  survey of air-to-ground propagation channel modeling for unmanned aerial
+  vehicles, IEEE Communications Surveys \& Tutorials 21~(3) (2019) 2361--2391.
+\newblock \href {http://dx.doi.org/10.1109/COMST.2019.2915069}
+  {\path{doi:10.1109/COMST.2019.2915069}}.
+
+\bibitem{zeng2019rotary}
+Y.~Zeng, J.~Xu, R.~Zhang, Energy minimization for wireless communication with
+  rotary-wing {UAV}, IEEE Transactions on Wireless Communications 18~(4) (2019)
+  2329--2345.
+\newblock \href {http://dx.doi.org/10.1109/TWC.2019.2902559}
+  {\path{doi:10.1109/TWC.2019.2902559}}.
+
+\bibitem{deb2002nsga2}
+K.~Deb, A.~Pratap, S.~Agarwal, T.~Meyarivan, A fast and elitist multiobjective
+  genetic algorithm: {NSGA-II}, IEEE Transactions on Evolutionary Computation
+  6~(2) (2002) 182--197.
+\newblock \href {http://dx.doi.org/10.1109/4235.996017}
+  {\path{doi:10.1109/4235.996017}}.
+
+\end{thebibliography}

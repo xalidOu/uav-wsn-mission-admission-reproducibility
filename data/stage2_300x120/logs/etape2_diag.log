@@ -1,0 +1,19 @@
+{
+  "R1_diagonal_trace_mismatches": 0,
+  "R1_diagonal_reports_checked": 1080,
+  "R1_scores_reproduced": "9/9",
+  "R2_counts_consistent": "30/30",
+  "R3_LC_without_any_usable_link": 0,
+  "R3_LC_nc_no_usable_link_total": 168,
+  "R3_of_which_had_usable_alternative": 168
+}
+ scenario_seed                  plan  S_crit_replay  S_crit_run  S_gen_replay  S_gen_run   ok
+          1000                 A_dqn       0.418605    0.418605      0.231481   0.231481 True
+          1000 B_deterministic_local       0.465116    0.465116      0.222222   0.222222 True
+          1000     C_adaptive_reauth       0.465116    0.465116      0.222222   0.222222 True
+          1001                 A_dqn       0.306122    0.306122      0.194444   0.194444 True
+          1001 B_deterministic_local       0.408163    0.408163      0.222222   0.222222 True
+          1001     C_adaptive_reauth       0.428571    0.428571      0.231481   0.231481 True
+          1002                 A_dqn       0.510638    0.510638      0.240741   0.240741 True
+          1002 B_deterministic_local       0.382979    0.382979      0.166667   0.166667 True
+          1002     C_adaptive_reauth       0.446809    0.446809      0.203704   0.203704 True

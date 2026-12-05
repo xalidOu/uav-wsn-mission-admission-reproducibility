@@ -1,0 +1,76 @@
+\textit{Scenario and fleet} & & \\
+\quad Area & 10\,\texttimes\,10 & \si{\kilo\metre} \\
+\quad Surviving sensors $N$ & 120 & --- \\
+\quad Rendezvous points $M$ & 30 & --- \\
+\quad Fleet size $K$ & 4 & --- \\
+\quad RPs destroyed by quake & 20\,\si{\percent} & --- \\
+\quad Severe-damage radius & 3 & \si{\kilo\metre} \\
+\quad UAV altitude $h_\mathrm{u}$ & 120 & \si{\metre} \\
+\quad Cruise speed $v$ & 15 & \si{\metre\per\second} \\
+\quad Forward-flight power $P_\mathrm{f}$ & 110 & \si{\watt} \\
+\quad Hover power $P_\mathrm{h}$ & 168 & \si{\watt} \\
+\quad Battery budget $E_{\max}$ & 250 & \si{\kilo\joule} \\
+\addlinespace
+\textit{Air-to-ground channel} & & \\
+\quad Carrier $f_c$ & 2.4 & \si{\giga\hertz} \\
+\quad Bandwidth $B$ & 1 & \si{\mega\hertz} \\
+\quad Sensor TX power $P_\mathrm{t}$ & 0 & \si{\dBm} \\
+\quad Noise figure $F$ & 6 & \si{\deci\bel} \\
+\quad LoS constants $a,b$ & 9.61,\ 0.16 & --- \\
+\quad Excess loss $\eta_\mathrm{LoS}$ & 1 & \si{\deci\bel} \\
+\quad Excess loss $\eta_\mathrm{NLoS}$ & 20 & \si{\deci\bel} \\
+\quad Minimum usable rate & 5 & \si{\kilo\bit\per\second} \\
+\quad Report size $S$ & 200 & \si{\kilo\bit} \\
+\quad Presence budget $h_m$, Stage 1 / Stage 2 & 0--60 / 0--90 & \si{\second} \\
+\addlinespace
+\textit{FANET} & & \\
+\quad UAV TX power & 20 & \si{\dBm} \\
+\quad Receiver sensitivity & -90 & \si{\dBm} \\
+\quad Resulting range $R_\mathrm{F}$ & 3.15 & \si{\kilo\metre} \\
+\quad Per-hop delay $t_\mathrm{hop}$ & 10 & \si{\milli\second} \\
+\addlinespace
+\textit{Threat and detection} & & \\
+\quad Spoofing intensity & 10\,\si{\percent} & --- \\
+\quad Jamming density & 15\,\si{\percent} & --- \\
+\quad Adversary nodes & 5 & --- \\
+\quad Jammer excess $\Delta_\mathrm{J}$ & 15 & \si{\deci\bel} \\
+\quad IDS noise gain when jammed & 1.6 & --- \\
+\quad Separation $\delta_i$ & 1.4--3.2 & $z$ \\
+\quad Threshold range $\tau_m$ & 0.4--3.4 & $z$ \\
+\quad Re-auth budget $b_m$ & 0--4 & rounds \\
+\quad Re-auth delay $t_\mathrm{auth}$ & 0.35 & \si{\second} \\
+\quad RP trust ratio $\rho$ & 0.5 & --- \\
+\quad PoR quorum $q$ & 2/3 & --- \\
+\addlinespace
+\textit{Objectives, constraints, costs} & & \\
+\quad AoI deadline $A_{\max}$ & 900 & \si{\second} \\
+\quad Tolerated lateness & 30\,\si{\percent} & --- \\
+\quad Critical-service threshold, Stage 2 & 0.70 & --- \\
+\quad UAV rental $c_\mathrm{h}$ & 40 & \$/\si{\hour} \\
+\quad Edge compute $c_\mathrm{e}$ & $10^{-4}$ & \$/pkt \\
+\quad Handshake $c_\mathrm{a}$ & $5\times10^{-5}$ & \$ \\
+\addlinespace
+\textit{Optimiser, Stage 1} & & \\
+\quad Algorithm, Stage 1 & enhanced NSGA-III & --- \\
+\quad Population & 120 & --- \\
+\quad Generations & 300 & --- \\
+\quad Reference directions & 70 (das-dennis, $p{=}4$) & --- \\
+\quad Crossover probability & 0.9 & --- \\
+\quad Mutation rate per gene & 0.05 & --- \\
+\quad Monte-Carlo seeds & 50 & --- \\
+\quad Hold-out attack draws & 20 & --- \\
+\addlinespace
+\textit{Optimiser, Stage 2} & & \\
+\quad Algorithm, Stage 2 & NSGA-II, default operators & --- \\
+\quad Generations $\times$ population, Stage 2 & $300\times120$; $40\times80$ & --- \\
+\quad Scenario seeds, Stage 2 & 1000--1002 & --- \\
+\addlinespace
+\textit{Learned local policy (DQN)} & & \\
+\quad Layer sizes (tanh), Stage 1 / Stage 2 & 6--32--32--4 / 7--32--32--4 & --- \\
+\quad Actions used, Stage 1 / Stage 2 & 4 / 3 & --- \\
+\quad Training episodes, Stage 1 / Stage 2 & 600 / 500 & --- \\
+\quad Replay buffer / batch & 4096 / 64 & --- \\
+\quad Target sync & 50 & updates \\
+\quad Discount $\gamma$ / lr & 0.9 / $2\times10^{-3}$ & --- \\
+\quad $\varepsilon$ schedule & 1.0 $\to$ 0.05 & --- \\
+\bottomrule%
