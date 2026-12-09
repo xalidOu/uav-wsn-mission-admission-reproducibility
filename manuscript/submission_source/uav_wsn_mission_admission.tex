@@ -268,18 +268,18 @@ architecture of Shah et al.~\cite{shah2003datamule} established the
 three-tier framing of sensors, mobile mules and access points. With mules
 that move as random walks, it models and simulates the data success rate,
 the latency and the buffer sizes required; the mules' movement is not
-planned, and no optimisation problem is solved. Xing et
-al.~\cite{xing2008rendezvous} let a subset of nodes act as rendezvous points
-that buffer data until a mobile element arrives, and choose these points to
-balance network energy saving against data-collection delay in applications
-with temporal constraints.
+planned, and no optimisation problem is solved. In Xing et
+al.~\cite{xing2008rendezvous}, some nodes are chosen as rendezvous points:
+they store the data of their sources until a mobile element collects it, and
+the choice of these points trades the energy saved in the network against
+collection delay, for sensing applications with time constraints.
 
 More recent work makes time an explicit constraint or objective. Samir et
-al.~\cite{samir2020deadline} give each IoT device its own upload deadline and
-jointly optimise the trajectory of one UAV and the radio resource allocation
-to maximise the number of devices served, with a branch, reduce and bound
-algorithm for small instances and successive convex approximation for larger
-ones. Liu et al.~\cite{liu2018aoi} measure freshness instead: one UAV visits
+al.~\cite{samir2020deadline} assign an upload deadline to each IoT device and
+choose the path of a single UAV together with the allocation of radio
+resources, so as to serve as many devices as possible before their
+deadlines; small instances are solved with a branch, reduce and bound
+algorithm and larger ones by successive convex approximation. Liu et al.~\cite{liu2018aoi} measure freshness instead: one UAV visits
 every sensor once and returns to the data centre, the age of each reading is
 set by upload and flight times, and minimising the maximum or the average
 age reduces to a shortest Hamiltonian path, found by dynamic programming or a
@@ -359,11 +359,11 @@ Gursoy~\cite{wang2023resilient} let a UAV collect from distributed IoT nodes
 under mission-completion deadline, collision-avoidance and kinematic
 constraints while a ground or aerial jammer attacks the links to the nodes;
 the trajectory is learned with a dueling double deep Q-network. Yang et
-al.~\cite{yang2026jamming} model a single UAV-to-base-station link as a
-Stackelberg game in which the jammer chooses its jamming power and the UAV
-its transmit power, and trade a computation-coupled age of information
-against throughput; the game is solved by backward induction with a
-golden-section search. In both, the adversary degrades the link; the
+al.~\cite{yang2026jamming} treat a single UAV-to-base-station link as a
+Stackelberg game: the jammer, as leader, sets its power and the UAV, as
+follower, adapts its own. The utilities trade a computation-coupled age of
+information against throughput, and the equilibrium is computed by backward
+induction with a golden-section search. In both, the adversary degrades the link; the
 identity of the data's originator is not in question, and the UAV does not
 decide whether to accept the data it collects.
 
@@ -609,13 +609,13 @@ node at \SI{2}{\kilo\metre} consumes \SI{7.6}{\second} of the budget against
 information against energy and against the age of information of every RP
 later in the route, a coupling that a binary range test cannot express.
 
-Two activities and only two increment $\theta_m$: the strategic rounds fixed
+Only two activities increment $\theta_m$: the strategic rounds fixed
 by the gene $b_m$, and the tactical rounds a local policy may request, each
 costing $t_{\mathrm{auth}} = \SI{0.35}{\second}$. Admission has no
-time cost of its own. It is a decision taken on evidence already paid for,
-and the asymmetry matters for reading our results: a policy cannot buy
-admission with time, only with the authentication credit it chose to spend
-earlier.
+time cost of its own: it is decided on evidence already paid for. A policy
+therefore cannot buy admission with time, only with the authentication
+credit it chose to spend earlier, and the results below should be read with
+this asymmetry in mind.
 
 The presence budget is shared in this sense only in the Stage-2 model. In
 Stage~1, $h_m$ bounds the transmission slots alone ($\theta_m \equiv 0$ in
@@ -648,8 +648,8 @@ the moment of collection. Fleet connectivity is the share of sampled instants
 at which a UAV has a path to the base, averaged over the UAVs; the instants
 are the collection instants and a regular grid over the mission. Over the
 \num{500} Stage-1 runs, fleet connectivity averages $0.361$ and the number of
-disconnected RPs averages $20.0$ with a range of \num{14} to \num{24}, which
-is why the regime matters.
+disconnected RPs averages $20.0$ with a range of \num{14} to \num{24}: most
+working RPs are served while their drone has no path to the base.
 
 \subsubsection{Packet-level check of the reachability abstraction}
 \label{sec:model-packet}
@@ -887,8 +887,8 @@ each sensor whose turn has come, among three effective actions. The contract
 is worth stating exactly, because one action is easily misread:
 
 \begin{itemize}[leftmargin=*]
-\item \textsc{stay}: \emph{abandons} the transmission. It is terminal, and
-      the report is lost. It is not a wait.
+\item \textsc{stay}: \emph{abandons} the transmission. It is terminal and
+      the report is lost; despite its name, it does not mean waiting.
 \item \textsc{transmit}: submits the report to the detector and then to
       the admission rule. Terminal.
 \item \textsc{reauth}: spends one authentication round, charges
@@ -1163,8 +1163,7 @@ collect \SI{54.6}{\percent} against \SI{10.1}{\percent}, a factor of
 optimistic by \num{11.4} points, but the separation survives (paired
 Wilcoxon, Holm-adjusted $p = 2.6\times10^{-11}$, $n = 39$). The
 admissible-run rate rises from \num{0.80} to
-\num{0.94}: the operators do not merely find better plans, they find
-admissible ones more reliably.
+\num{0.94}, so the operators also find admissible plans more reliably.
 
 \begin{table}[t]
 \centering
@@ -1267,8 +1266,8 @@ implementation}. We do not claim that any is necessary in an absolute sense:
 a significant degradation on removal does not rule out an alternative
 architecture reaching the same result without that component.
 
-Two ablations each collapse surveillance accuracy, and on the axis that
-matters operationally. Removing the local policy layer while the trust genes
+Two ablations each collapse surveillance accuracy, the axis of direct
+operational use. Removing the local policy layer while the trust genes
 stay active takes accuracy from $0.660$ to $0.144$; freezing the trust genes
 while the layer stays active takes it to $0.177$. The proximate mechanism in
 the model is admission: a drone with no multi-hop path to base cannot have
@@ -1903,8 +1902,8 @@ critical-service score obtained by A, B or C.
 %% ------------------------------------------------------------------
 \subsection{What it does not support}
 
-Several readings are available from these numbers and are not warranted by
-them, and we name them rather than leave them to inference.
+These numbers invite several readings that they do not support; we list
+them below.
 
 The learned policy's authentication profile is an observation on eight plans
 and three scenarios. It demonstrates no energy saving: energy is
@@ -2082,8 +2081,9 @@ right reaches the best critical-service score obtained by the learned policy
 or the rules.
 
 Within these plans, then, service is lost mainly in the plan, through the
-assignment of sensors to relays, and the local decision that matters most is
-whether a disconnected drone may admit a report.
+assignment of sensors to relays, and among the local decisions tested, the
+one with the largest measured effect is whether a disconnected drone may
+admit a report.
 
 Two directions follow. The immediate scaling question is fleet size: our
 sensitivity analysis covers $K \leq 8$, at which point the partitioning gene
@@ -2141,13 +2141,13 @@ checked against it (\ref{app:hyper}).
 \section*{CRediT authorship contribution statement}
 Khalid Oubaha: Conceptualization, Methodology, Software,
 Validation, Formal analysis, Investigation, Data curation,
-Writing -- original draft, Visualization.
+Writing (original draft), Visualization.
 Jalal Laassiri: Supervision, Conceptualization,
-Writing -- review \& editing.
+Writing (review and editing).
 Abdeslam Jakimi: Methodology, Formal analysis,
-Writing -- review \& editing.
+Writing (review and editing).
 Rachid Saadane: Supervision, Resources,
-Writing -- review \& editing.
+Writing (review and editing).
 
 \section*{Declaration of competing interest}
 The authors declare that they have no known competing financial interests or
@@ -2308,7 +2308,7 @@ contrast, giving $\alpha = 0.05/6 = 0.0083$ (Table~\ref{tab:campagne}). It is
 (Table~\ref{tab:ablations}). The union of the two families contains \num{64}
 tests, not sixteen. The split is by question, not by convenience: family A
 asks whether the method improves on the state of the art, family B whether
-each component matters within the method, and family B is defined only once
+each component contributes within the method, and family B is defined only once
 family A has established a method worth ablating. A global correction over
 all \num{64} tests, $\alpha = 7.8\times10^{-4}$, would be \emph{more
 conservative rather than wrong}; our three key ablation results survive it,

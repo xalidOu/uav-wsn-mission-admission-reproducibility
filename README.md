@@ -238,7 +238,7 @@ Short trial (tested): `bash run_plan.sh s1000_A 60s fanet_validation_300x120`.
 ## What was tested, and how
 
 The package was tested each time from a copy extracted into a new, empty
-folder outside the authors' project: Path A on 5 December 2026 (this
+folder outside the authors' project: Path A on 9 December 2026 (this
 version), Path B on 19 November 2026 (the simulation code and data have not
 changed since).
 
