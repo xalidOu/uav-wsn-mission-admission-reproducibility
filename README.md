@@ -10,8 +10,14 @@ tables and figures, and rerun its simulations.
 > **Licences**: code under MIT (`LICENSE`); data and documentation under
 > CC BY 4.0 (`LICENSE-DATA`); manuscript © the authors (`LICENSES.md`).
 >
-> **Archive**: <https://doi.org/10.5281/zenodo.24868715> (version v1.0);
+> **Archive**: <https://doi.org/10.5281/zenodo.24868714> (concept DOI: it
+> resolves to the latest version; this is version v1.0.1);
 > source repository: <https://github.com/xalidOu/uav-wsn-mission-admission-reproducibility>.
+>
+> **Version v1.0.1** (9 December 2026) changes only the wording of the
+> manuscript: the scope of the 70 % result is stated in the abstract, the
+> conclusion and the highlights, and the archive is cited by its concept
+> DOI. Code, data, results and checks are those of v1.0.
 
 ## What is inside
 

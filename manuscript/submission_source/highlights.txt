@@ -3,5 +3,5 @@ Highlights
 - Post-earthquake drones share presence time between collection and authentication
 - Trust genes, geographic crossover and a local policy lift hypervolume 0.051 to 0.250
 - No admissible plan was found in three scenarios at two optimisation budgets
-- 70% of reports go uncollected, mostly via assignment to dead or unreachable relays
+- Stage-2 plans leave 70% of reports uncollected, mostly via dead or unreachable relays
 - At fixed plan, admitting reports while disconnected adds 0.17 to critical service
